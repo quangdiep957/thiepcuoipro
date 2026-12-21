@@ -101,9 +101,9 @@ export function TemplateMiniPreview({
           className="butterfly-wing-3d absolute left-4 top-9 h-7 w-auto drop-shadow"
         />
         <img
-          src="/effects/forest/real/flying-alpine-swift.webp"
+          src="/effects/forest/real/dove-white-flight.webp"
           alt=""
-          className="absolute right-4 top-9 h-7 w-auto drop-shadow"
+          className="absolute right-4 top-8 h-9 w-auto drop-shadow"
         />
         <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/60 bg-black/40 px-3.5 py-2 backdrop-blur-sm">
           <span className="text-[7px] font-extrabold uppercase tracking-[0.28em] text-amber-300">

@@ -109,7 +109,7 @@ const SCENES: Record<
 };
 
 const EFFECTS: Array<{ key: NatureEffectMode; label: string; icon: React.ReactNode }> = [
-  { key: 'wildlife-3d', label: 'Chim & Bướm Thật 3D', icon: <Wind className="h-3.5 w-3.5" /> },
+  { key: 'wildlife-3d', label: 'Bồ Câu Trắng & Bướm 3D', icon: <Wind className="h-3.5 w-3.5" /> },
   { key: 'fireflies', label: 'Đom Đóm Rừng Đêm', icon: <Sparkles className="h-3.5 w-3.5" /> },
   { key: 'sunbeams', label: 'Nắng Xuyên Tán & Bướm', icon: <Sun className="h-3.5 w-3.5" /> },
   { key: 'forest-rain', label: 'Mưa Rừng & Sương Mù', icon: <CloudRain className="h-3.5 w-3.5" /> },
@@ -259,28 +259,28 @@ export function ForestWildlife3DTemplate({
           />
         </div>
 
-        {/* 4. Viewport-Wide Living Real Birds, Real 3D Butterflies, Sunbeams, Fireflies, Rain & Snow */}
+        {/* 4. Viewport-Wide Living Real White Doves, Real 3D Butterflies, Sunbeams, Fireflies, Rain & Snow */}
         {(effectMode === 'wildlife-3d' || effectMode === 'sunbeams') && (
           <>
-            <div className="bird-soar-across absolute left-0 top-[10%]">
+            <div className="bird-soar-across absolute left-0 top-[9%]">
               <img
-                src="/effects/forest/real/flying-alpine-swift.webp"
+                src="/effects/forest/real/dove-white-flight.webp"
                 alt=""
-                className="h-14 w-auto drop-shadow-[0_10px_14px_rgba(0,0,0,0.45)] sm:h-20"
+                className="h-16 w-auto drop-shadow-[0_10px_18px_rgba(255,255,255,0.4)] sm:h-22"
               />
             </div>
-            <div className="bird-soar-reverse absolute left-0 top-[26%]" style={{ animationDelay: '5s' }}>
+            <div className="bird-soar-reverse absolute left-0 top-[25%]" style={{ animationDelay: '6s' }}>
               <img
-                src="/effects/forest/real/flying-swallow.webp"
+                src="/effects/forest/real/dove-white-flight.webp"
                 alt=""
-                className="h-12 w-auto drop-shadow-[0_8px_12px_rgba(0,0,0,0.4)] sm:h-16"
+                className="h-14 w-auto drop-shadow-[0_8px_16px_rgba(255,255,255,0.35)] sm:h-18"
               />
             </div>
-            <div className="bird-soar-across absolute left-0 top-[56%]" style={{ animationDelay: '10s', animationDuration: '26s' }}>
+            <div className="bird-soar-across absolute left-0 top-[54%]" style={{ animationDelay: '11s', animationDuration: '26s' }}>
               <img
-                src="/effects/forest/real/flying-swift.webp"
+                src="/effects/forest/real/dove-white-front.webp"
                 alt=""
-                className="h-11 w-auto drop-shadow-[0_8px_12px_rgba(0,0,0,0.4)] sm:h-14"
+                className="h-14 w-auto drop-shadow-[0_10px_18px_rgba(255,255,255,0.4)] sm:h-18"
               />
             </div>
             <div className="butterfly-roam-a absolute left-0 top-[15%]">
@@ -360,9 +360,9 @@ export function ForestWildlife3DTemplate({
           <>
             <div className="bird-soar-across absolute left-0 top-14" style={{ animationDuration: '24s' }}>
               <img
-                src="/effects/forest/real/flying-white-bird.webp"
+                src="/effects/forest/real/dove-white-flight.webp"
                 alt=""
-                className="h-16 w-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.45)] sm:h-20"
+                className="h-18 w-auto drop-shadow-[0_10px_22px_rgba(255,255,255,0.55)] sm:h-22"
               />
             </div>
             {SNOW_ORBS.map((s, i) => (
