@@ -22,33 +22,26 @@ import {
   buildSoftwareAppJsonLd,
   buildWebSiteJsonLd,
   HOME_FAQS,
-  TEMPLATE_SEO_CATALOG,
 } from '@/lib/seo';
+import { ALL_100_TEMPLATES } from '@/lib/templateCatalog100';
 import { TemplateItem } from '@/lib/types';
 
 async function getTemplates(): Promise<TemplateItem[]> {
-  try {
-    const res = await fetch(`${API_URL}/api/templates`, { cache: 'no-store' });
-    if (!res.ok) return [];
-    const data = (await res.json()) as { templates: TemplateItem[] };
-    return data.templates || [];
-  } catch {
-    return [];
-  }
+  // Show 18 flagship templates on Home for lightning-fast Core Web Vitals; /templates has all 100!
+  const featured = ALL_100_TEMPLATES.slice(0, 18).map((t) => ({
+    id: t.id,
+    code: t.code,
+    name: t.name,
+    category: t.category,
+    tier: t.tier,
+    description: t.description,
+    thumbnailUrl: t.thumbnailUrl,
+    previewSlug: t.previewSlug,
+    isActive: true,
+    sortOrder: t.id,
+  }));
+  return featured;
 }
-
-const FALLBACK_TEMPLATES: TemplateItem[] = TEMPLATE_SEO_CATALOG.map((t, idx) => ({
-  id: idx + 1,
-  code: t.code,
-  name: t.name,
-  category: t.category,
-  tier: t.tier,
-  description: t.seoDescription,
-  thumbnailUrl: t.thumbnailUrl,
-  previewSlug: t.previewSlug,
-  isActive: true,
-  sortOrder: idx + 1,
-}));
 
 const CATEGORY_LABELS: Record<string, string> = {
   interactive: 'Hiệu ứng mở thiệp',
@@ -58,8 +51,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 export default async function HomePage() {
-  const fetched = await getTemplates();
-  const templates = fetched.length > 0 ? fetched : FALLBACK_TEMPLATES;
+  const templates = await getTemplates();
 
   const features = [
     {
@@ -102,7 +94,7 @@ export default async function HomePage() {
       cta: 'Tạo nháp miễn phí',
       href: '/login?mode=register',
       items: [
-        'Xem trước & chỉnh sửa toàn bộ 23 mẫu',
+        'Xem trước & chỉnh sửa toàn bộ 100 mẫu',
         'Lưu nháp và chia sẻ link thử nghiệm',
         'Hiển thị watermark nền tảng',
       ],
@@ -250,14 +242,17 @@ export default async function HomePage() {
               Bộ Sưu Tập Hot Trend 2026
             </span>
             <h2 className="mt-2 font-serif-luxury text-3xl font-bold text-stone-950 sm:text-4xl">
-              23 Mẫu Thiệp Cưới &amp; Concept Độc Lạ Nhất
+              100 Mẫu Thiệp Cưới &amp; Concept Độc Lạ 2026
             </h2>
+            <p className="mt-2 text-sm text-stone-500">
+              Hiển thị 18 mẫu nổi bật nhất — bấm xem toàn bộ 100 mẫu có lọc theo màu sắc &amp; phong cách.
+            </p>
           </div>
           <Link
             href="/templates"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B1E24] hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-stone-800"
           >
-            Xem & lọc kho mẫu
+            Khám phá đủ 100 mẫu
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

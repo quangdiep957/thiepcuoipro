@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Sparkles, X } from 'lucide-react';
+import { TEMPLATE_BY_CODE } from '@/lib/templateCatalog100';
 
 export type AmbientEffectType =
   | 'auto'
@@ -31,6 +32,10 @@ export const AMBIENT_EFFECT_OPTIONS: Array<{
 export function resolveDefaultEffectForTemplate(
   templateCode?: string
 ): Exclude<AmbientEffectType, 'auto'> {
+  if (templateCode) {
+    const presetEffect = TEMPLATE_BY_CODE[templateCode]?.theme?.effect;
+    if (presetEffect) return presetEffect;
+  }
   switch (templateCode) {
     case 'jade-song-hy':
     case 'golden-marble-luxury':

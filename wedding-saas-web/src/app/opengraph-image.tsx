@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
               fontFamily: 'sans-serif',
             }}
           >
-            17 Mẫu Thiệp Hot Trend 2026
+            100 Mẫu Thiệp Hot Trend 2026
           </div>
         </div>
 

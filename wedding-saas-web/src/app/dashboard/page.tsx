@@ -134,7 +134,7 @@ export default function DashboardPage() {
               Bạn chưa có thiệp cưới nào
             </h2>
             <p className="mt-2 text-sm text-stone-500">
-              Chọn ngay 1 trong 23 mẫu thiệp & concept độc lạ 2026 và dùng thử miễn phí trong 3 phút.
+              Chọn ngay 1 trong 100 mẫu thiệp & concept độc lạ 2026 và dùng thử miễn phí trong 3 phút.
             </p>
             <button
               type="button"

@@ -12,11 +12,11 @@ import {
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { BRAND_NAME, SITE_URL } from '@/lib/api';
-import { getTemplateSeo, TEMPLATE_SEO_CATALOG } from '@/lib/seo';
+import { getTemplateSeo, ALL_100_SEO_CATALOG } from '@/lib/seo';
 import { formatVnd } from '@/lib/vietqr';
 
 export function generateStaticParams() {
-  return TEMPLATE_SEO_CATALOG.map((t) => ({ code: t.code }));
+  return ALL_100_SEO_CATALOG.map((t) => ({ code: t.code }));
 }
 
 export async function generateMetadata({
@@ -67,7 +67,7 @@ export default async function TemplateSeoDetailPage({
   const tpl = getTemplateSeo(code);
   if (!tpl) notFound();
 
-  const related = TEMPLATE_SEO_CATALOG.filter((t) => t.code !== tpl.code).slice(0, 4);
+  const related = ALL_100_SEO_CATALOG.filter((t) => t.code !== tpl.code && t.category === tpl.category).slice(0, 4);
 
   const productJsonLd = {
     '@context': 'https://schema.org',
@@ -225,7 +225,7 @@ export default async function TemplateSeoDetailPage({
               href="/templates"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#8B1E24] hover:underline"
             >
-              Xem đủ 17 mẫu <ArrowRight className="h-3.5 w-3.5" />
+              Xem đủ 100 mẫu <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

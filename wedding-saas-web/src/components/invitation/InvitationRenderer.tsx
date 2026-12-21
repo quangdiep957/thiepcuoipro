@@ -3,8 +3,10 @@
 import { useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { WEDDING_FONT_OPTIONS } from '@/lib/musicLibrary';
+import { TEMPLATE_BY_CODE } from '@/lib/templateCatalog100';
 import { RsvpItem, WeddingData } from '@/lib/types';
 import { AudioPlayer, AudioPlayerHandle } from './AudioPlayer';
+import { DynamicWeddingTemplate } from './DynamicWeddingTemplate';
 import { ScrollExperience } from './ScrollExperience';
 import { WatermarkBanner } from './WatermarkBanner';
 import { WaxSealRedTemplate } from './templates/WaxSealRedTemplate';
@@ -113,8 +115,13 @@ export function InvitationRenderer({
         return <LifetimeTaskTemplate {...commonProps} />;
       case 'vietnam-newspaper':
         return <VietnamNewspaperTemplate {...commonProps} />;
-      default:
+      default: {
+        const dynamicPreset = TEMPLATE_BY_CODE[templateCode]?.theme;
+        if (dynamicPreset) {
+          return <DynamicWeddingTemplate {...commonProps} theme={dynamicPreset} />;
+        }
         return <WaxSealRedTemplate {...commonProps} />;
+      }
     }
   };
 

@@ -28,6 +28,7 @@ import { AMBIENT_EFFECT_OPTIONS, AmbientEffectType } from '@/components/effects/
 import { apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { WEDDING_FONT_OPTIONS, WEDDING_MUSIC_LIBRARY } from '@/lib/musicLibrary';
+import { ALL_100_TEMPLATES } from '@/lib/templateCatalog100';
 import { TemplateItem, WeddingData, WeddingItem } from '@/lib/types';
 import { VIET_BANKS } from '@/lib/vietqr';
 
@@ -49,6 +50,7 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   const [saving, setSaving] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
   const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [templateSearch, setTemplateSearch] = useState('');
   const [error, setError] = useState('');
   const [previewAudioUrl, setPreviewAudioUrl] = useState<string | null>(null);
   const [previewAudioEl, setPreviewAudioEl] = useState<HTMLAudioElement | null>(null);
@@ -414,36 +416,51 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
-                    Đổi mẫu thiệp (dữ liệu tự động giữ nguyên)
-                  </label>
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {templates.map((t) => (
-                      <button
-                        key={t.code}
-                        type="button"
-                        onClick={() => setTemplateCode(t.code)}
-                        className={`overflow-hidden rounded-2xl border-2 text-left transition ${
-                          templateCode === t.code
-                            ? 'border-[#8B1E24] ring-2 ring-[#8B1E24]/20'
-                            : 'border-stone-200 hover:border-stone-300'
-                        }`}
-                      >
-                        <img
-                          src={t.thumbnailUrl || data.media.coverImage}
-                          alt={t.name}
-                          className="h-24 w-full object-cover"
-                        />
-                        <div className="p-2.5">
-                          <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-stone-600">
-                            {t.tier}
-                          </span>
-                          <p className="mt-1 line-clamp-2 text-xs font-semibold text-stone-900">
-                            {t.name}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="text-xs font-bold uppercase tracking-wider text-stone-600">
+                      Đổi trong 100 mẫu thiệp (dữ liệu tự động giữ nguyên)
+                    </label>
+                    <input
+                      type="text"
+                      value={templateSearch}
+                      onChange={(e) => setTemplateSearch(e.target.value)}
+                      placeholder="Tìm nhanh trong 100 mẫu..."
+                      className="w-52 rounded-xl border border-stone-300 px-3 py-1.5 text-xs focus:border-[#8B1E24] focus:outline-none"
+                    />
+                  </div>
+                  <div className="mt-3 grid max-h-96 grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3">
+                    {(templates.length >= 100 ? templates : ALL_100_TEMPLATES)
+                      .filter((t) => {
+                        const q = templateSearch.trim().toLowerCase();
+                        return !q || `${t.name} ${t.code}`.toLowerCase().includes(q);
+                      })
+                      .map((t) => (
+                        <button
+                          key={t.code}
+                          type="button"
+                          onClick={() => setTemplateCode(t.code)}
+                          className={`overflow-hidden rounded-2xl border-2 text-left transition ${
+                            templateCode === t.code
+                              ? 'border-[#8B1E24] ring-2 ring-[#8B1E24]/20'
+                              : 'border-stone-200 hover:border-stone-300'
+                          }`}
+                        >
+                          <img
+                            src={t.thumbnailUrl || data.media.coverImage}
+                            alt={t.name}
+                            loading="lazy"
+                            className="h-24 w-full object-cover"
+                          />
+                          <div className="p-2.5">
+                            <span className="rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-stone-600">
+                              {t.tier}
+                            </span>
+                            <p className="mt-1 line-clamp-2 text-xs font-semibold text-stone-900">
+                              {t.name}
+                            </p>
+                          </div>
+                        </button>
+                      ))}
                   </div>
                 </div>
               </div>

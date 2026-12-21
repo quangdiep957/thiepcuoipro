@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { API_URL, BRAND_NAME } from '@/lib/api';
-import { TEMPLATE_SEO_CATALOG } from '@/lib/seo';
+import { TEMPLATE_BY_PREVIEW_SLUG } from '@/lib/templateCatalog100';
 import { PublicWeddingResponse } from '@/lib/types';
 import { InvitationClientPage } from './InvitationClientPage';
 
 function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingResponse | null {
-  const tpl = TEMPLATE_SEO_CATALOG.find((t) => t.previewSlug === slug);
+  const tpl = TEMPLATE_BY_PREVIEW_SLUG[slug];
   if (!tpl) return null;
 
   const prettyGuest = guestCode
@@ -103,8 +103,9 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
           showRsvp: true,
           showWishes: true,
           showGiftQr: true,
-          primaryColor: '#8B1E24',
-          fontFamily: 'Playfair Display',
+          primaryColor: tpl.theme?.primaryColor || '#8B1E24',
+          fontFamily: tpl.theme?.fontFamily || 'Playfair Display',
+          effectType: tpl.theme?.effect || 'auto',
         },
       },
     },

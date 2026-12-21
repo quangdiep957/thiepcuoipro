@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/api';
-import { TEMPLATE_SEO_CATALOG } from '@/lib/seo';
+import { ALL_100_SEO_CATALOG } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -26,14 +26,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const templateSeoPages: MetadataRoute.Sitemap = TEMPLATE_SEO_CATALOG.map((tpl) => ({
+  const templateSeoPages: MetadataRoute.Sitemap = ALL_100_SEO_CATALOG.map((tpl) => ({
     url: `${SITE_URL}/mau-thiep/${tpl.code}`,
     lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.9,
   }));
 
-  const demoPages: MetadataRoute.Sitemap = TEMPLATE_SEO_CATALOG.map((tpl) => ({
+  const demoPages: MetadataRoute.Sitemap = ALL_100_SEO_CATALOG.map((tpl) => ({
     url: `${SITE_URL}/${tpl.previewSlug}`,
     lastModified: now,
     changeFrequency: 'monthly',

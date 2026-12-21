@@ -1,4 +1,5 @@
 import { BRAND_DOMAIN, BRAND_NAME, SITE_URL } from './api';
+import { ALL_100_TEMPLATES } from './templateCatalog100';
 
 export interface TemplateSeoMeta {
   code: string;
@@ -526,8 +527,39 @@ export const HOME_FAQS = [
   },
 ];
 
+const CUSTOM_SEO_MAP = new Map(TEMPLATE_SEO_CATALOG.map((t) => [t.code, t]));
+
+export const ALL_100_SEO_CATALOG: TemplateSeoMeta[] = ALL_100_TEMPLATES.map((t) => {
+  const existing = CUSTOM_SEO_MAP.get(t.code);
+  if (existing) return existing;
+  return {
+    code: t.code,
+    name: t.name,
+    shortTitle: t.shortTitle,
+    category: t.category,
+    categoryLabel: t.categoryLabel,
+    tier: t.tier,
+    priceVnd: t.priceVnd,
+    previewSlug: t.previewSlug,
+    thumbnailUrl: t.thumbnailUrl,
+    seoTitle: `Mẫu Thiệp Cưới Online ${t.shortTitle} (${t.categoryLabel}) 2026`,
+    seoDescription: `${t.description} Tích hợp Lịch Trái Tim, nhạc nền cưới, cá nhân hóa tên khách mời Zalo (?g=), RSVP xuất Excel và VietQR mừng cưới.`,
+    keywords: [
+      `thiệp cưới ${t.shortTitle.toLowerCase()}`,
+      `mẫu thiệp cưới ${t.categoryLabel.toLowerCase()}`,
+      'thiệp cưới online 2026',
+    ],
+    highlights: [
+      t.description,
+      'Tích hợp Lịch Tháng Trái Tim, Album ảnh 3 chế độ và hiệu ứng rơi lãng mạn',
+      'Tối ưu siêu mượt trên Zalo WebView, iPhone Safari và chia sẻ Open Graph sắc nét',
+    ],
+    idealFor: `Cặp đôi yêu thích phong cách ${t.categoryLabel.toLowerCase()} và muốn cá nhân hóa thiệp cưới ấn tượng chỉ trong 3 phút.`,
+  };
+});
+
 export function getTemplateSeo(code: string): TemplateSeoMeta | undefined {
-  return TEMPLATE_SEO_CATALOG.find((t) => t.code === code);
+  return ALL_100_SEO_CATALOG.find((t) => t.code === code);
 }
 
 export function buildOrganizationJsonLd() {
