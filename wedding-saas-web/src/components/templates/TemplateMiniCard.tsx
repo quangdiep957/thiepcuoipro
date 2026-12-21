@@ -129,45 +129,40 @@ export function TemplateMiniPreview({
     );
   }
 
-  // LIMITED EDITION 2: Giáng Sinh An Lành 3D (Real Pine Lights + Golden Spiral Tree + Snowflakes)
+  // LIMITED EDITION 2: Giáng Sinh An Lành 3D (100% Photorealistic Santa Sleigh & Decorated Christmas Trees)
   if (code === 'christmas-santa-3d') {
     return (
       <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#3B080D] p-3 text-center text-white">
         <img
-          src="/effects/christmas/bg-xmas-tree-lights.jpg"
+          src="/effects/christmas/bg-xmas-winter-night.jpg"
           alt={name}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-red-950/60 via-red-950/20 to-red-950/85" />
         <img
-          src="/effects/tuyet-roi-frost.png"
+          src="/effects/christmas/real-santa-sleigh.webp"
           alt=""
-          className="absolute left-4 top-9 h-6 w-6 drop-shadow"
+          className="relative z-10 mt-5 h-14 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)] transition duration-500 group-hover:scale-105"
         />
-        <img
-          src="/effects/christmas/bell.png"
-          alt=""
-          className="absolute right-4 top-9 h-6 w-6 drop-shadow"
-        />
-        <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/70 bg-[#4A0A10]/70 px-3.5 py-2 backdrop-blur-sm">
+        <div className="relative z-10 mt-1.5 rounded-2xl border border-amber-300/70 bg-[#4A0A10]/75 px-3.5 py-1.5 backdrop-blur-sm">
           <span className="text-[7px] font-extrabold uppercase tracking-[0.28em] text-amber-300">
             ★ LIMITED NOEL 3D
           </span>
-          <p className="mt-0.5 font-script-wedding text-lg leading-none text-amber-200">
+          <p className="mt-0.5 font-script-wedding text-base leading-none text-amber-200">
             {coupleText}
           </p>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
           <img
-            src="/effects/christmas/xmas-tree-gold.webp"
+            src="/effects/christmas/real-xmas-tree.webp"
             alt=""
-            className="forest-tree-sway -ml-2 h-18 w-auto drop-shadow"
+            className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
-            src="/effects/christmas/xmas-tree-gold.webp"
+            src="/effects/christmas/real-xmas-tree.webp"
             alt=""
-            className="forest-tree-sway-alt -mr-2 h-18 w-auto -scale-x-100 drop-shadow"
+            className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
       </div>

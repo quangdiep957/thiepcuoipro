@@ -215,7 +215,7 @@ export function ChristmasSanta3DTemplate({
           ))}
         </div>
 
-        {/* 3. Persistent Glowing Golden Spiral Christmas Trees Framing Both Viewport Edges */}
+        {/* 3. Persistent Real Snow-Dusted Christmas Pine Trees Framing Both Viewport Edges */}
         <div
           className="absolute inset-x-0 bottom-0 flex items-end justify-between transition-transform duration-300 ease-out"
           style={{
@@ -223,21 +223,21 @@ export function ChristmasSanta3DTemplate({
           }}
         >
           <img
-            src="/effects/christmas/xmas-tree-gold.webp"
+            src="/effects/christmas/real-xmas-tree.webp"
             alt=""
-            className="forest-tree-sway -ml-14 h-56 w-auto opacity-70 drop-shadow-[0_0_24px_rgba(253,224,71,0.45)] sm:-ml-10 sm:h-80"
+            className="forest-tree-sway -ml-14 h-56 w-auto opacity-85 drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)] sm:-ml-10 sm:h-80"
           />
           <img
-            src="/effects/christmas/xmas-tree-gold.webp"
+            src="/effects/christmas/real-xmas-tree.webp"
             alt=""
-            className="forest-tree-sway-alt -mr-14 h-56 w-auto -scale-x-100 opacity-70 drop-shadow-[0_0_24px_rgba(253,224,71,0.45)] sm:-mr-10 sm:h-80"
+            className="forest-tree-sway-alt -mr-14 h-56 w-auto -scale-x-100 opacity-85 drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)] sm:-mr-10 sm:h-80"
           />
         </div>
 
-        {/* 4. Ambient Background Sleigh Crossing Moonlit Sky */}
+        {/* 4. Ambient Background Photorealistic Sleigh Crossing Moonlit Sky */}
         {effectMode === 'snow-sleigh' && (
-          <div className="bird-soar-reverse absolute left-0 top-[20%] opacity-60" style={{ animationDuration: '30s' }}>
-            <SantaSleighArt className="h-14 w-auto sm:h-18" />
+          <div className="bird-soar-reverse absolute left-0 top-[18%] opacity-80" style={{ animationDuration: '30s' }}>
+            <SantaSleighArt className="h-20 w-auto sm:h-28" />
           </div>
         )}
 
@@ -335,9 +335,9 @@ export function ChristmasSanta3DTemplate({
               className="relative h-full w-1/2 overflow-hidden border-r-2 border-amber-300/60 bg-gradient-to-br from-[#5C0D14] via-[#3A090D] to-[#1D0507]"
             >
               <img
-                src="/effects/christmas/xmas-tree-gold.webp"
+                src="/effects/christmas/real-xmas-tree.webp"
                 alt=""
-                className="forest-tree-sway pointer-events-none absolute -bottom-6 -left-10 h-64 w-auto opacity-75 sm:h-80"
+                className="forest-tree-sway pointer-events-none absolute -bottom-6 -left-10 h-64 w-auto opacity-85 sm:h-80"
               />
             </motion.div>
 
@@ -348,9 +348,9 @@ export function ChristmasSanta3DTemplate({
               className="relative h-full w-1/2 overflow-hidden border-l-2 border-amber-300/60 bg-gradient-to-bl from-[#5C0D14] via-[#3A090D] to-[#1D0507]"
             >
               <img
-                src="/effects/christmas/xmas-tree-gold.webp"
+                src="/effects/christmas/real-xmas-tree.webp"
                 alt=""
-                className="forest-tree-sway-alt pointer-events-none absolute -bottom-6 -right-10 h-64 w-auto -scale-x-100 opacity-75 sm:h-80"
+                className="forest-tree-sway-alt pointer-events-none absolute -bottom-6 -right-10 h-64 w-auto -scale-x-100 opacity-85 sm:h-80"
               />
             </motion.div>
 
@@ -365,8 +365,8 @@ export function ChristmasSanta3DTemplate({
                 LIMITED EDITION • GIÁNG SINH AN LÀNH 3D
               </span>
 
-              <div className="mt-5">
-                <SantaSleighArt className="mx-auto h-16 w-auto sm:h-20" />
+              <div className="mt-4">
+                <SantaSleighArt className="mx-auto h-24 w-auto sm:h-32" />
               </div>
 
               <motion.button
@@ -568,11 +568,9 @@ export function ChristmasSanta3DTemplate({
                     alt=""
                     className="absolute -left-4 top-4 h-10 w-10 drop-shadow-lg"
                   />
-                  <img
-                    src="/effects/christmas/bell.png"
-                    alt=""
-                    className="absolute -bottom-3 -right-3 h-10 w-10 drop-shadow-lg"
-                  />
+                  <span className="absolute -bottom-3 -right-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-amber-200 bg-[#8B151B] text-amber-300 shadow-lg">
+                    <Bell className="h-5 w-5" />
+                  </span>
                 </div>
 
                 <h1 className="mt-6 font-script-wedding text-5xl text-amber-200 drop-shadow-md sm:text-6xl">
@@ -753,11 +751,7 @@ export function ChristmasSanta3DTemplate({
         {/* === 4. COUPLE SANCTUARY + HEART CALENDAR + COUNTDOWN === */}
         <section className="mx-auto max-w-3xl px-4 py-8 space-y-10">
           <div className="relative overflow-hidden rounded-[2.2rem] border border-amber-300/35 bg-black/45 p-7 text-center shadow-2xl backdrop-blur-xl sm:p-10">
-            <img
-              src="/effects/christmas/bell.png"
-              alt=""
-              className="pointer-events-none absolute right-5 top-5 h-10 w-10 opacity-90"
-            />
+            <Bell className="pointer-events-none absolute right-5 top-5 h-7 w-7 text-amber-300/80" />
             <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-amber-300">
               {activeScene.label} • LỜI MỜI ĐÊM GIÁNG SINH
             </p>
@@ -934,7 +928,7 @@ export function ChristmasSanta3DTemplate({
 
         {/* === 11. CHRISTMAS CREST FOOTER === */}
         <footer className="pb-20 pt-10 text-center text-xs text-white/85">
-          <SantaSleighArt className="mx-auto mb-4 h-12 w-auto opacity-90" />
+          <SantaSleighArt className="mx-auto mb-4 h-20 w-auto opacity-95" />
           <MonogramCrest
             groomName={data.couple.groom.shortName}
             brideName={data.couple.bride.shortName}

@@ -5,156 +5,52 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Bell, Gift, Heart, RefreshCw, Snowflake, Sparkles, Wand2, X } from 'lucide-react';
 
 /**
- * Luxury Illuminated Golden Silhouette of Santa's Sleigh & Galloping Reindeer
- * (Cinematic holiday aesthetic with glowing Rudolph nose & sparkling sleigh runners)
+ * 100% Photorealistic Transparent Cutout of Santa Claus, Ornate Red-Gold Sleigh & 2 Leaping Reindeer
  */
-export function SantaSleighArt({ className = 'h-16 w-auto' }: { className?: string }) {
+export function SantaSleighArt({ className = 'h-20 w-auto' }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 360 110"
-      fill="none"
-      className={className}
-      style={{ filter: 'drop-shadow(0 0 14px rgba(253, 224, 71, 0.7))' }}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="santaGold" x1="0" y1="0" x2="360" y2="110" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#FEF08A" />
-          <stop offset="50%" stopColor="#F59E0B" />
-          <stop offset="100%" stopColor="#FDE68A" />
-        </linearGradient>
-        <linearGradient id="santaRed" x1="20" y1="30" x2="115" y2="95" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#DC2626" />
-          <stop offset="100%" stopColor="#991B1B" />
-        </linearGradient>
-      </defs>
-
-      {/* Golden Magic Reins Connecting Sleigh to Reindeer */}
-      <path
-        d="M115 62 C155 58 210 52 295 44"
-        stroke="#FDE047"
-        strokeWidth="1.6"
-        strokeDasharray="3 2"
-        opacity="0.85"
-      />
-
-      {/* Sleigh Curved Runners */}
-      <path
-        d="M16 92 C48 96 96 96 126 88 C136 85 142 78 138 72"
-        stroke="url(#santaGold)"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
-      <path d="M40 93 L45 80 M98 92 L95 79" stroke="url(#santaGold)" strokeWidth="2.5" />
-
-      {/* Crimson Luxury Sleigh Body + Gift Sack */}
-      <path
-        d="M20 50 C22 72 34 84 62 84 L106 84 C118 84 126 76 126 66 L108 66 C100 66 94 60 88 52 C74 62 48 64 28 46 C23 43 19 46 20 50 Z"
-        fill="url(#santaRed)"
-        stroke="#FDE68A"
-        strokeWidth="1.8"
-      />
-      {/* Overflowing Gift Sack */}
-      <ellipse cx="44" cy="48" rx="16" ry="13" fill="#B91C1C" stroke="#FDE047" strokeWidth="1.5" />
-      <rect x="35" y="34" width="12" height="10" rx="2" fill="#F59E0B" />
-      <rect x="49" y="37" width="10" height="9" rx="2" fill="#10B981" />
-
-      {/* Santa Silhouette Sitting in Sleigh */}
-      <circle cx="82" cy="42" r="8" fill="#FEF3C7" />
-      <path d="M74 37 C78 25 90 25 95 36 Z" fill="#DC2626" />
-      <circle cx="96" cy="36" r="3" fill="#FFFFFF" />
-      <path d="M75 45 C77 53 86 54 89 45 Z" fill="#FFFFFF" />
-      <path d="M70 50 C74 48 90 48 94 62 L70 62 Z" fill="#DC2626" />
-
-      {/* Reindeer 1 (Back) */}
-      <g transform="translate(152, 30)">
-        <path
-          d="M12 42 C24 38 42 36 52 38 L62 24 C66 20 72 20 74 24 C75 27 72 31 66 32 L58 44 C56 50 52 54 44 54 L22 52 C14 51 10 46 12 42 Z"
-          fill="url(#santaGold)"
-        />
-        <path
-          d="M66 22 L70 10 M70 14 L76 11 M70 17 L64 13 M63 23 L60 12"
-          stroke="#FEF08A"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M20 50 L8 66 M30 51 L26 68 M48 52 L60 66 M54 49 L70 59"
-          stroke="url(#santaGold)"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* Reindeer 2 (Lead Rudolph with Glowing Red Nose!) */}
-      <g transform="translate(242, 16)">
-        <path
-          d="M12 42 C26 37 44 35 55 37 L66 22 C71 18 78 18 80 22 C81 26 77 30 70 31 L61 44 C59 51 54 55 46 55 L22 53 C14 52 9 47 12 42 Z"
-          fill="url(#santaGold)"
-        />
-        <path
-          d="M70 20 L75 7 M75 12 L82 9 M75 15 L68 11 M67 21 L63 9"
-          stroke="#FEF08A"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M20 51 L6 68 M31 52 L27 70 M50 53 L64 68 M57 49 L76 60"
-          stroke="url(#santaGold)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        {/* Glowing Rudolph Red Nose */}
-        <circle cx="81" cy="24" r="4" fill="#EF4444" />
-        <circle cx="81" cy="24" r="7.5" fill="#EF4444" opacity="0.35" />
-      </g>
-    </svg>
+    <img
+      src="/effects/christmas/real-santa-sleigh.webp"
+      alt="Ông Già Noel và đàn tuần lộc thật"
+      draggable={false}
+      className={`select-none object-contain ${className}`}
+      style={{ filter: 'drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55))' }}
+    />
   );
 }
 
-/**
- * Plush Velvet Christmas Stocking Illustration (Interactive Hanging Stocking)
- */
-function VelvetStockingSvg({
-  color,
-  trimColor = '#FDE68A',
-  number,
-}: {
-  color: string;
-  trimColor?: string;
-  number: string;
-}) {
-  return (
-    <svg viewBox="0 0 96 128" fill="none" className="h-24 w-20 sm:h-28 sm:w-22 drop-shadow-[0_10px_14px_rgba(0,0,0,0.45)]">
-      {/* Hanging Loop */}
-      <path d="M58 6 C66 4 70 12 64 20" stroke={trimColor} strokeWidth="3.5" strokeLinecap="round" />
-      {/* Stocking Body */}
-      <path
-        d="M32 24 H70 V70 C70 84 62 94 48 102 L34 110 C20 117 6 108 10 92 C13 80 24 76 32 72 V24 Z"
-        fill={color}
-        stroke={trimColor}
-        strokeWidth="2"
-      />
-      {/* Toe & Heel Gold Velvet Patch */}
-      <path d="M10 92 C16 86 24 90 26 102 C20 112 8 106 10 92 Z" fill={trimColor} opacity="0.35" />
-      <circle cx="62" cy="78" r="10" fill={trimColor} opacity="0.28" />
-      {/* Fluffy White Faux-Fur Cuff */}
-      <rect x="26" y="16" width="50" height="17" rx="8.5" fill="#FFFDF9" stroke="#E5E7EB" strokeWidth="1.5" />
-      {/* Gold Stitch Number */}
-      <text
-        x="51"
-        y="62"
-        textAnchor="middle"
-        fill="#FEF08A"
-        fontSize="14"
-        fontWeight="800"
-        fontFamily="monospace"
-      >
-        {number}
-      </text>
-    </svg>
-  );
-}
+const HANGING_STOCKING_MEDALLIONS = [
+  {
+    thumb: '/effects/christmas/real-stocking-photo.jpg',
+    label: 'Vớ Nhung #01',
+    note: 'Vớ Nhung Đỏ #01 • Lần đầu đón Giáng Sinh bên nhau',
+    ring: '#EF4444',
+  },
+  {
+    thumb: '/effects/christmas/real-santa-photo.jpg',
+    label: 'Quà Noel #02',
+    note: 'Hộp Quà Thông #02 • Ly cacao nóng & lời hứa trăm năm',
+    ring: '#F59E0B',
+  },
+  {
+    thumb: '/effects/christmas/bg-xmas-golden-bokeh.jpg',
+    label: 'Quả Châu #03',
+    note: 'Quả Châu Vàng #03 • Đêm tuyết rơi lấp lánh ánh đèn',
+    ring: '#FDE047',
+  },
+  {
+    thumb: '/effects/christmas/real-reindeer-photo.jpg',
+    label: 'Tuần Lộc #04',
+    note: 'Tuần Lộc Rừng #04 • Món quà tuyệt vời nhất là có em',
+    ring: '#10B981',
+  },
+  {
+    thumb: '/effects/christmas/real-ornament-photo.jpg',
+    label: 'Cành Thông #05',
+    note: 'Cành Thông Đỏ #05 • Chuông nhà thờ ngân vang ngày cưới',
+    ring: '#F87171',
+  },
+];
 
 const CHRISTMAS_FORTUNES = [
   {
@@ -278,7 +174,7 @@ export function FlyingSantaSleigh({
               <Gift className="h-3 w-3 text-amber-300 animate-bounce" />
               Ho Ho Ho! Chạm nhận quà Noel
             </span>
-            <SantaSleighArt className="h-16 w-auto sm:h-22" />
+            <SantaSleighArt className="h-24 w-auto sm:h-32" />
           </motion.button>
         )}
       </AnimatePresence>
@@ -379,14 +275,6 @@ export function InteractiveChristmasStockings({
   const [shakeKey, setShakeKey] = useState(0);
 
   const safeImages = images.length > 0 ? images : ['/effects/christmas/bg-xmas-tree-lights.jpg'];
-  const stockingColors = ['#B91C1C', '#14532D', '#991B1B', '#0F4C5C', '#A16207'];
-  const stockingNotes = [
-    'Tất Đỏ #01 • Lần đầu đón Giáng Sinh bên nhau',
-    'Tất Thông #02 • Ly cacao nóng & lời hứa trăm năm',
-    'Tất Nhung #03 • Đêm tuyết rơi lấp lánh ánh đèn',
-    'Tất Bắc Cực #04 • Món quà tuyệt vời nhất là có em',
-    'Tất Vàng Kim #05 • Chuông nhà thờ ngân vang ngày cưới',
-  ];
 
   const handlePick = (idx: number) => {
     setSelectedIdx(idx);
@@ -397,47 +285,63 @@ export function InteractiveChristmasStockings({
     <div className="relative overflow-hidden rounded-[2.2rem] border border-amber-300/35 bg-black/45 p-5 text-center text-white shadow-2xl backdrop-blur-xl sm:p-8">
       <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/50 bg-red-600/25 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.28em] text-amber-200">
         <Bell className="h-3.5 w-3.5" />
-        DÂY VỚ / TẤT GIÁNG SINH TƯƠNG TÁC
+        DÂY VỚ NHUNG &amp; QUẢ CHÂU GIÁNG SINH TƯƠNG TÁC
       </span>
       <h3 className="mt-2 font-serif-luxury text-2xl font-bold text-white sm:text-3xl">
-        Chạm Từng Chiếc Tất Để Rút Ảnh Kỷ Niệm Bí Mật
+        Chạm Từng Quả Châu &amp; Vớ Đỏ Để Rút Ảnh Bí Mật
       </h3>
 
-      {/* Fairy-Light Rope Holding 5 Interactive Velvet Stockings */}
+      {/* Fairy-Light Rope Holding 5 Real Photographic Hanging Ornaments & Stocking Pendants */}
       <div className="relative mt-6 pt-3">
         <div className="pointer-events-none absolute inset-x-4 top-5 h-0.5 rounded-full bg-gradient-to-r from-amber-300/30 via-amber-300 to-amber-300/30" />
-        <div className="relative flex items-start justify-around gap-1 sm:gap-3">
-          {stockingColors.map((col, idx) => {
+        <div className="relative flex items-start justify-around gap-2 sm:gap-4">
+          {HANGING_STOCKING_MEDALLIONS.map((item, idx) => {
             const active = selectedIdx === idx;
             return (
               <motion.button
                 key={idx}
                 type="button"
-                whileHover={{ rotate: [-6, 6, -4, 0], scale: 1.08 }}
+                whileHover={{ rotate: [-6, 6, -3, 0], scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
-                animate={active ? { rotate: [0, -8, 8, -4, 0], y: -4 } : { rotate: 0, y: 0 }}
+                animate={active ? { rotate: [0, -7, 7, -3, 0], y: -4 } : { rotate: 0, y: 0 }}
                 transition={{ duration: 0.55 }}
                 onClick={() => handlePick(idx)}
                 className={`relative flex flex-col items-center focus:outline-none ${
                   active ? 'z-10' : 'opacity-85 hover:opacity-100'
                 }`}
               >
-                {/* Glowing Fairy Bulb on the Rope */}
+                {/* Glowing Fairy Bulb + Brass Hanger Cap */}
                 <span
-                  className={`mb-1 h-2.5 w-2.5 rounded-full ${
+                  className={`h-2.5 w-2.5 rounded-full ${
                     active
                       ? 'bg-amber-300 shadow-[0_0_12px_4px_rgba(253,224,71,0.9)]'
                       : 'bg-amber-200/70 shadow-[0_0_6px_2px_rgba(253,224,71,0.5)]'
                   }`}
                 />
-                <VelvetStockingSvg color={col} number={`0${idx + 1}`} />
+                <span className="h-3 w-0.5 bg-amber-300/80" />
+                <span className="h-2 w-4 rounded-t-sm bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400" />
+                <div
+                  className={`h-16 w-14 overflow-hidden rounded-2xl border-2 bg-stone-900 shadow-xl sm:h-24 sm:w-20 ${
+                    active ? 'ring-2 ring-amber-300' : ''
+                  }`}
+                  style={{ borderColor: active ? '#FDE047' : item.ring }}
+                >
+                  <img
+                    src={item.thumb}
+                    alt={item.label}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <span className="mt-1.5 font-mono text-[9px] font-bold text-amber-200">
+                  0{idx + 1}
+                </span>
               </motion.button>
             );
           })}
         </div>
       </div>
 
-      {/* Revealed Photo Card Pulled From Selected Stocking */}
+      {/* Revealed Photo Card Pulled From Selected Ornament/Stocking */}
       <AnimatePresence mode="wait">
         <motion.div
           key={`${selectedIdx}-${shakeKey}`}
@@ -450,20 +354,20 @@ export function InteractiveChristmasStockings({
           <div className="relative aspect-[16/10] w-full overflow-hidden">
             <img
               src={safeImages[selectedIdx % safeImages.length]}
-              alt={stockingNotes[selectedIdx]}
+              alt={HANGING_STOCKING_MEDALLIONS[selectedIdx].note}
               className="h-full w-full object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
             <div className="absolute bottom-3 left-4 right-4 text-left">
               <p className="font-script-wedding text-2xl text-amber-200 drop-shadow">
-                {stockingNotes[selectedIdx]}
+                {HANGING_STOCKING_MEDALLIONS[selectedIdx].note}
               </p>
             </div>
           </div>
           <div className="flex items-center justify-between px-4 py-2.5 text-[11px] text-amber-100/90">
             <span className="inline-flex items-center gap-1">
               <Snowflake className="h-3.5 w-3.5 text-sky-200" />
-              Đang mở Tất Giáng Sinh #0{selectedIdx + 1}
+              Đang mở {HANGING_STOCKING_MEDALLIONS[selectedIdx].label}
             </span>
             <button
               type="button"
@@ -471,7 +375,7 @@ export function InteractiveChristmasStockings({
               className="rounded-full px-3 py-1 text-[10px] font-bold text-white"
               style={{ backgroundColor: accent }}
             >
-              Mở tất tiếp theo →
+              Mở món tiếp theo →
             </button>
           </div>
         </motion.div>
@@ -553,7 +457,7 @@ export function ReindeerPhotoRevealStage({
               transition={{ duration: 1.1, ease: 'easeInOut' }}
               className="pointer-events-none absolute inset-y-0 left-0 z-30 flex items-center"
             >
-              <SantaSleighArt className="h-24 w-auto sm:h-28" />
+              <SantaSleighArt className="h-32 w-auto sm:h-40" />
             </motion.div>
           )}
         </AnimatePresence>
