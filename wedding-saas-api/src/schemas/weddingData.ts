@@ -92,6 +92,9 @@ export const weddingDataSchema = z.object({
         'slideshow',
       ])
       .optional(),
+    limitedScene: z.string().trim().optional(),
+    limitedDisplayMode: z.string().trim().optional(),
+    limitedEffectMode: z.string().trim().optional(),
   }),
 });
 

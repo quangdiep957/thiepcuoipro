@@ -21,6 +21,7 @@ import {
   Trees,
   X,
 } from 'lucide-react';
+import { resolveLimitedOption } from '@/lib/limitedConfig';
 import { formatWeddingDate } from '@/lib/vietqr';
 import { CountdownTimer } from '../CountdownTimer';
 import { GalleryLightbox } from '../GalleryLightbox';
@@ -126,6 +127,25 @@ interface TapSnowBurst {
   y: number;
 }
 
+const SCENE_KEYS: readonly XmasScene[] = [
+  'pine-lights',
+  'velvet-stockings',
+  'golden-bauble',
+  'gift-night',
+];
+const EFFECT_KEYS: readonly XmasEffect[] = [
+  'snow-sleigh',
+  'crystal-blizzard',
+  'golden-lights',
+  'silent-night',
+];
+const DISPLAY_KEYS: readonly XmasDisplayMode[] = [
+  'xmas-diorama',
+  'north-pole-letter',
+  'xmas-vogue',
+  'winter-triptych',
+];
+
 export function ChristmasSanta3DTemplate({
   data,
   guestName,
@@ -135,10 +155,21 @@ export function ChristmasSanta3DTemplate({
   previewMode = false,
 }: TemplateProps) {
   const [opened, setOpened] = useState(previewMode);
-  const [scene, setScene] = useState<XmasScene>('pine-lights');
-  const [effectMode, setEffectMode] = useState<XmasEffect>('snow-sleigh');
-  const [displayMode, setDisplayMode] = useState<XmasDisplayMode>('xmas-diorama');
-  const [studioOpen, setStudioOpen] = useState(false);
+  const scene = resolveLimitedOption<XmasScene>(
+    data.settings.limitedScene,
+    SCENE_KEYS,
+    'pine-lights'
+  );
+  const effectMode = resolveLimitedOption<XmasEffect>(
+    data.settings.limitedEffectMode,
+    EFFECT_KEYS,
+    'snow-sleigh'
+  );
+  const displayMode = resolveLimitedOption<XmasDisplayMode>(
+    data.settings.limitedDisplayMode,
+    DISPLAY_KEYS,
+    'xmas-diorama'
+  );
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [bursts, setBursts] = useState<TapSnowBurst[]>([]);
 
@@ -173,7 +204,7 @@ export function ChristmasSanta3DTemplate({
     }, 1800);
   };
 
-  const layerPosClass = previewMode ? 'absolute inset-0' : 'fixed inset-0';
+  const layerPosClass = 'fixed inset-0';
 
   return (
     <div
@@ -401,145 +432,14 @@ export function ChristmasSanta3DTemplate({
       </AnimatePresence>
 
       {/* =================================================================
-          FLOATING CHRISTMAS 3D STUDIO DOCK (4 SCENES × 4 DISPLAY × 4 EFFECTS)
-      ================================================================== */}
-      {!previewMode && opened && (
-        <div className="fixed right-4 top-7 z-40 flex flex-col items-end">
-          <button
-            type="button"
-            onClick={() => setStudioOpen((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-[#5C0D14]/90 px-4 py-2 text-xs font-bold text-amber-200 shadow-2xl backdrop-blur-md transition hover:scale-105"
-          >
-            {studioOpen ? <X className="h-4 w-4" /> : <SlidersHorizontal className="h-4 w-4" />}
-            <span>Tùy Biến Noel 3D</span>
-          </button>
-
-          <AnimatePresence>
-            {studioOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                className="mt-2 w-[310px] max-w-[92vw] space-y-4 rounded-3xl border border-amber-300/35 bg-[#26070A]/95 p-4 text-left text-white shadow-2xl backdrop-blur-xl"
-              >
-                <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-amber-300">
-                    1. Dạng Hiển Thị Trang (4 kiểu)
-                  </p>
-                  <div className="mt-2 grid grid-cols-1 gap-1.5">
-                    {DISPLAY_MODES.map((m) => (
-                      <button
-                        key={m.key}
-                        type="button"
-                        onClick={() => setDisplayMode(m.key)}
-                        className={`flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition ${
-                          displayMode === m.key
-                            ? 'bg-amber-400 text-stone-950 shadow-sm'
-                            : 'bg-white/5 text-white/85 hover:bg-white/15'
-                        }`}
-                      >
-                        {m.icon}
-                        <span>{m.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-rose-300">
-                    2. Khung Cảnh Giáng Sinh (4 cảnh)
-                  </p>
-                  <div className="mt-2 grid grid-cols-2 gap-1.5">
-                    {(Object.keys(SCENES) as XmasScene[]).map((k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        onClick={() => setScene(k)}
-                        className={`rounded-xl px-2.5 py-2 text-[11px] font-semibold transition ${
-                          scene === k
-                            ? 'bg-red-600 text-white shadow-sm'
-                            : 'bg-white/5 text-white/80 hover:bg-white/15'
-                        }`}
-                      >
-                        {SCENES[k].short}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-sky-300">
-                    3. Hiệu Ứng Tuyết &amp; Đèn (4 hiệu ứng)
-                  </p>
-                  <div className="mt-2 grid grid-cols-1 gap-1.5">
-                    {EFFECTS.map((ef) => (
-                      <button
-                        key={ef.key}
-                        type="button"
-                        onClick={() => setEffectMode(ef.key)}
-                        className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-[11px] font-semibold transition ${
-                          effectMode === ef.key
-                            ? 'bg-sky-500 text-white shadow-sm'
-                            : 'bg-white/5 text-white/80 hover:bg-white/15'
-                        }`}
-                      >
-                        {ef.icon}
-                        <span>{ef.label}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
-
-      {/* =================================================================
           FOREGROUND SCROLLING CONTENT (ALL FLOATING IN SNOWY CHRISTMAS WORLD!)
       ================================================================== */}
       <div className="relative z-10 pt-5">
-        {/* === 2. HERO WITH 4 LIVE-SWITCHABLE CHRISTMAS ARCHITECTURES === */}
+        {/* === 2. HERO RENDERED ACCORDING TO CUSTOMER'S SAVED LIMITED 3D CONFIG === */}
         <section
-          className="flex min-h-dvh-safe flex-col items-center justify-between px-4 pb-10 pt-5 text-center"
+          className="flex min-h-dvh-safe flex-col items-center justify-center px-4 pb-10 pt-8 text-center"
           style={{ perspective: '1300px' }}
         >
-          {/* Quick Scene & Display Switchers */}
-          <div className="flex w-full max-w-5xl flex-col items-center gap-2 pt-2">
-            <div className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/25 bg-black/45 p-1 text-[11px] font-semibold backdrop-blur-md">
-              {(Object.keys(SCENES) as XmasScene[]).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setScene(k)}
-                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1 transition ${
-                    scene === k ? 'bg-red-600 text-white shadow-xs' : 'text-white/85 hover:bg-white/10'
-                  }`}
-                >
-                  <Trees className="h-3 w-3" />
-                  <span>{SCENES[k].short}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-amber-300/35 bg-black/45 p-1 text-[10px] font-bold backdrop-blur-md">
-              {DISPLAY_MODES.map((m) => (
-                <button
-                  key={m.key}
-                  type="button"
-                  onClick={() => setDisplayMode(m.key)}
-                  className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 transition ${
-                    displayMode === m.key
-                      ? 'bg-amber-400 text-stone-950 shadow-xs'
-                      : 'text-amber-100/85 hover:bg-white/10'
-                  }`}
-                >
-                  {m.icon}
-                  <span>{m.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
 
           {/* MODE 1: XMAS DIORAMA 3D */}
           {displayMode === 'xmas-diorama' && (
@@ -727,24 +627,6 @@ export function ChristmasSanta3DTemplate({
 
         {/* === 3. INTERACTIVE HANGING CHRISTMAS STOCKINGS === */}
         <section className="mx-auto max-w-3xl px-4 py-8 space-y-6">
-          <div className="flex flex-wrap items-center justify-center gap-1.5">
-            {EFFECTS.map((ef) => (
-              <button
-                key={ef.key}
-                type="button"
-                onClick={() => setEffectMode(ef.key)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold backdrop-blur-md transition ${
-                  effectMode === ef.key
-                    ? 'border-amber-300 bg-amber-400 text-stone-950 shadow-md'
-                    : 'border-white/25 bg-black/45 text-white/90 hover:bg-black/65'
-                }`}
-              >
-                {ef.icon}
-                <span>{ef.label}</span>
-              </button>
-            ))}
-          </div>
-
           <InteractiveChristmasStockings images={gallery} accent={accent} />
         </section>
 

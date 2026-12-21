@@ -64,6 +64,9 @@ export interface WeddingData {
       | 'polaroid'
       | 'editorial'
       | 'slideshow';
+    limitedScene?: string;
+    limitedDisplayMode?: string;
+    limitedEffectMode?: string;
   };
 }
 

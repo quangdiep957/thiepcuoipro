@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useEffect, useState } from 'react';
+import { use, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -24,17 +24,18 @@ import {
   RefreshCw,
   Save,
   ShieldCheck,
+  SlidersHorizontal,
   Smartphone,
   Sparkles,
   Trash2,
   Unlock,
   Upload,
 } from 'lucide-react';
-import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
 import { ALBUM_STYLE_OPTIONS, AlbumModeSetting } from '@/components/invitation/GalleryLightbox';
 import { AMBIENT_EFFECT_OPTIONS, AmbientEffectType } from '@/components/effects/AmbientEffectsOverlay';
 import { ApiError, apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { LIMITED_TEMPLATE_CONFIGS } from '@/lib/limitedConfig';
 import {
   extractYouTubeVideoId,
   WEDDING_FONT_OPTIONS,
@@ -80,6 +81,39 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   const [error, setError] = useState('');
   const [previewAudioUrl, setPreviewAudioUrl] = useState<string | null>(null);
   const [previewAudioEl, setPreviewAudioEl] = useState<HTMLAudioElement | null>(null);
+  const previewIframeRef = useRef<HTMLIFrameElement | null>(null);
+
+  const sendPreviewToIframe = useCallback(() => {
+    const win = previewIframeRef.current?.contentWindow;
+    if (!win || !data) return;
+    win.postMessage(
+      {
+        type: 'THIEPCUOIPRO_PREVIEW_UPDATE',
+        payload: {
+          templateCode,
+          data,
+          guestName: previewGuest,
+          showWatermark: planType === 'trial',
+        },
+      },
+      window.location.origin
+    );
+  }, [templateCode, data, previewGuest, planType]);
+
+  useEffect(() => {
+    sendPreviewToIframe();
+  }, [sendPreviewToIframe]);
+
+  useEffect(() => {
+    const onMsg = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data?.type === 'THIEPCUOIPRO_PREVIEW_READY') {
+        sendPreviewToIframe();
+      }
+    };
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [sendPreviewToIframe]);
 
   useEffect(() => {
     return () => {
@@ -505,6 +539,122 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                   </div>
                 </div>
 
+                {/* LIMITED EDITION 3D CONFIGURATION PANEL (SAVED TO DB & LOCKED FOR GUESTS) */}
+                {LIMITED_TEMPLATE_CONFIGS[templateCode] && (() => {
+                  const cfg = LIMITED_TEMPLATE_CONFIGS[templateCode];
+                  const activeScene = data.settings.limitedScene || cfg.defaultScene;
+                  const activeDisplay = data.settings.limitedDisplayMode || cfg.defaultDisplayMode;
+                  const activeEffect = data.settings.limitedEffectMode || cfg.defaultEffectMode;
+                  return (
+                    <div className="rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50/90 via-white to-rose-50/60 p-4 space-y-4 shadow-xs">
+                      <div className="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-stone-950">
+                            <Crown className="h-3 w-3" />
+                            {cfg.badge}
+                          </span>
+                          <h3 className="mt-1.5 text-sm font-bold text-stone-900">{cfg.title}</h3>
+                          <p className="mt-0.5 text-[11px] text-stone-600">
+                            Thiết lập cố định khung cảnh, dạng hiển thị &amp; hiệu ứng 3D cho thiệp. Sau khi bấm{' '}
+                            <strong>Lưu thay đổi</strong>, các nút chỉnh sửa sẽ tự động ẩn đi trên bản gửi khách mời.
+                          </p>
+                        </div>
+                        <SlidersHorizontal className="h-4 w-4 shrink-0 text-amber-700" />
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700">
+                          1. Chọn Khung Cảnh Thực Cảnh ({cfg.scenes.length} cảnh)
+                        </label>
+                        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                          {cfg.scenes.map((sc) => {
+                            const selected = activeScene === sc.key;
+                            return (
+                              <button
+                                key={sc.key}
+                                type="button"
+                                onClick={() =>
+                                  setData({
+                                    ...data,
+                                    settings: { ...data.settings, limitedScene: sc.key },
+                                  })
+                                }
+                                className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
+                                  selected
+                                    ? 'border-[#8B1E24] bg-rose-50 text-[#8B1E24] shadow-2xs'
+                                    : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
+                                }`}
+                              >
+                                {sc.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700">
+                          2. Chọn Dạng Hiển Thị Trang ({cfg.displayModes.length} kiểu)
+                        </label>
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                          {cfg.displayModes.map((dm) => {
+                            const selected = activeDisplay === dm.key;
+                            return (
+                              <button
+                                key={dm.key}
+                                type="button"
+                                onClick={() =>
+                                  setData({
+                                    ...data,
+                                    settings: { ...data.settings, limitedDisplayMode: dm.key },
+                                  })
+                                }
+                                className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
+                                  selected
+                                    ? 'border-amber-600 bg-amber-50 text-amber-950 shadow-2xs'
+                                    : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
+                                }`}
+                              >
+                                {dm.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-stone-700">
+                          3. Chọn Hiệu Ứng 3D Độc Quyền ({cfg.effectModes.length} hiệu ứng)
+                        </label>
+                        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                          {cfg.effectModes.map((ef) => {
+                            const selected = activeEffect === ef.key;
+                            return (
+                              <button
+                                key={ef.key}
+                                type="button"
+                                onClick={() =>
+                                  setData({
+                                    ...data,
+                                    settings: { ...data.settings, limitedEffectMode: ef.key },
+                                  })
+                                }
+                                className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
+                                  selected
+                                    ? 'border-stone-900 bg-stone-900 text-white shadow-2xs'
+                                    : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
+                                }`}
+                              >
+                                {ef.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
                     Màu chủ đạo
@@ -665,7 +815,36 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                         <button
                           key={t.code}
                           type="button"
-                          onClick={() => setTemplateCode(t.code)}
+                          onClick={() => {
+                            setTemplateCode(t.code);
+                            const nextLimited = LIMITED_TEMPLATE_CONFIGS[t.code];
+                            if (nextLimited && data) {
+                              const validScene = nextLimited.scenes.some(
+                                (s) => s.key === data.settings.limitedScene
+                              );
+                              const validDisplay = nextLimited.displayModes.some(
+                                (d) => d.key === data.settings.limitedDisplayMode
+                              );
+                              const validEffect = nextLimited.effectModes.some(
+                                (e) => e.key === data.settings.limitedEffectMode
+                              );
+                              setData({
+                                ...data,
+                                settings: {
+                                  ...data.settings,
+                                  limitedScene: validScene
+                                    ? data.settings.limitedScene
+                                    : nextLimited.defaultScene,
+                                  limitedDisplayMode: validDisplay
+                                    ? data.settings.limitedDisplayMode
+                                    : nextLimited.defaultDisplayMode,
+                                  limitedEffectMode: validEffect
+                                    ? data.settings.limitedEffectMode
+                                    : nextLimited.defaultEffectMode,
+                                },
+                              });
+                            }
+                          }}
                           className={`overflow-hidden rounded-2xl border-2 text-left transition ${
                             templateCode === t.code
                               ? 'border-[#8B1E24] ring-2 ring-[#8B1E24]/20'
@@ -1809,16 +1988,18 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
               />
             </div>
 
-            {/* Phone Bezel */}
-            <div className="relative h-[740px] w-full max-w-[390px] overflow-hidden rounded-[2.75rem] border-[10px] border-stone-900 bg-white shadow-2xl">
-              <div className="pointer-events-none absolute left-1/2 top-2 z-40 h-5 w-28 -translate-x-1/2 rounded-full bg-stone-900" />
-              <div className="h-full w-full overflow-y-auto">
-                <InvitationRenderer
-                  templateCode={templateCode}
-                  data={data}
-                  guestName={previewGuest}
-                  showWatermark={planType === 'trial'}
-                  previewMode
+            {/* Phone Bezel (Real 375px Mobile Viewport Iframe so responsive CSS & fixed 3D layers render 100% accurately) */}
+            <div className="relative flex h-[740px] w-full max-w-[395px] flex-col overflow-hidden rounded-[2.75rem] border-[10px] border-stone-900 bg-stone-900 shadow-2xl">
+              <div className="flex h-6 shrink-0 items-center justify-center bg-stone-900">
+                <div className="h-3.5 w-24 rounded-full bg-stone-800" />
+              </div>
+              <div className="relative flex-1 overflow-hidden rounded-b-[2rem] bg-white">
+                <iframe
+                  ref={previewIframeRef}
+                  src="/builder/preview"
+                  title="Xem trước thiệp cưới Live"
+                  onLoad={sendPreviewToIframe}
+                  className="h-full w-full border-0 bg-white"
                 />
               </div>
             </div>

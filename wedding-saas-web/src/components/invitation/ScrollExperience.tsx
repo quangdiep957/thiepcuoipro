@@ -9,6 +9,7 @@ import {
   AmbientEffectType,
   resolveDefaultEffectForTemplate,
 } from '../effects/AmbientEffectsOverlay';
+import { isLimitedTemplateCode } from '@/lib/limitedConfig';
 
 interface Props {
   accentColor?: string;
@@ -157,6 +158,8 @@ export function ScrollExperience({
 
   const currentOpt =
     AMBIENT_EFFECT_OPTIONS.find((o) => o.key === activeEffect) || AMBIENT_EFFECT_OPTIONS[0];
+  const isLimited = Boolean(templateCode && isLimitedTemplateCode(templateCode));
+  const shouldRenderAmbientOverlay = !isLimited || (effectType && effectType !== 'auto');
 
   return (
     <div ref={stageRef} className="invitation-stage relative">
@@ -168,15 +171,17 @@ export function ScrollExperience({
         />
       )}
 
-      {/* Rich Falling Ambient Effect (Hoa Dao, Hoa Mai, Snow, Hearts, Gold Sparkles, Autumn Leaves) */}
-      <AmbientEffectsOverlay effect={activeEffect} contained={previewMode} />
+      {/* Rich Falling Ambient Effect (skip duplicate layer on Limited 3D templates unless user explicitly chose one) */}
+      {shouldRenderAmbientOverlay && (
+        <AmbientEffectsOverlay effect={activeEffect} contained={previewMode} />
+      )}
 
       {children}
 
-      {/* Bottom-Left Controls: Effect Switcher + Back-To-Top */}
+      {/* Bottom-Left Controls: Effect Switcher (hidden on Limited templates) + Back-To-Top */}
       {!previewMode && (
         <div className="fixed bottom-5 left-4 z-40 flex flex-col items-start gap-2">
-          {effectMenuOpen && (
+          {!isLimited && effectMenuOpen && (
             <div className="w-56 overflow-hidden rounded-2xl border border-stone-200 bg-white/95 p-2 text-stone-900 shadow-2xl backdrop-blur-md">
               <div className="flex items-center justify-between border-b border-stone-100 px-2 py-1.5">
                 <span className="flex items-center gap-1.5 text-xs font-bold">
@@ -234,19 +239,21 @@ export function ScrollExperience({
               </motion.button>
             )}
 
-            <button
-              type="button"
-              onClick={() => setEffectMenuOpen((v) => !v)}
-              title="Đổi hiệu ứng tuyết rơi, hoa đào, hoa mai..."
-              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/40 bg-stone-900/75 px-3 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-stone-900"
-            >
-              {currentOpt.iconSrc ? (
-                <img src={currentOpt.iconSrc} alt="" className="h-4 w-4 object-contain" />
-              ) : (
-                <span>{currentOpt.emoji}</span>
-              )}
-              <span className="hidden sm:inline">{currentOpt.label}</span>
-            </button>
+            {!isLimited && (
+              <button
+                type="button"
+                onClick={() => setEffectMenuOpen((v) => !v)}
+                title="Đổi hiệu ứng tuyết rơi, hoa đào, hoa mai..."
+                className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/40 bg-stone-900/75 px-3 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-stone-900"
+              >
+                {currentOpt.iconSrc ? (
+                  <img src={currentOpt.iconSrc} alt="" className="h-4 w-4 object-contain" />
+                ) : (
+                  <span>{currentOpt.emoji}</span>
+                )}
+                <span className="hidden sm:inline">{currentOpt.label}</span>
+              </button>
+            )}
           </div>
         </div>
       )}
