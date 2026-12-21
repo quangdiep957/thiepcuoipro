@@ -1,20 +1,134 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { API_URL, BRAND_NAME } from '@/lib/api';
+import { TEMPLATE_SEO_CATALOG } from '@/lib/seo';
 import { PublicWeddingResponse } from '@/lib/types';
 import { InvitationClientPage } from './InvitationClientPage';
 
+function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingResponse | null {
+  const tpl = TEMPLATE_SEO_CATALOG.find((t) => t.previewSlug === slug);
+  if (!tpl) return null;
+
+  const prettyGuest = guestCode
+    ? decodeURIComponent(guestCode)
+        .replace(/[-_+]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase())
+    : null;
+
+  return {
+    wedding: {
+      id: 0,
+      slug,
+      planType: 'pro',
+      status: 'published',
+      expiresAt: null,
+      viewCount: 256,
+      showWatermark: false,
+      template: {
+        id: 0,
+        code: tpl.code,
+        name: tpl.name,
+        category: tpl.category,
+        tier: tpl.tier,
+      },
+      weddingData: {
+        couple: {
+          groom: {
+            fullName: 'Nguyễn Minh Tuấn',
+            shortName: 'Minh Tuấn',
+            parentTitle: 'Con ông Nguyễn Văn Hùng & Bà Trần Thị Lan',
+            avatarUrl:
+              'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
+            bank: { bankId: 'VCB', accountNo: '1029384756', accountName: 'NGUYEN MINH TUAN' },
+          },
+          bride: {
+            fullName: 'Trần Thu Hà',
+            shortName: 'Thu Hà',
+            parentTitle: 'Con ông Trần Văn Dũng & Bà Lê Thị Mai',
+            avatarUrl:
+              'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+            bank: { bankId: 'MB', accountNo: '0987654321', accountName: 'TRAN THU HA' },
+          },
+        },
+        events: [
+          {
+            id: 'vu-quy',
+            title: 'Lễ Vu Quy',
+            dateTime: '2026-12-28T09:00:00+07:00',
+            lunarDate: 'Ngày 20 tháng 11 năm Bính Ngọ',
+            venueName: 'Tư Gia Nhà Gái',
+            address: '123 Cầu Giấy, Quận Cầu Giấy, Hà Nội',
+            mapUrl: 'https://maps.google.com/?q=Cau+Giay+Ha+Noi',
+          },
+          {
+            id: 'tiec-cuoi',
+            title: 'Tiệc Cưới Thân Mật',
+            dateTime: '2026-12-28T17:30:00+07:00',
+            lunarDate: 'Ngày 20 tháng 11 năm Bính Ngọ',
+            venueName: 'Trung Tâm Tiệc Cưới Trống Đồng Palace',
+            address: '456 Nguyễn Trãi, Quận Thanh Xuân, Hà Nội',
+            mapUrl: 'https://maps.google.com/?q=Nguyen+Trai+Ha+Noi',
+          },
+        ],
+        media: {
+          coverImage: tpl.thumbnailUrl,
+          gallery: [
+            'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
+            'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80',
+            'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80',
+            'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=80',
+          ],
+          musicUrl: 'https://cdn.pixabay.com/download/audio/2022/02/07/audio_c527a921cb.mp3',
+        },
+        content: {
+          greetingTitle: 'Trân trọng kính mời',
+          invitationMessage:
+            'Sự hiện diện và lời chúc phúc của quý khách là món quà vô giá, góp phần làm trọn vẹn ngày vui của hai gia đình chúng tôi.',
+          quote: 'Hạnh phúc không phải là điểm đến, mà là hành trình ta nắm tay nhau đi suốt cuộc đời.',
+          loveStory: [
+            {
+              year: '2022',
+              title: 'Lần đầu gặp gỡ',
+              description: 'Một chiều thu Hà Nội dưới tán cây hoàng lan, ánh mắt giao nhau và câu chuyện kéo dài đến tận khuya.',
+            },
+            {
+              year: '2026',
+              title: 'Về chung một nhà',
+              description: 'Khoảnh khắc chiếc nhẫn được trao đi, đánh dấu khởi đầu cho chương mới tràn đầy yêu thương.',
+            },
+          ],
+        },
+        settings: {
+          showCountdown: true,
+          showRsvp: true,
+          showWishes: true,
+          showGiftQr: true,
+          primaryColor: '#8B1E24',
+          fontFamily: 'Playfair Display',
+        },
+      },
+    },
+    guest: prettyGuest ? { guestName: prettyGuest, guestGroup: null, guestCode: guestCode! } : null,
+    wishes: [],
+  };
+}
+
 async function fetchPublicWedding(slug: string, guestCode?: string): Promise<PublicWeddingResponse | null> {
-  try {
-    const query = guestCode ? `?g=${encodeURIComponent(guestCode)}` : '';
-    const res = await fetch(`${API_URL}/api/public/weddings/${encodeURIComponent(slug)}${query}`, {
-      cache: 'no-store',
-    });
-    if (!res.ok) return null;
-    return (await res.json()) as PublicWeddingResponse;
-  } catch {
-    return null;
+  const baseUrl = (process.env.API_URL || API_URL).replace(/\/+$/, '');
+  const query = guestCode ? `?g=${encodeURIComponent(guestCode)}` : '';
+  const url = `${baseUrl}/api/public/weddings/${encodeURIComponent(slug)}${query}`;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.ok) return (await res.json()) as PublicWeddingResponse;
+      if (res.status === 404) break;
+    } catch {
+      // retry once in case Render Free API is waking up
+    }
   }
+
+  return buildDemoFallback(slug, guestCode);
 }
 
 export async function generateMetadata({

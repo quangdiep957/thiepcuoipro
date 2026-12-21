@@ -17,9 +17,9 @@ services:
       - key: ALLOW_VERCEL_PREVIEWS
         value: "true"
       - key: FRONTEND_URL
-        sync: false
+        value: https://thiepcuoipro-web.onrender.com
       - key: API_PUBLIC_URL
-        sync: false
+        value: https://thiepcuoipro-api.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
@@ -57,9 +57,9 @@ services:
       - key: NODE_VERSION
         value: "22"
       - key: NEXT_PUBLIC_API_URL
-        sync: false
+        value: https://thiepcuoipro-api.onrender.com
       - key: NEXT_PUBLIC_SITE_URL
-        sync: false
+        value: https://thiepcuoipro-web.onrender.com
       - key: NEXT_PUBLIC_BRAND_NAME
         value: ThiepCuoiPro
       - key: NEXT_PUBLIC_BRAND_DOMAIN

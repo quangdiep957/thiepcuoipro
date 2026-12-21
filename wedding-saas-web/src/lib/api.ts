@@ -1,8 +1,23 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
+function normalizeUrl(raw: string | undefined, fallback: string) {
+  const val = (raw || '').trim();
+  if (!val) return fallback;
+  const withProto = /^https?:\/\//i.test(val) ? val : `https://${val}`;
+  return withProto.replace(/\/+$/, '');
+}
 
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const DEFAULT_API_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://thiepcuoipro-api.onrender.com'
+    : 'http://localhost:4000';
+
+const DEFAULT_SITE_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://thiepcuoipro-web.onrender.com'
+    : 'http://localhost:3000';
+
+export const API_URL = normalizeUrl(process.env.NEXT_PUBLIC_API_URL, DEFAULT_API_URL);
+
+export const SITE_URL = normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL, DEFAULT_SITE_URL);
 
 export const BRAND_NAME =
   process.env.NEXT_PUBLIC_BRAND_NAME || 'ThiepCuoiPro';
