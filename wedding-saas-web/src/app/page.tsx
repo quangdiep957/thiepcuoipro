@@ -559,8 +559,8 @@ export default function BrandLandingPage() {
             </Link>
           </div>
 
-          {/* LIMITED EDITION SPOTLIGHT DUO (SƠN LÂM 3D + GIÁNG SINH 3D) */}
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          {/* LIMITED EDITION SPOTLIGHT TRIO (SƠN LÂM 3D + GIÁNG SINH 3D + LỄ ĐƯỜNG HOÀNG GIA 3D) */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-3">
             {/* Limited #1: Forest 3D */}
             <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-emerald-700/35 bg-gradient-to-br from-[#09291E] via-[#124432] to-[#0B2E22] p-6 text-white shadow-2xl">
               <div>
@@ -642,6 +642,50 @@ export default function BrandLandingPage() {
                 </Link>
                 <Link
                   href="/mau-thiep/christmas-santa-3d"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition"
+                >
+                  Chi tiết
+                </Link>
+              </div>
+            </div>
+
+            {/* Limited #3: Royal Wedding 3D */}
+            <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-amber-300/60 bg-gradient-to-br from-[#520C14] via-[#7A1824] to-[#2E080E] p-6 text-white shadow-2xl">
+              <div>
+                <Link
+                  href="/demo-royal-wedding-3d?g=hoang-nam"
+                  target="_blank"
+                  className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl border-2 border-amber-300/70 shadow-xl"
+                >
+                  <TemplateMiniPreview
+                    code="royal-wedding-3d"
+                    name="Lễ Đường Hoàng Gia 3D — Bản Limited Chuẩn Đám Cưới"
+                  />
+                </Link>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/75 bg-amber-400/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
+                  <Crown className="h-3.5 w-3.5" />
+                  LIMITED EDITION #03 • CHUẨN ĐÁM CƯỚI 3D
+                </span>
+                <h3 className="mt-2.5 font-serif-luxury text-2xl font-bold text-amber-100">
+                  Lễ Đường Hoàng Gia 3D — Cổng Hoa 5 Sao, Bồ Câu Trắng &amp; Kỷ Vật Cưới
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-rose-100/85">
+                  4 sảnh lễ đường thực cảnh 5 sao xuyên suốt trang: đôi bồ câu trắng mang tin hỷ, 5
+                  kỷ vật cưới rút ảnh bí mật, hộp Song Hỷ bốc quẻ cát tường &amp; 4 dạng hiển thị
+                  chuẩn cưới sang trọng!
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link
+                  href="/demo-royal-wedding-3d?g=hoang-nam"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Trải Nghiệm Lễ Đường 3D
+                </Link>
+                <Link
+                  href="/mau-thiep/royal-wedding-3d"
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition"
                 >
                   Chi tiết

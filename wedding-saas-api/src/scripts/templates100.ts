@@ -40,6 +40,19 @@ export const TEMPLATES_100: SeedTemplate[] = [
     "effectType": "tuyet-roi"
   },
   {
+    "code": "royal-wedding-3d",
+    "name": "Lễ Đường Hoàng Gia 3D — Bản Limited Chuẩn Đám Cưới Sang Trọng",
+    "category": "interactive",
+    "tier": "pro",
+    "description": "Phiên bản Limited chuẩn đám cưới 3D: 4 sảnh lễ đường thực cảnh 5 sao, đôi bồ câu trắng mang tin hỷ, 5 kỷ vật cưới rút ảnh bí mật, hộp Song Hỷ bốc quẻ & 4 dạng hiển thị.",
+    "thumbnailUrl": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80",
+    "previewSlug": "demo-royal-wedding-3d",
+    "sortOrder": 0,
+    "primaryColor": "#9E1C25",
+    "fontFamily": "Playfair Display",
+    "effectType": "hoa-dao"
+  },
+  {
     "code": "wax-seal-red",
     "name": "Wax Seal Red — Phong Bì Dấu Sáp Đỏ",
     "category": "interactive",

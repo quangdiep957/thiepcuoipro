@@ -169,6 +169,46 @@ export function TemplateMiniPreview({
     );
   }
 
+  // LIMITED EDITION 3: Lễ Đường Hoàng Gia 3D (Classic Luxury Wedding Hall, Floral Pillars & White Doves)
+  if (code === 'royal-wedding-3d') {
+    return (
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#3B080F] p-3 text-center text-white">
+        <img
+          src="/effects/royal-wedding/bg-crimson-ballroom.jpg"
+          alt={name}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-rose-950/60 via-rose-950/20 to-rose-950/85" />
+        <img
+          src="/effects/forest/real/dove-white-flight.webp"
+          alt=""
+          className="relative z-10 mt-5 h-12 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)] transition duration-500 group-hover:scale-105"
+        />
+        <div className="relative z-10 mt-1.5 rounded-2xl border border-amber-300/70 bg-[#4A0A12]/75 px-3.5 py-1.5 backdrop-blur-sm">
+          <span className="text-[7px] font-extrabold uppercase tracking-[0.26em] text-amber-300">
+            ★ LIMITED LỄ ĐƯỜNG 3D
+          </span>
+          <p className="mt-0.5 font-script-wedding text-base leading-none text-amber-200">
+            {coupleText}
+          </p>
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
+          <img
+            src="/effects/royal-wedding/floral-pillar.webp"
+            alt=""
+            className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
+          />
+          <img
+            src="/effects/royal-wedding/floral-pillar.webp"
+            alt=""
+            className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
+          />
+        </div>
+      </div>
+    );
+  }
+
   // Concept: Spotify Playlist
   if (code === 'spotify-playlist') {
     return (

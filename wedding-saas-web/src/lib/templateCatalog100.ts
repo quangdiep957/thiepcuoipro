@@ -204,6 +204,7 @@ const CUSTOM_23_BASE: Array<
 > = [
   { id: 0, code: 'forest-wildlife-3d', name: 'Sơn Lâm Kỳ Cảnh 3D — Bản Limited Thiên Nhiên Núi Rừng', shortTitle: 'Sơn Lâm 3D Limited', category: 'interactive', categoryLabel: 'Limited 3D Độc Quyền', tier: 'pro', priceVnd: 499000, colorTag: 'green', previewSlug: 'demo-forest-wildlife-3d', thumbnailUrl: photoAt(4), description: 'Phiên bản Limited thực cảnh 100% ảnh thật: 5 khung cảnh núi rừng, bồ câu trắng bay mở ảnh 3D, bướm thật vỗ cánh & hộp quà rừng xanh.', isCustomReact: true, isLimited: true },
   { id: 101, code: 'christmas-santa-3d', name: 'Giáng Sinh An Lành 3D — Bản Limited Ông Già Noel & Tuần Lộc', shortTitle: 'Giáng Sinh 3D Limited', category: 'interactive', categoryLabel: 'Limited Noel 3D', tier: 'pro', priceVnd: 499000, colorTag: 'red', previewSlug: 'demo-christmas-santa-3d', thumbnailUrl: photoAt(17), description: 'Phiên bản Limited Giáng Sinh 3D xuyên suốt toàn trang: bắt Ông Già Noel cưỡi tuần lộc thả quà, dây 5 tất đỏ rút ảnh bí mật, tuần lộc lật ảnh 3D & tuyết rơi.', isCustomReact: true, isLimited: true },
+  { id: 102, code: 'royal-wedding-3d', name: 'Lễ Đường Hoàng Gia 3D — Bản Limited Chuẩn Đám Cưới Sang Trọng', shortTitle: 'Lễ Đường 3D Limited', category: 'interactive', categoryLabel: 'Limited Đám Cưới 3D', tier: 'pro', priceVnd: 499000, colorTag: 'gold', previewSlug: 'demo-royal-wedding-3d', thumbnailUrl: photoAt(0), description: 'Phiên bản Limited chuẩn đám cưới 3D xuyên suốt toàn trang: 4 sảnh lễ đường thực cảnh 5 sao, bồ câu trắng mang tin hỷ, 5 kỷ vật cưới rút ảnh bí mật, hộp Song Hỷ bốc quẻ & 4 dạng hiển thị.', isCustomReact: true, isLimited: true },
   { id: 1, code: 'wax-seal-red', name: 'Wax Seal Red — Phong Bì Dấu Sáp Đỏ', shortTitle: 'Phong Bì Dấu Sáp Đỏ', category: 'interactive', categoryLabel: CAT_LABELS.interactive, tier: 'pro', priceVnd: 349000, colorTag: 'red', previewSlug: 'demo-wax-seal-red', thumbnailUrl: photoAt(0), description: 'Chạm dấu sáp đỏ mở phong bì hoàng gia cùng nhạc nền tự động.', isCustomReact: true },
   { id: 2, code: 'song-hy-curtain', name: 'Song Hỷ Khai Màn — Cửa Nhung Đỏ', shortTitle: 'Cửa Mở Song Hỷ', category: 'interactive', categoryLabel: CAT_LABELS.interactive, tier: 'pro', priceVnd: 349000, colorTag: 'red', previewSlug: 'demo-song-hy-curtain', thumbnailUrl: photoAt(1), description: 'Đôi cánh cửa Song Hỷ ánh kim mở ra lễ đường sang trọng.', isCustomReact: true },
   { id: 3, code: 'traditional-heritage', name: 'Triện Son Giấy Dó — Cổ Điển Việt Nam', shortTitle: 'Triện Son Giấy Dó', category: 'traditional', categoryLabel: CAT_LABELS.traditional, tier: 'basic', priceVnd: 199000, colorTag: 'red', previewSlug: 'demo-traditional-heritage', thumbnailUrl: photoAt(2), description: 'Tông đỏ trầm và giấy dó truyền thống, đầy đủ lễ nghi Song Thân.', isCustomReact: true },
@@ -234,14 +235,19 @@ const CUSTOM_23: MasterTemplateEntry[] = CUSTOM_23_BASE.map((t, i) => ({
   secondaryThumbUrl: photoAt(i + 11),
   tertiaryThumbUrl: photoAt(i + 23),
   demoPersona:
-    t.code === 'forest-wildlife-3d' || t.code === 'christmas-santa-3d'
+    t.code === 'forest-wildlife-3d' ||
+    t.code === 'christmas-santa-3d' ||
+    t.code === 'royal-wedding-3d'
       ? {
           groomShort: 'Quang Điệp',
           groomFull: 'Bùi Quang Điệp',
           brideShort: 'Minh Anh',
           brideFull: 'Nguyễn Minh Anh',
           dateDisplay: t.code === 'christmas-santa-3d' ? '24.12.2026' : '28.12.2026',
-          isoDate: t.code === 'christmas-santa-3d' ? '2026-12-24T18:00:00+07:00' : '2026-12-28T17:30:00+07:00',
+          isoDate:
+            t.code === 'christmas-santa-3d'
+              ? '2026-12-24T18:00:00+07:00'
+              : '2026-12-28T17:30:00+07:00',
         }
       : DEMO_PERSONAS[i % DEMO_PERSONAS.length],
 }));
