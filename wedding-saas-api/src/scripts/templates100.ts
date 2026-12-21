@@ -14,6 +14,19 @@ export interface SeedTemplate {
 
 export const TEMPLATES_100: SeedTemplate[] = [
   {
+    "code": "forest-wildlife-3d",
+    "name": "Sơn Lâm Kỳ Cảnh 3D — Bản Limited Thiên Nhiên Núi Rừng",
+    "category": "interactive",
+    "tier": "pro",
+    "description": "Phiên bản Limited độc quyền: rừng thông 3D đung đưa, bướm vỗ cánh 3D, chim bay, hươu nai & thỏ rừng sống động + 3 chế độ Bình Minh / Hoàng Hôn / Đêm Đom Đóm.",
+    "thumbnailUrl": "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80",
+    "previewSlug": "demo-forest-wildlife-3d",
+    "sortOrder": 0,
+    "primaryColor": "#155E47",
+    "fontFamily": "Playfair Display",
+    "effectType": "la-thu"
+  },
+  {
     "code": "wax-seal-red",
     "name": "Wax Seal Red — Phong Bì Dấu Sáp Đỏ",
     "category": "interactive",

@@ -559,6 +559,55 @@ export default function BrandLandingPage() {
             </Link>
           </div>
 
+          {/* LIMITED EDITION SPOTLIGHT BANNER */}
+          <div className="mt-8 overflow-hidden rounded-[2rem] border-2 border-emerald-700/30 bg-gradient-to-r from-[#09291E] via-[#124432] to-[#0B2E22] p-6 text-white shadow-2xl sm:p-8">
+            <div className="grid items-center gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-400/15 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.28em] text-amber-200">
+                  <Crown className="h-3.5 w-3.5" />
+                  BẢN LIMITED ĐỘC QUYỀN • SIGNATURE SERIES
+                </span>
+                <h3 className="mt-3 font-serif-luxury text-2xl font-bold text-white sm:text-3xl">
+                  Sơn Lâm Kỳ Cảnh 3D — Thiên Nhiên Núi Rừng &amp; Muôn Vật Sống Động
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-emerald-100/85">
+                  Phiên bản Limited dành riêng với không gian núi rừng 3D đa tầng tương tác: cây
+                  thông đung đưa theo gió, bướm vỗ cánh 3D, chim bồ câu bay qua thung lũng, hươu nai
+                  &amp; thỏ rừng sống động cùng 3 chế độ ánh sáng{' '}
+                  <strong className="text-amber-200">Bình Minh • Hoàng Hôn • Đêm Đom Đóm</strong>.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <Link
+                    href="/demo-forest-wildlife-3d?g=hoang-nam"
+                    target="_blank"
+                    className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Trải Nghiệm Bản Limited 3D Ngay
+                  </Link>
+                  <Link
+                    href="/mau-thiep/forest-wildlife-3d"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
+                  >
+                    Xem Chi Tiết Phiên Bản
+                  </Link>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <Link
+                  href="/demo-forest-wildlife-3d?g=hoang-nam"
+                  target="_blank"
+                  className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border-2 border-amber-300/50 shadow-2xl"
+                >
+                  <TemplateMiniPreview
+                    code="forest-wildlife-3d"
+                    name="Sơn Lâm Kỳ Cảnh 3D — Bản Limited"
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {STYLE_COLLECTIONS.map((col) => {
               const tpl = TEMPLATE_BY_CODE[col.code];

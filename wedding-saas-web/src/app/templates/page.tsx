@@ -274,14 +274,16 @@ export default function TemplatesPage() {
                     </div>
                     <span
                       className={`absolute right-3 top-3 z-20 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase shadow-xs ${
-                        tpl.tier === 'pro'
+                        tpl.isLimited
+                          ? 'bg-gradient-to-r from-amber-300 to-yellow-500 text-stone-950 ring-2 ring-white/80'
+                          : tpl.tier === 'pro'
                           ? 'bg-amber-400 text-stone-950'
                           : tpl.tier === 'free'
                           ? 'bg-emerald-500 text-white'
                           : 'bg-stone-900 text-white'
                       }`}
                     >
-                      {tpl.tier}
+                      {tpl.isLimited ? '★ LIMITED' : tpl.tier}
                     </span>
                     {tpl.theme && (
                       <span

@@ -108,6 +108,7 @@ export interface MasterTemplateEntry {
   description: string;
   demoPersona: DemoPersona;
   isCustomReact?: boolean;
+  isLimited?: boolean;
   theme?: DynamicThemePreset;
 }
 
@@ -197,10 +198,11 @@ const CAT_LABELS: Record<MasterTemplateEntry['category'], string> = {
 
 const photoAt = (i: number) => PHOTOS[((i % PHOTOS.length) + PHOTOS.length) % PHOTOS.length];
 
-// 23 Hand-Crafted Flagship Custom React Templates — each gets a unique photo & persona
+// 24 Hand-Crafted Flagship Custom React Templates — starting with #00 LIMITED EDITION 3D Nature!
 const CUSTOM_23_BASE: Array<
   Omit<MasterTemplateEntry, 'secondaryThumbUrl' | 'tertiaryThumbUrl' | 'demoPersona'>
 > = [
+  { id: 0, code: 'forest-wildlife-3d', name: 'Sơn Lâm Kỳ Cảnh 3D — Bản Limited Thiên Nhiên Núi Rừng', shortTitle: 'Sơn Lâm 3D Limited', category: 'interactive', categoryLabel: 'Limited 3D Độc Quyền', tier: 'pro', priceVnd: 499000, colorTag: 'green', previewSlug: 'demo-forest-wildlife-3d', thumbnailUrl: photoAt(4), description: 'Phiên bản Limited độc quyền: rừng thông 3D đung đưa, bướm vỗ cánh 3D, chim hạc bay, hươu nai & thỏ rừng hoạt động sống động + 3 khung cảnh Bình Minh / Hoàng Hôn / Đêm Đom Đóm.', isCustomReact: true, isLimited: true },
   { id: 1, code: 'wax-seal-red', name: 'Wax Seal Red — Phong Bì Dấu Sáp Đỏ', shortTitle: 'Phong Bì Dấu Sáp Đỏ', category: 'interactive', categoryLabel: CAT_LABELS.interactive, tier: 'pro', priceVnd: 349000, colorTag: 'red', previewSlug: 'demo-wax-seal-red', thumbnailUrl: photoAt(0), description: 'Chạm dấu sáp đỏ mở phong bì hoàng gia cùng nhạc nền tự động.', isCustomReact: true },
   { id: 2, code: 'song-hy-curtain', name: 'Song Hỷ Khai Màn — Cửa Nhung Đỏ', shortTitle: 'Cửa Mở Song Hỷ', category: 'interactive', categoryLabel: CAT_LABELS.interactive, tier: 'pro', priceVnd: 349000, colorTag: 'red', previewSlug: 'demo-song-hy-curtain', thumbnailUrl: photoAt(1), description: 'Đôi cánh cửa Song Hỷ ánh kim mở ra lễ đường sang trọng.', isCustomReact: true },
   { id: 3, code: 'traditional-heritage', name: 'Triện Son Giấy Dó — Cổ Điển Việt Nam', shortTitle: 'Triện Son Giấy Dó', category: 'traditional', categoryLabel: CAT_LABELS.traditional, tier: 'basic', priceVnd: 199000, colorTag: 'red', previewSlug: 'demo-traditional-heritage', thumbnailUrl: photoAt(2), description: 'Tông đỏ trầm và giấy dó truyền thống, đầy đủ lễ nghi Song Thân.', isCustomReact: true },
@@ -230,7 +232,17 @@ const CUSTOM_23: MasterTemplateEntry[] = CUSTOM_23_BASE.map((t, i) => ({
   ...t,
   secondaryThumbUrl: photoAt(i + 11),
   tertiaryThumbUrl: photoAt(i + 23),
-  demoPersona: DEMO_PERSONAS[i % DEMO_PERSONAS.length],
+  demoPersona:
+    t.code === 'forest-wildlife-3d'
+      ? {
+          groomShort: 'Quang Điệp',
+          groomFull: 'Bùi Quang Điệp',
+          brideShort: 'Minh Anh',
+          brideFull: 'Nguyễn Minh Anh',
+          dateDisplay: '28.12.2026',
+          isoDate: '2026-12-28T17:30:00+07:00',
+        }
+      : DEMO_PERSONAS[i % DEMO_PERSONAS.length],
 }));
 
 // 77 Curated Dynamic-Engine Themes Distributed Evenly Across 16 Truly Distinct Hero & Page Architectures
