@@ -2,7 +2,20 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '../src/config/prisma';
 import { createDefaultWeddingData } from '../src/schemas/weddingData';
 
-const TEMPLATES = [
+interface SeedTemplate {
+  code: string;
+  name: string;
+  category: string;
+  tier: 'free' | 'basic' | 'pro';
+  description: string;
+  thumbnailUrl: string;
+  previewSlug: string;
+  sortOrder: number;
+  primaryColor: string;
+  fontFamily: string;
+}
+
+const TEMPLATES: SeedTemplate[] = [
   {
     code: 'wax-seal-red',
     name: 'Wax Seal Red — Phong Bì Dấu Sáp',
