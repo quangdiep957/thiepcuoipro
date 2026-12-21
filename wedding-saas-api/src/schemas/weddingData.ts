@@ -74,6 +74,19 @@ export const weddingDataSchema = z.object({
     effectType: z
       .enum(['auto', 'hoa-dao', 'hoa-mai', 'tuyet-roi', 'trai-tim', 'kim-tuyen', 'la-thu', 'none'])
       .optional(),
+    albumMode: z
+      .enum([
+        'auto',
+        'coverflow',
+        'flipbook',
+        'marquee',
+        'accordion',
+        'heart-mosaic',
+        'polaroid',
+        'editorial',
+        'slideshow',
+      ])
+      .optional(),
   }),
 });
 
@@ -137,6 +150,8 @@ export function createDefaultWeddingData(overrides?: Partial<WeddingData>): Wedd
         'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=80',
         'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80',
         'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80',
+        'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80',
       ],
       musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
     },

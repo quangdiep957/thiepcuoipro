@@ -144,12 +144,79 @@ body {
   will-change: transform, opacity;
 }
 
+/* Infinite Cinema Filmstrip Marquee (Dual-direction smooth GPU scroll) */
+@keyframes album-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes album-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.album-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: album-marquee-left 34s linear infinite;
+  will-change: transform;
+}
+
+.album-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: album-marquee-right 38s linear infinite;
+  will-change: transform;
+}
+
+.album-marquee-track:hover .album-marquee-left,
+.album-marquee-track:hover .album-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Subtle glossy sheen across luxury wedding photos */
+@keyframes photo-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.group:hover .photo-sheen-sweep {
+  animation: photo-sheen 0.95s ease-out forwards;
+}
+
+/* Hide scrollbars on sleek pill switcher bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal-item {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
     transition: none !important;
+  }
+  .ambient-fall-a,
+  .ambient-fall-b,
+  .album-marquee-left,
+  .album-marquee-right {
+    animation: none !important;
   }
   .ambient-fall-a,
   .ambient-fall-b {

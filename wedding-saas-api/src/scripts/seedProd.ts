@@ -48,8 +48,14 @@ export async function runSeed() {
   ]);
 
   if (existingCount >= TEMPLATES_100.length) {
-    console.log('[Seed] All 100 templates already present — fast startup!');
-    return;
+    // Check if demo gallery already upgraded to 8 photos; if not, enrich once
+    const sampleDemo = await prisma.wedding.findUnique({ where: { slug: 'demo-wax-seal-red' } });
+    const parsedSample = sampleDemo ? JSON.parse(sampleDemo.weddingDataJson) : null;
+    if ((parsedSample?.media?.gallery?.length ?? 0) >= 8) {
+      console.log('[Seed] All 100 templates & 8-photo demo galleries ready — fast startup!');
+      return;
+    }
+    console.log('[Seed] Enriching demo galleries to 8 high-res wedding photos...');
   }
 
   const expiresNextYear = new Date();
@@ -71,6 +77,8 @@ export async function runSeed() {
               'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=80',
               'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80',
               'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80',
+              'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80',
             ],
             musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
           },

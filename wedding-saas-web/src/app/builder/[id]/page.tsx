@@ -24,6 +24,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
+import { ALBUM_STYLE_OPTIONS, AlbumModeSetting } from '@/components/invitation/GalleryLightbox';
 import { AMBIENT_EFFECT_OPTIONS, AmbientEffectType } from '@/components/effects/AmbientEffectsOverlay';
 import { apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
@@ -818,6 +819,66 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                         </button>
                       </div>
                     ))}
+                  </div>
+
+                  {/* 8-Style Album Presentation Picker */}
+                  <div className="mt-5 rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-xs font-bold uppercase tracking-wider text-stone-700">
+                        Kiểu hiển thị hiệu ứng Album ảnh (8 phong cách)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setData({
+                            ...data,
+                            settings: { ...data.settings, albumMode: 'auto' },
+                          })
+                        }
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition ${
+                          !data.settings.albumMode || data.settings.albumMode === 'auto'
+                            ? 'bg-[#8B1E24] text-white'
+                            : 'bg-white text-stone-600 border border-stone-300 hover:bg-stone-100'
+                        }`}
+                      >
+                        Mặc định theo mẫu
+                      </button>
+                    </div>
+                    <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {ALBUM_STYLE_OPTIONS.map((style) => {
+                        const selected = data.settings.albumMode === style.key;
+                        return (
+                          <button
+                            key={style.key}
+                            type="button"
+                            onClick={() =>
+                              setData({
+                                ...data,
+                                settings: {
+                                  ...data.settings,
+                                  albumMode: style.key as AlbumModeSetting,
+                                },
+                              })
+                            }
+                            className={`relative rounded-xl border-2 p-2.5 text-left transition ${
+                              selected
+                                ? 'border-[#8B1E24] bg-rose-50/80 shadow-xs'
+                                : 'border-stone-200 bg-white hover:border-stone-300'
+                            }`}
+                          >
+                            {style.badge && (
+                              <span className="absolute right-1.5 top-1.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-amber-800">
+                                {style.badge}
+                              </span>
+                            )}
+                            <p className="text-xs font-bold text-stone-900">{style.label}</p>
+                            <p className="mt-0.5 text-[10px] leading-snug text-stone-500">
+                              {style.shortDesc}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
 

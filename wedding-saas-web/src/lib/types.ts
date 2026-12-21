@@ -54,6 +54,16 @@ export interface WeddingData {
     primaryColor: string;
     fontFamily: string;
     effectType?: 'auto' | 'hoa-dao' | 'hoa-mai' | 'tuyet-roi' | 'trai-tim' | 'kim-tuyen' | 'la-thu' | 'none';
+    albumMode?:
+      | 'auto'
+      | 'coverflow'
+      | 'flipbook'
+      | 'marquee'
+      | 'accordion'
+      | 'heart-mosaic'
+      | 'polaroid'
+      | 'editorial'
+      | 'slideshow';
   };
 }
 

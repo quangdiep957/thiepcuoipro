@@ -7,6 +7,7 @@ import { TEMPLATE_BY_CODE } from '@/lib/templateCatalog100';
 import { RsvpItem, WeddingData } from '@/lib/types';
 import { AudioPlayer, AudioPlayerHandle } from './AudioPlayer';
 import { DynamicWeddingTemplate } from './DynamicWeddingTemplate';
+import { GalleryConfigProvider } from './GalleryLightbox';
 import { ScrollExperience } from './ScrollExperience';
 import { WatermarkBanner } from './WatermarkBanner';
 import { WaxSealRedTemplate } from './templates/WaxSealRedTemplate';
@@ -133,14 +134,22 @@ export function InvitationRenderer({
   return (
     <div className="relative" style={fontStyle}>
       {showWatermark && <WatermarkBanner />}
-      <ScrollExperience
-        accentColor={data.settings.primaryColor}
-        templateCode={templateCode}
-        effectType={data.settings.effectType}
-        previewMode={previewMode}
+      <GalleryConfigProvider
+        value={{
+          albumMode: data.settings.albumMode,
+          templateCode,
+          accentColor: data.settings.primaryColor,
+        }}
       >
-        {renderTemplate()}
-      </ScrollExperience>
+        <ScrollExperience
+          accentColor={data.settings.primaryColor}
+          templateCode={templateCode}
+          effectType={data.settings.effectType}
+          previewMode={previewMode}
+        >
+          {renderTemplate()}
+        </ScrollExperience>
+      </GalleryConfigProvider>
       {!previewMode && (
         <AudioPlayer
           ref={audioRef}

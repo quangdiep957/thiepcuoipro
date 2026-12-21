@@ -240,6 +240,17 @@ const DYNAMIC_77_SPECS: RawDynamicSpec[] = [
   ['song-ngu-hoang-gia-vi-en', 'Song Ngữ Hoàng Gia — Royal Bilingual VI/EN', 'traditional', 'pro', 'gold', 'royal-frame', 'crown', '#FBF8F1', '#FFFFFF', '#6E141B', '#2E1A18', '#786058', '#8C1B24', '#DFBA6E', '#E3D1AE', 'Cormorant Garamond', 'editorial', 'hoa-mai', 'Royal Bilingual VI • EN', 'Mở Thiệp / Open Card', 'Thiệp cưới hoàng gia đỏ vàng tích hợp nút đổi Song ngữ Việt – Anh tức thì.', 6, false, true],
 ];
 
+const ARCHETYPE_ALBUM_MODES: Record<DynamicLayoutArchetype, GalleryViewMode[]> = {
+  'gate-heritage': ['flipbook', 'accordion'],
+  'envelope-luxury': ['coverflow', 'flipbook', 'heart-mosaic'],
+  'gala-dark': ['marquee', 'coverflow', 'slideshow'],
+  'arch-botanical': ['heart-mosaic', 'accordion', 'coverflow'],
+  'royal-frame': ['flipbook', 'coverflow', 'accordion'],
+  'magazine-editorial': ['accordion', 'marquee', 'editorial'],
+  'polaroid-story': ['polaroid', 'heart-mosaic', 'flipbook'],
+  'split-modern': ['coverflow', 'marquee', 'accordion'],
+};
+
 const DYNAMIC_77: MasterTemplateEntry[] = DYNAMIC_77_SPECS.map((s, idx) => {
   const [
     code,
@@ -258,7 +269,7 @@ const DYNAMIC_77: MasterTemplateEntry[] = DYNAMIC_77_SPECS.map((s, idx) => {
     secondaryColor,
     borderColor,
     fontFamily,
-    albumMode,
+    _baseAlbumMode,
     effect,
     badgeText,
     openButtonText,
@@ -267,6 +278,9 @@ const DYNAMIC_77: MasterTemplateEntry[] = DYNAMIC_77_SPECS.map((s, idx) => {
     isDark,
     bilingual,
   ] = s;
+
+  const archetypeModes = ARCHETYPE_ALBUM_MODES[layout];
+  const albumMode: GalleryViewMode = archetypeModes[idx % archetypeModes.length] || _baseAlbumMode;
 
   return {
     id: 24 + idx,
