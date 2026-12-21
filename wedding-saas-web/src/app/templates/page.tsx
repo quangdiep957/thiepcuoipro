@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ExternalLink, Search, Sparkles } from 'lucide-react';
@@ -19,7 +19,7 @@ import {
   COLOR_FILTER_OPTIONS,
   TemplateColorTag,
 } from '@/lib/templateCatalog100';
-import { WeddingItem } from '@/lib/types';
+import { TemplateItem, WeddingItem } from '@/lib/types';
 
 const CATEGORIES = [
   { key: 'all', label: 'Tất cả (100)' },
@@ -48,10 +48,40 @@ export default function TemplatesPage() {
   const [tier, setTier] = useState('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [creatingCode, setCreatingCode] = useState<string | null>(null);
+  const [dbTemplates, setDbTemplates] = useState<TemplateItem[] | null>(null);
+
+  useEffect(() => {
+    const query = user?.role === 'admin' ? '?includeInactive=true' : '';
+    apiFetch<{ templates: TemplateItem[] }>(`/api/templates${query}`)
+      .then((res) => setDbTemplates(res.templates))
+      .catch(() => {
+        // Fallback to static catalog when API is sleeping/offline
+      });
+  }, [user?.role]);
+
+  const mergedTemplates = useMemo(() => {
+    if (!dbTemplates || dbTemplates.length === 0) return ALL_100_TEMPLATES;
+    const byCode = new Map(dbTemplates.map((t) => [t.code, t]));
+    return ALL_100_TEMPLATES.filter((t) => {
+      const live = byCode.get(t.code);
+      if (!live) return true;
+      return user?.role === 'admin' ? true : live.isActive;
+    }).map((t) => {
+      const live = byCode.get(t.code);
+      if (!live) return t;
+      return {
+        ...t,
+        name: live.name || t.name,
+        description: live.description || t.description,
+        tier: (live.tier as 'free' | 'basic' | 'pro') || t.tier,
+        thumbnailUrl: live.thumbnailUrl || t.thumbnailUrl,
+      };
+    });
+  }, [dbTemplates, user?.role]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return ALL_100_TEMPLATES.filter((t) => {
+    return mergedTemplates.filter((t) => {
       if (category !== 'all' && t.category !== category) return false;
       if (styleGroup !== 'all' && resolveVisualStyleGroup(t) !== styleGroup) return false;
       if (color !== 'all' && t.colorTag !== color) return false;
@@ -62,7 +92,7 @@ export default function TemplatesPage() {
       }
       return true;
     });
-  }, [search, category, styleGroup, color, tier]);
+  }, [mergedTemplates, search, category, styleGroup, color, tier]);
 
   const displayed = filtered.slice(0, visibleCount);
 

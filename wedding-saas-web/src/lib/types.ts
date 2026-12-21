@@ -159,6 +159,8 @@ export interface PublicWeddingResponse {
     expiresAt?: string | null;
     viewCount: number;
     showWatermark: boolean;
+    createdAt?: string;
+    updatedAt?: string;
     template: {
       id: number;
       code: string;

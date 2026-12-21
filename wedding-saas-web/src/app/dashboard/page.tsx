@@ -14,6 +14,7 @@ import {
   Pencil,
   Plus,
   Trash2,
+  Unlock,
   Users,
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
@@ -43,7 +44,9 @@ export default function DashboardPage() {
 
     Promise.all([
       apiFetch<{ weddings: WeddingItem[] }>('/api/weddings'),
-      apiFetch<{ templates: TemplateItem[] }>('/api/templates'),
+      apiFetch<{ templates: TemplateItem[] }>(
+        user.role === 'admin' ? '/api/templates?includeInactive=true' : '/api/templates'
+      ),
     ])
       .then(([wRes, tRes]) => {
         setWeddings(wRes.weddings);
@@ -80,6 +83,18 @@ export default function DashboardPage() {
     }
     await apiFetch(`/api/weddings/${id}`, { method: 'DELETE' });
     setWeddings((prev) => prev.filter((w) => w.id !== id));
+  };
+
+  const handleAdminUnlock = async (id: number) => {
+    try {
+      const res = await apiFetch<{ wedding: WeddingItem }>(`/api/weddings/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ unlockFull: true }),
+      });
+      setWeddings((prev) => prev.map((w) => (w.id === id ? res.wedding : w)));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : 'Không thể mở khóa thiệp');
+    }
   };
 
   const copyLink = (slug: string) => {
@@ -258,13 +273,24 @@ export default function DashboardPage() {
                       RSVP & Excel
                     </Link>
                     {w.planType === 'trial' ? (
-                      <Link
-                        href={`/checkout/${w.id}`}
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B1E24] to-[#b8323a] px-3 py-2 text-xs font-semibold text-white hover:opacity-95 transition"
-                      >
-                        <Crown className="h-3.5 w-3.5" />
-                        Nâng cấp
-                      </Link>
+                      user?.role === 'admin' ? (
+                        <button
+                          type="button"
+                          onClick={() => handleAdminUnlock(w.id)}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 py-2 text-xs font-bold text-stone-950 hover:bg-amber-400 transition"
+                        >
+                          <Unlock className="h-3.5 w-3.5" />
+                          Mở khóa Pro
+                        </button>
+                      ) : (
+                        <Link
+                          href={`/checkout/${w.id}`}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#8B1E24] to-[#b8323a] px-3 py-2 text-xs font-semibold text-white hover:opacity-95 transition"
+                        >
+                          <Crown className="h-3.5 w-3.5" />
+                          Nâng cấp
+                        </Link>
+                      )
                     ) : (
                       <button
                         type="button"

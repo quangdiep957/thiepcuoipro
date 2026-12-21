@@ -1,13 +1,18 @@
 import { Router } from 'express';
 import { prisma } from '../../config/prisma';
+import { AuthRequest, optionalAuth } from '../../middlewares/auth';
 import { parseJsonSafe } from '../../schemas/weddingData';
 
 const router = Router();
 
-router.get('/', async (req, res, next) => {
+router.get('/', optionalAuth, async (req: AuthRequest, res, next) => {
   try {
-    const { category, tier } = req.query;
-    const where: Record<string, unknown> = { isActive: true };
+    const { category, tier, includeInactive } = req.query;
+    const isAdmin = req.user?.role === 'admin';
+    const where: Record<string, unknown> = {};
+    if (!(isAdmin && includeInactive === 'true')) {
+      where.isActive = true;
+    }
     if (typeof category === 'string' && category !== 'all') {
       where.category = category;
     }

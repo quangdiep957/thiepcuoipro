@@ -2,7 +2,11 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { Check, ListMusic, Music2, Pause, Play, VolumeX, X } from 'lucide-react';
-import { DEFAULT_WEDDING_MUSIC_URL, WEDDING_MUSIC_LIBRARY } from '@/lib/musicLibrary';
+import {
+  DEFAULT_WEDDING_MUSIC_URL,
+  extractYouTubeVideoId,
+  WEDDING_MUSIC_LIBRARY,
+} from '@/lib/musicLibrary';
 
 export interface AudioPlayerHandle {
   play: () => void;
@@ -14,8 +18,77 @@ interface Props {
   accentColor?: string;
 }
 
+interface YTPlayerInstance {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  loadVideoById: (videoId: string) => void;
+  cueVideoById: (videoId: string) => void;
+  unMute: () => void;
+  setVolume: (volume: number) => void;
+  destroy: () => void;
+}
+
+interface YTGlobal {
+  Player: new (
+    el: HTMLElement | string,
+    options: {
+      height?: string | number;
+      width?: string | number;
+      videoId?: string;
+      playerVars?: Record<string, string | number>;
+      events?: {
+        onReady?: (event: { target: YTPlayerInstance }) => void;
+        onStateChange?: (event: { data: number; target: YTPlayerInstance }) => void;
+        onError?: () => void;
+      };
+    }
+  ) => YTPlayerInstance;
+  PlayerState: {
+    ENDED: number;
+    PLAYING: number;
+    PAUSED: number;
+    BUFFERING: number;
+  };
+}
+
+declare global {
+  interface Window {
+    YT?: YTGlobal;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+let ytApiPromise: Promise<YTGlobal> | null = null;
+
+function loadYouTubeIframeApi(): Promise<YTGlobal> {
+  if (typeof window === 'undefined') {
+    return Promise.reject(new Error('No window'));
+  }
+  if (window.YT?.Player) {
+    return Promise.resolve(window.YT);
+  }
+  if (ytApiPromise) return ytApiPromise;
+
+  ytApiPromise = new Promise((resolve) => {
+    const prevCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      prevCallback?.();
+      if (window.YT) resolve(window.YT);
+    };
+
+    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+  });
+
+  return ytApiPromise;
+}
+
 function resolveMusicUrl(raw?: string) {
-  if (!raw || raw.includes('cdn.pixabay.com')) {
+  if (!raw || raw.includes('cdn.pixabay.com') || raw.includes('incompetech.com')) {
     return DEFAULT_WEDDING_MUSIC_URL;
   }
   return raw;
@@ -26,45 +99,197 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
   ref
 ) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ytHostRef = useRef<HTMLDivElement | null>(null);
+  const ytPlayerRef = useRef<YTPlayerInstance | null>(null);
+  const ytReadyRef = useRef(false);
+  const pendingYtPlayRef = useRef(false);
+  const currentYtIdRef = useRef<string | null>(null);
+
   const [currentUrl, setCurrentUrl] = useState(() => resolveMusicUrl(musicUrl));
   const [playing, setPlaying] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+
+  const ytVideoId = extractYouTubeVideoId(currentUrl);
+  currentYtIdRef.current = ytVideoId;
 
   useEffect(() => {
     setCurrentUrl(resolveMusicUrl(musicUrl));
   }, [musicUrl]);
 
+  // Initialize / update YouTube IFrame Player when currentUrl is a YouTube link
+  useEffect(() => {
+    if (!ytVideoId) {
+      if (ytPlayerRef.current && ytReadyRef.current) {
+        try {
+          ytPlayerRef.current.pauseVideo();
+        } catch {
+          // ignore
+        }
+      }
+      return;
+    }
+
+    let cancelled = false;
+
+    loadYouTubeIframeApi()
+      .then((YT) => {
+        if (cancelled || !ytHostRef.current) return;
+
+        if (ytPlayerRef.current && ytReadyRef.current) {
+          if (pendingYtPlayRef.current) {
+            pendingYtPlayRef.current = false;
+            ytPlayerRef.current.loadVideoById(ytVideoId);
+            ytPlayerRef.current.unMute();
+            ytPlayerRef.current.playVideo();
+          } else {
+            ytPlayerRef.current.cueVideoById(ytVideoId);
+          }
+          return;
+        }
+
+        if (ytPlayerRef.current) return;
+
+        ytPlayerRef.current = new YT.Player(ytHostRef.current, {
+          height: '1',
+          width: '1',
+          videoId: ytVideoId,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            iv_load_policy: 3,
+            loop: 1,
+            modestbranding: 1,
+            playlist: ytVideoId,
+            playsinline: 1,
+            rel: 0,
+            origin: window.location.origin,
+          },
+          events: {
+            onReady: (ev) => {
+              ytReadyRef.current = true;
+              ev.target.setVolume(85);
+              if (pendingYtPlayRef.current && currentYtIdRef.current) {
+                pendingYtPlayRef.current = false;
+                if (currentYtIdRef.current !== ytVideoId) {
+                  ev.target.loadVideoById(currentYtIdRef.current);
+                }
+                ev.target.unMute();
+                ev.target.playVideo();
+              }
+            },
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.PLAYING) {
+                setPlaying(true);
+              } else if (ev.data === YT.PlayerState.PAUSED) {
+                setPlaying(false);
+              } else if (ev.data === YT.PlayerState.ENDED) {
+                ev.target.playVideo();
+              }
+            },
+            onError: () => {
+              setPlaying(false);
+            },
+          },
+        });
+      })
+      .catch(() => {
+        setPlaying(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ytVideoId]);
+
+  useEffect(() => {
+    return () => {
+      if (ytPlayerRef.current) {
+        try {
+          ytPlayerRef.current.destroy();
+        } catch {
+          // ignore
+        }
+        ytPlayerRef.current = null;
+        ytReadyRef.current = false;
+      }
+    };
+  }, []);
+
+  const playCurrent = () => {
+    const activeYtId = extractYouTubeVideoId(currentUrl);
+    if (activeYtId) {
+      audioRef.current?.pause();
+      if (ytPlayerRef.current && ytReadyRef.current) {
+        ytPlayerRef.current.unMute();
+        ytPlayerRef.current.playVideo();
+        setPlaying(true);
+      } else {
+        pendingYtPlayRef.current = true;
+        setPlaying(true);
+      }
+      return;
+    }
+
+    const el = audioRef.current;
+    if (!el || !currentUrl) return;
+    el.play()
+      .then(() => setPlaying(true))
+      .catch(() => setPlaying(false));
+  };
+
+  const pauseCurrent = () => {
+    pendingYtPlayRef.current = false;
+    if (ytPlayerRef.current && ytReadyRef.current) {
+      try {
+        ytPlayerRef.current.pauseVideo();
+      } catch {
+        // ignore
+      }
+    }
+    audioRef.current?.pause();
+    setPlaying(false);
+  };
+
   useImperativeHandle(ref, () => ({
-    play() {
-      const el = audioRef.current;
-      if (!el || !currentUrl) return;
-      el.play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
-    },
-    pause() {
-      const el = audioRef.current;
-      if (!el) return;
-      el.pause();
-      setPlaying(false);
-    },
+    play: playCurrent,
+    pause: pauseCurrent,
   }));
 
   const toggle = () => {
-    const el = audioRef.current;
-    if (!el) return;
     if (playing) {
-      el.pause();
-      setPlaying(false);
+      pauseCurrent();
     } else {
-      el.play()
-        .then(() => setPlaying(true))
-        .catch(() => setPlaying(false));
+      playCurrent();
     }
   };
 
   const selectTrack = (url: string) => {
+    const nextYtId = extractYouTubeVideoId(url);
     setCurrentUrl(url);
+
+    if (nextYtId) {
+      audioRef.current?.pause();
+      if (ytPlayerRef.current && ytReadyRef.current) {
+        ytPlayerRef.current.loadVideoById(nextYtId);
+        ytPlayerRef.current.unMute();
+        ytPlayerRef.current.playVideo();
+        setPlaying(true);
+      } else {
+        pendingYtPlayRef.current = true;
+        setPlaying(true);
+      }
+      return;
+    }
+
+    if (ytPlayerRef.current && ytReadyRef.current) {
+      try {
+        ytPlayerRef.current.pauseVideo();
+      } catch {
+        // ignore
+      }
+    }
     setTimeout(() => {
       const el = audioRef.current;
       if (!el) return;
@@ -79,9 +304,20 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
 
   return (
     <>
-      <audio ref={audioRef} loop preload="none">
-        <source src={currentUrl} type="audio/mpeg" />
-      </audio>
+      {/* Hidden YouTube audio host */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -left-[9999px] -top-[9999px] h-px w-px overflow-hidden opacity-0"
+      >
+        <div ref={ytHostRef} />
+      </div>
+
+      {/* Fallback HTML5 audio for custom uploaded MP3 */}
+      {!ytVideoId && (
+        <audio ref={audioRef} loop preload="none">
+          <source src={currentUrl} type="audio/mpeg" />
+        </audio>
+      )}
 
       {/* Music Picker Drawer */}
       {pickerOpen && (
@@ -89,7 +325,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
           <div className="flex items-center justify-between border-b border-stone-100 px-4 py-3">
             <span className="flex items-center gap-1.5 text-xs font-bold text-stone-900">
               <ListMusic className="h-4 w-4" style={{ color: accentColor }} />
-              Chọn Nhạc Nền Đám Cưới
+              Nhạc Cưới Việt Nam
             </span>
             <button
               type="button"
@@ -116,7 +352,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-stone-900">{track.title}</p>
                     <p className="truncate text-[11px] text-stone-500">
-                      {track.mood} • {track.artist}
+                      {track.artist} • {track.mood}
                     </p>
                   </div>
                   <span
@@ -143,11 +379,11 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
         <button
           type="button"
           onClick={() => setPickerOpen((v) => !v)}
-          title="Chọn bài nhạc cưới khác"
+          title="Chọn bài nhạc cưới Việt Nam khác"
           className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-stone-900/80 px-3.5 py-2 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-stone-900"
         >
           <ListMusic className="h-3.5 w-3.5" />
-          <span className="max-w-[110px] truncate">
+          <span className="max-w-[120px] truncate">
             {activeTrack ? activeTrack.title : 'Chọn nhạc'}
           </span>
         </button>

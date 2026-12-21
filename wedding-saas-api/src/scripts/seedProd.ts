@@ -80,7 +80,7 @@ export async function runSeed() {
               'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80',
               'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80',
             ],
-            musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
+            musicUrl: 'https://www.youtube.com/watch?v=rIXhXaQ8tiM',
           },
           settings: {
             showCountdown: true,

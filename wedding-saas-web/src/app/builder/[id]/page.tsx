@@ -7,10 +7,13 @@ import {
   ArrowLeft,
   Calendar,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Crown,
   ExternalLink,
   Heart,
   Image as ImageIcon,
+  Infinity as InfinityIcon,
   Loader2,
   Music2,
   Palette,
@@ -18,9 +21,13 @@ import {
   Play,
   Plus,
   QrCode,
+  RefreshCw,
   Save,
+  ShieldCheck,
   Smartphone,
+  Sparkles,
   Trash2,
+  Unlock,
   Upload,
 } from 'lucide-react';
 import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
@@ -28,29 +35,47 @@ import { ALBUM_STYLE_OPTIONS, AlbumModeSetting } from '@/components/invitation/G
 import { AMBIENT_EFFECT_OPTIONS, AmbientEffectType } from '@/components/effects/AmbientEffectsOverlay';
 import { apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
-import { WEDDING_FONT_OPTIONS, WEDDING_MUSIC_LIBRARY } from '@/lib/musicLibrary';
+import {
+  extractYouTubeVideoId,
+  WEDDING_FONT_OPTIONS,
+  WEDDING_MUSIC_LIBRARY,
+} from '@/lib/musicLibrary';
 import { ALL_100_TEMPLATES } from '@/lib/templateCatalog100';
 import { TemplateItem, WeddingData, WeddingItem } from '@/lib/types';
 import { VIET_BANKS } from '@/lib/vietqr';
 
-type TabKey = 'template' | 'couple' | 'events' | 'media' | 'story' | 'settings';
+type TabKey = 'template' | 'couple' | 'events' | 'media' | 'story' | 'settings' | 'admin';
+
+function toDateInputValue(iso?: string | null): string {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
 
 export default function BuilderPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const isAdmin = user?.role === 'admin';
 
   const [wedding, setWedding] = useState<WeddingItem | null>(null);
   const [templates, setTemplates] = useState<TemplateItem[]>([]);
   const [templateCode, setTemplateCode] = useState('wax-seal-red');
   const [slug, setSlug] = useState('');
+  const [planType, setPlanType] = useState<'trial' | 'basic' | 'pro'>('trial');
+  const [weddingStatus, setWeddingStatus] = useState<'draft' | 'published' | 'expired'>('published');
+  const [expiresAtInput, setExpiresAtInput] = useState('');
   const [data, setData] = useState<WeddingData | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>('couple');
   const [previewGuest, setPreviewGuest] = useState('Anh Hoàng Nam & Gia Đình');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [unlocking, setUnlocking] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
   const [uploadingField, setUploadingField] = useState<string | null>(null);
+  const [galleryProgress, setGalleryProgress] = useState<string | null>(null);
+  const [newGalleryUrl, setNewGalleryUrl] = useState('');
   const [templateSearch, setTemplateSearch] = useState('');
   const [error, setError] = useState('');
   const [previewAudioUrl, setPreviewAudioUrl] = useState<string | null>(null);
@@ -63,12 +88,20 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   }, [previewAudioEl]);
 
   const togglePreviewTrack = (url: string) => {
-    if (previewAudioUrl === url && previewAudioEl) {
-      previewAudioEl.pause();
+    if (previewAudioUrl === url) {
+      previewAudioEl?.pause();
+      setPreviewAudioEl(null);
       setPreviewAudioUrl(null);
       return;
     }
     previewAudioEl?.pause();
+    setPreviewAudioEl(null);
+
+    if (extractYouTubeVideoId(url)) {
+      setPreviewAudioUrl(url);
+      return;
+    }
+
     const audio = new Audio(url);
     audio.play().catch(() => {});
     audio.onended = () => setPreviewAudioUrl(null);
@@ -85,12 +118,17 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
 
     Promise.all([
       apiFetch<{ wedding: WeddingItem }>(`/api/weddings/${id}`),
-      apiFetch<{ templates: TemplateItem[] }>('/api/templates'),
+      apiFetch<{ templates: TemplateItem[] }>(
+        user.role === 'admin' ? '/api/templates?includeInactive=true' : '/api/templates'
+      ),
     ])
       .then(([wRes, tRes]) => {
         setWedding(wRes.wedding);
         setTemplateCode(wRes.wedding.template.code);
         setSlug(wRes.wedding.slug);
+        setPlanType((wRes.wedding.planType as 'trial' | 'basic' | 'pro') || 'trial');
+        setWeddingStatus((wRes.wedding.status as 'draft' | 'published' | 'expired') || 'published');
+        setExpiresAtInput(toDateInputValue(wRes.wedding.expiresAt));
         setData(wRes.wedding.weddingData);
         setTemplates(tRes.templates);
       })
@@ -103,21 +141,73 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
     setSaving(true);
     setError('');
     try {
+      const payload: Record<string, unknown> = {
+        slug: slug.trim(),
+        templateCode,
+        weddingData: data,
+      };
+      if (isAdmin) {
+        payload.planType = planType;
+        payload.status = weddingStatus;
+        payload.expiresAt = expiresAtInput ? `${expiresAtInput}T23:59:59.000Z` : null;
+      }
       const res = await apiFetch<{ wedding: WeddingItem }>(`/api/weddings/${wedding.id}`, {
         method: 'PATCH',
-        body: JSON.stringify({
-          slug: slug.trim(),
-          templateCode,
-          weddingData: data,
-        }),
+        body: JSON.stringify(payload),
       });
       setWedding(res.wedding);
+      setPlanType((res.wedding.planType as 'trial' | 'basic' | 'pro') || 'trial');
+      setWeddingStatus((res.wedding.status as 'draft' | 'published' | 'expired') || 'published');
+      setExpiresAtInput(toDateInputValue(res.wedding.expiresAt));
       setSavedToast(true);
       setTimeout(() => setSavedToast(false), 2500);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Lưu thất bại');
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleAdminUnlockFull = async () => {
+    if (!wedding || !isAdmin) return;
+    setUnlocking(true);
+    setError('');
+    try {
+      const res = await apiFetch<{ wedding: WeddingItem }>(`/api/weddings/${wedding.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ unlockFull: true }),
+      });
+      setWedding(res.wedding);
+      setPlanType('pro');
+      setWeddingStatus('published');
+      setExpiresAtInput('');
+      setSavedToast(true);
+      setTimeout(() => setSavedToast(false), 2500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không thể mở khóa quyền Admin');
+    } finally {
+      setUnlocking(false);
+    }
+  };
+
+  const handleAdminQuickExtend = async (months: number) => {
+    if (!wedding || !isAdmin) return;
+    setUnlocking(true);
+    setError('');
+    try {
+      const res = await apiFetch<{ wedding: WeddingItem }>(`/api/weddings/${wedding.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ extendMonths: months }),
+      });
+      setWedding(res.wedding);
+      setWeddingStatus((res.wedding.status as 'draft' | 'published' | 'expired') || 'published');
+      setExpiresAtInput(toDateInputValue(res.wedding.expiresAt));
+      setSavedToast(true);
+      setTimeout(() => setSavedToast(false), 2500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gia hạn thất bại');
+    } finally {
+      setUnlocking(false);
     }
   };
 
@@ -128,14 +218,75 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   ) => {
     if (!file || !wedding) return;
     setUploadingField(fieldKey);
+    setError('');
     try {
       const url = await uploadMediaFile(file, wedding.id, 'image');
       onSuccess(url);
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Upload ảnh thất bại');
+      const msg = err instanceof Error ? err.message : 'Upload ảnh thất bại';
+      setError(msg);
+      alert(msg);
     } finally {
       setUploadingField(null);
     }
+  };
+
+  const handleMultiGalleryUpload = async (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0 || !wedding || !data) return;
+    const files = Array.from(fileList);
+    setUploadingField('gallery');
+    setError('');
+    const uploadedUrls: string[] = [];
+    try {
+      for (let idx = 0; idx < files.length; idx++) {
+        setGalleryProgress(`Đang tải ${idx + 1}/${files.length}...`);
+        const url = await uploadMediaFile(files[idx], wedding.id, 'image');
+        uploadedUrls.push(url);
+      }
+      if (uploadedUrls.length > 0) {
+        setData((prev) =>
+          prev
+            ? {
+                ...prev,
+                media: {
+                  ...prev.media,
+                  gallery: [...prev.media.gallery, ...uploadedUrls],
+                },
+              }
+            : prev
+        );
+      }
+    } catch (err) {
+      if (uploadedUrls.length > 0) {
+        setData((prev) =>
+          prev
+            ? {
+                ...prev,
+                media: {
+                  ...prev.media,
+                  gallery: [...prev.media.gallery, ...uploadedUrls],
+                },
+              }
+            : prev
+        );
+      }
+      const msg = err instanceof Error ? err.message : 'Upload ảnh thất bại';
+      setError(msg);
+      alert(msg);
+    } finally {
+      setUploadingField(null);
+      setGalleryProgress(null);
+    }
+  };
+
+  const moveGalleryImage = (index: number, direction: -1 | 1) => {
+    if (!data) return;
+    const target = index + direction;
+    if (target < 0 || target >= data.media.gallery.length) return;
+    const next = [...data.media.gallery];
+    const [moved] = next.splice(index, 1);
+    next.splice(target, 0, moved);
+    setData({ ...data, media: { ...data.media, gallery: next } });
   };
 
   const handleAudioUpload = async (file: File | undefined) => {
@@ -175,7 +326,13 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
     { key: 'media', label: 'Ảnh & Nhạc', icon: <ImageIcon className="h-4 w-4" /> },
     { key: 'story', label: 'Chuyện Tình', icon: <Heart className="h-4 w-4" /> },
     { key: 'settings', label: 'VietQR & Tùy Chọn', icon: <QrCode className="h-4 w-4" /> },
+    ...(isAdmin
+      ? [{ key: 'admin' as TabKey, label: 'Quyền Admin', icon: <ShieldCheck className="h-4 w-4" /> }]
+      : []),
   ];
+
+  const isFullyUnlocked =
+    planType === 'pro' && weddingStatus === 'published' && !expiresAtInput;
 
   return (
     <div className="flex min-h-dvh-safe flex-col bg-stone-100">
@@ -183,23 +340,39 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
       <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-3 shadow-xs">
         <div className="flex items-center gap-3">
           <Link
-            href="/dashboard"
+            href={isAdmin ? '/admin' : '/dashboard'}
+            title={isAdmin ? 'Về trang Admin' : 'Về danh sách thiệp'}
             className="rounded-xl border border-stone-200 p-2 text-stone-600 hover:bg-stone-100"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-sm font-bold text-stone-900">
-              Trình Thiết Kế Thiệp — {data.couple.groom.shortName} & {data.couple.bride.shortName}
-            </h1>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-sm font-bold text-stone-900">
+                Trình Thiết Kế Thiệp — {data.couple.groom.shortName} & {data.couple.bride.shortName}
+              </h1>
+              {isAdmin && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                  <ShieldCheck className="h-3 w-3" />
+                  Chế độ Admin
+                </span>
+              )}
+            </div>
             <p className="text-[11px] text-stone-500">
               Đường dẫn: <span className="font-mono">/{slug}</span> • Gói:{' '}
-              <strong className="uppercase">{wedding.planType}</strong>
+              <strong className="uppercase">{planType}</strong>
+              {isAdmin && (
+                <>
+                  {' '}
+                  • Hạn:{' '}
+                  <strong>{expiresAtInput ? expiresAtInput : 'Vĩnh viễn'}</strong>
+                </>
+              )}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Link
             href={`/${wedding.slug}`}
             target="_blank"
@@ -208,14 +381,41 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
             <ExternalLink className="h-3.5 w-3.5" />
             Xem bản thật
           </Link>
-          {wedding.planType === 'trial' && (
-            <Link
-              href={`/checkout/${wedding.id}`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
-            >
-              <Crown className="h-3.5 w-3.5" />
-              Bỏ Watermark
-            </Link>
+          {isAdmin ? (
+            isFullyUnlocked ? (
+              <button
+                type="button"
+                onClick={() => setActiveTab('admin')}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Full Quyền (Không giới hạn)
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAdminUnlockFull}
+                disabled={unlocking}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+              >
+                {unlocking ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Unlock className="h-3.5 w-3.5" />
+                )}
+                Bỏ giới hạn (Full Pro)
+              </button>
+            )
+          ) : (
+            wedding.planType === 'trial' && (
+              <Link
+                href={`/checkout/${wedding.id}`}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
+              >
+                <Crown className="h-3.5 w-3.5" />
+                Bỏ Watermark
+              </Link>
+            )
           )}
           <button
             type="button"
@@ -535,34 +735,83 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                           className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm"
                         />
                       </div>
-                      <div className="flex items-center gap-3">
-                        {person.avatarUrl && (
+                      <div className="flex flex-wrap items-center gap-3">
+                        {person.avatarUrl ? (
                           <img
                             src={person.avatarUrl}
                             alt={label}
-                            className="h-12 w-12 rounded-full object-cover border border-stone-200"
+                            className="h-14 w-14 rounded-full object-cover border border-stone-200 shadow-xs"
                           />
+                        ) : (
+                          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-dashed border-stone-300 bg-white text-stone-400">
+                            <ImageIcon className="h-5 w-5" />
+                          </div>
                         )}
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50">
-                          <Upload className="h-3.5 w-3.5" />
-                          {uploadingField === `avatar-${side}` ? 'Đang nén WebP...' : 'Tải ảnh chân dung'}
-                          <input
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={(e) =>
-                              handleImageUpload(e.target.files?.[0], `avatar-${side}`, (url) =>
+                        <div className="flex flex-1 flex-wrap items-center gap-2">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-stone-800">
+                            <Upload className="h-3.5 w-3.5" />
+                            {uploadingField === `avatar-${side}`
+                              ? 'Đang nén WebP...'
+                              : person.avatarUrl
+                              ? 'Upload ảnh thay thế'
+                              : 'Tải ảnh chân dung'}
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => {
+                                const file = e.target.files?.[0];
+                                e.target.value = '';
+                                handleImageUpload(file, `avatar-${side}`, (url) =>
+                                  setData((prev) =>
+                                    prev
+                                      ? {
+                                          ...prev,
+                                          couple: {
+                                            ...prev.couple,
+                                            [side]: { ...prev.couple[side], avatarUrl: url },
+                                          },
+                                        }
+                                      : prev
+                                  )
+                                );
+                              }}
+                            />
+                          </label>
+                          {person.avatarUrl && (
+                            <button
+                              type="button"
+                              onClick={() =>
                                 setData({
                                   ...data,
                                   couple: {
                                     ...data.couple,
-                                    [side]: { ...person, avatarUrl: url },
+                                    [side]: { ...person, avatarUrl: '' },
                                   },
                                 })
-                              )
+                              }
+                              className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                              Xóa
+                            </button>
+                          )}
+                          <input
+                            type="url"
+                            value={person.avatarUrl || ''}
+                            onChange={(e) =>
+                              setData({
+                                ...data,
+                                couple: {
+                                  ...data.couple,
+                                  [side]: { ...person, avatarUrl: e.target.value },
+                                },
+                              })
                             }
+                            placeholder="Hoặc dán link ảnh https://..."
+                            className="min-w-[200px] flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs"
                           />
-                        </label>
+                        </div>
                       </div>
                     </div>
                   );
@@ -755,16 +1004,20 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                     <div className="flex-1 space-y-2">
                       <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-800">
                         <Upload className="h-3.5 w-3.5" />
-                        {uploadingField === 'cover' ? 'Đang nén WebP...' : 'Tải ảnh bìa từ máy'}
+                        {uploadingField === 'cover' ? 'Đang nén WebP...' : 'Upload ảnh bìa thay thế'}
                         <input
                           type="file"
                           accept="image/*"
                           className="hidden"
-                          onChange={(e) =>
-                            handleImageUpload(e.target.files?.[0], 'cover', (url) =>
-                              setData({ ...data, media: { ...data.media, coverImage: url } })
-                            )
-                          }
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = '';
+                            handleImageUpload(file, 'cover', (url) =>
+                              setData((prev) =>
+                                prev ? { ...prev, media: { ...prev.media, coverImage: url } } : prev
+                              )
+                            );
+                          }}
                         />
                       </label>
                       <input
@@ -781,49 +1034,162 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label className="text-xs font-bold uppercase tracking-wider text-stone-600">
                       Album ảnh cưới ({data.media.gallery.length} ảnh)
                     </label>
                     <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#8B1E24] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#70161b]">
                       <Upload className="h-3.5 w-3.5" />
-                      {uploadingField === 'gallery' ? 'Đang tải...' : 'Thêm ảnh vào Album'}
+                      {uploadingField === 'gallery'
+                        ? galleryProgress || 'Đang tải...'
+                        : 'Tải lên nhiều ảnh vào Album'}
                       <input
                         type="file"
                         accept="image/*"
+                        multiple
                         className="hidden"
-                        onChange={(e) =>
-                          handleImageUpload(e.target.files?.[0], 'gallery', (url) =>
-                            setData({
-                              ...data,
-                              media: { ...data.media, gallery: [...data.media.gallery, url] },
-                            })
-                          )
-                        }
+                        onChange={(e) => {
+                          const files = e.target.files;
+                          handleMultiGalleryUpload(files);
+                          e.target.value = '';
+                        }}
                       />
                     </label>
                   </div>
-                  <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
-                    {data.media.gallery.map((img, i) => (
-                      <div key={i} className="group relative aspect-square overflow-hidden rounded-xl border border-stone-200">
-                        <img src={img} alt={`Gallery ${i}`} className="h-full w-full object-cover" />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setData({
-                              ...data,
-                              media: {
-                                ...data.media,
-                                gallery: data.media.gallery.filter((_, idx) => idx !== i),
-                              },
-                            })
-                          }
-                          className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1 text-white opacity-90 hover:bg-red-600"
+
+                  {/* Quick add gallery photo by URL */}
+                  <div className="mt-2.5 flex gap-2">
+                    <input
+                      type="url"
+                      value={newGalleryUrl}
+                      onChange={(e) => setNewGalleryUrl(e.target.value)}
+                      placeholder="Hoặc dán link ảnh https://... để thêm nhanh vào Album"
+                      className="flex-1 rounded-xl border border-stone-300 px-3 py-1.5 text-xs focus:border-[#8B1E24] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const trimmed = newGalleryUrl.trim();
+                        if (!trimmed) return;
+                        setData({
+                          ...data,
+                          media: { ...data.media, gallery: [...data.media.gallery, trimmed] },
+                        });
+                        setNewGalleryUrl('');
+                      }}
+                      className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      Thêm link
+                    </button>
+                  </div>
+
+                  <p className="mt-2 text-[11px] text-stone-500">
+                    Bấm <strong>Thay ảnh</strong> trên từng ảnh để upload ảnh mới thay thế trực tiếp đúng vị trí đó.
+                  </p>
+
+                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+                    {data.media.gallery.map((img, i) => {
+                      const isReplacing = uploadingField === `gallery-replace-${i}`;
+                      return (
+                        <div
+                          key={`${i}-${img.slice(-16)}`}
+                          className="group relative flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-stone-50"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    ))}
+                          <div className="relative aspect-square overflow-hidden bg-stone-200">
+                            <img
+                              src={img}
+                              alt={`Gallery ${i + 1}`}
+                              className="h-full w-full object-cover"
+                            />
+                            <span className="absolute left-1.5 top-1.5 rounded-md bg-black/65 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                              #{i + 1}
+                            </span>
+                            <button
+                              type="button"
+                              title="Xóa ảnh này"
+                              onClick={() =>
+                                setData({
+                                  ...data,
+                                  media: {
+                                    ...data.media,
+                                    gallery: data.media.gallery.filter((_, idx) => idx !== i),
+                                  },
+                                })
+                              }
+                              className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1 text-white opacity-90 hover:bg-red-600"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                            {isReplacing && (
+                              <div className="absolute inset-0 flex items-center justify-center bg-black/60 text-white">
+                                <Loader2 className="h-5 w-5 animate-spin" />
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="flex items-center justify-between gap-1 border-t border-stone-200 bg-white p-1.5">
+                            <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg bg-stone-900 px-2 py-1 text-[10px] font-semibold text-white hover:bg-[#8B1E24] transition">
+                              <RefreshCw className="h-3 w-3" />
+                              {isReplacing ? 'Đang tải...' : 'Thay ảnh'}
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  e.target.value = '';
+                                  handleImageUpload(file, `gallery-replace-${i}`, (url) =>
+                                    setData((prev) => {
+                                      if (!prev) return prev;
+                                      const nextGallery = [...prev.media.gallery];
+                                      nextGallery[i] = url;
+                                      return {
+                                        ...prev,
+                                        media: { ...prev.media, gallery: nextGallery },
+                                      };
+                                    })
+                                  );
+                                }}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              title="Đặt làm ảnh bìa chính"
+                              onClick={() =>
+                                setData({
+                                  ...data,
+                                  media: { ...data.media, coverImage: img },
+                                })
+                              }
+                              className="rounded-lg border border-stone-200 px-1.5 py-1 text-[10px] font-semibold text-stone-600 hover:bg-stone-100"
+                            >
+                              Bìa
+                            </button>
+                            <div className="flex items-center">
+                              <button
+                                type="button"
+                                disabled={i === 0}
+                                title="Di chuyển sang trái"
+                                onClick={() => moveGalleryImage(i, -1)}
+                                className="rounded p-0.5 text-stone-500 hover:bg-stone-100 disabled:opacity-30"
+                              >
+                                <ChevronLeft className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                disabled={i === data.media.gallery.length - 1}
+                                title="Di chuyển sang phải"
+                                onClick={() => moveGalleryImage(i, 1)}
+                                className="rounded p-0.5 text-stone-500 hover:bg-stone-100 disabled:opacity-30"
+                              >
+                                <ChevronRight className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
 
                   {/* 8-Style Album Presentation Picker */}
@@ -890,8 +1256,21 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                 <div className="space-y-3">
                   <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-600">
                     <Music2 className="h-4 w-4 text-[#8B1E24]" />
-                    Thư viện nhạc nền đám cưới (bấm nghe thử &amp; chọn 1 chạm)
+                    Thư viện nhạc đám cưới Việt Nam (bấm nghe thử &amp; chọn 1 chạm)
                   </label>
+                  {previewAudioUrl && extractYouTubeVideoId(previewAudioUrl) && (
+                    <iframe
+                      key={previewAudioUrl}
+                      src={`https://www.youtube.com/embed/${extractYouTubeVideoId(
+                        previewAudioUrl
+                      )}?autoplay=1&loop=1&playlist=${extractYouTubeVideoId(
+                        previewAudioUrl
+                      )}&playsinline=1`}
+                      allow="autoplay; encrypted-media"
+                      title="Nghe thử nhạc cưới"
+                      className="pointer-events-none fixed -left-[9999px] -top-[9999px] h-px w-px opacity-0"
+                    />
+                  )}
                   <div className="grid gap-2 sm:grid-cols-2">
                     {WEDDING_MUSIC_LIBRARY.map((track) => {
                       const isSelected = data.media.musicUrl === track.url;
@@ -948,7 +1327,7 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                       onChange={(e) =>
                         setData({ ...data, media: { ...data.media, musicUrl: e.target.value } })
                       }
-                      placeholder="Hoặc dán link nhạc MP3 riêng..."
+                      placeholder="Hoặc dán link YouTube / link nhạc MP3 riêng..."
                       className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-xs"
                     />
                     <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50">
@@ -958,7 +1337,11 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                         type="file"
                         accept="audio/*"
                         className="hidden"
-                        onChange={(e) => handleAudioUpload(e.target.files?.[0])}
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          e.target.value = '';
+                          handleAudioUpload(file);
+                        }}
                       />
                     </label>
                   </div>
@@ -1034,6 +1417,72 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                       }}
                       className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm"
                     />
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      {item.imageUrl ? (
+                        <img
+                          src={item.imageUrl}
+                          alt={item.title}
+                          className="h-14 w-20 rounded-xl border border-stone-200 object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-14 w-20 items-center justify-center rounded-xl border border-dashed border-stone-300 bg-white text-stone-400">
+                          <ImageIcon className="h-4 w-4" />
+                        </div>
+                      )}
+                      <div className="flex flex-1 flex-wrap items-center gap-2">
+                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-stone-800">
+                          <Upload className="h-3.5 w-3.5" />
+                          {uploadingField === `story-${idx}`
+                            ? 'Đang nén WebP...'
+                            : item.imageUrl
+                            ? 'Upload ảnh thay thế'
+                            : 'Tải ảnh kỷ niệm'}
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = '';
+                              handleImageUpload(file, `story-${idx}`, (url) =>
+                                setData((prev) => {
+                                  if (!prev) return prev;
+                                  const next = [...prev.content.loveStory];
+                                  if (!next[idx]) return prev;
+                                  next[idx] = { ...next[idx], imageUrl: url };
+                                  return { ...prev, content: { ...prev.content, loveStory: next } };
+                                })
+                              );
+                            }}
+                          />
+                        </label>
+                        {item.imageUrl && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const next = [...data.content.loveStory];
+                              next[idx] = { ...item, imageUrl: '' };
+                              setData({ ...data, content: { ...data.content, loveStory: next } });
+                            }}
+                            className="inline-flex items-center gap-1 rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs text-red-600 hover:bg-red-50"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                            Xóa ảnh
+                          </button>
+                        )}
+                        <input
+                          type="url"
+                          value={item.imageUrl || ''}
+                          onChange={(e) => {
+                            const next = [...data.content.loveStory];
+                            next[idx] = { ...item, imageUrl: e.target.value };
+                            setData({ ...data, content: { ...data.content, loveStory: next } });
+                          }}
+                          placeholder="Hoặc dán link ảnh kỷ niệm https://..."
+                          className="min-w-[180px] flex-1 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs"
+                        />
+                      </div>
+                    </div>
                   </div>
                 ))}
                 <button
@@ -1155,6 +1604,183 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                 })}
               </div>
             )}
+
+            {/* TAB 7: Admin Override & Unlock Controls */}
+            {activeTab === 'admin' && isAdmin && (
+              <div className="space-y-6">
+                <div className="rounded-2xl border border-amber-300 bg-amber-50/80 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <h3 className="flex items-center gap-2 text-sm font-bold text-amber-950">
+                        <ShieldCheck className="h-4 w-4 text-amber-700" />
+                        Quyền Quản Trị Viên — Mở Khóa &amp; Gỡ Bỏ Giới Hạn
+                      </h3>
+                      <p className="mt-1 text-xs text-amber-900/80">
+                        Gỡ Watermark, nâng cấp gói Pro, bỏ giới hạn thời gian lưu trữ và mở khóa toàn bộ mẫu mà không cần qua bước thanh toán.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleAdminUnlockFull}
+                      disabled={unlocking}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+                    >
+                      {unlocking ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-4 w-4" />
+                      )}
+                      Mở khóa Full 1 chạm (Pro • Không Watermark • Vĩnh viễn)
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
+                    Gói dịch vụ &amp; Watermark
+                  </label>
+                  <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+                    {[
+                      {
+                        key: 'trial' as const,
+                        label: 'Trial (Dùng thử)',
+                        desc: 'Hiển thị thanh Watermark dùng thử',
+                      },
+                      {
+                        key: 'basic' as const,
+                        label: 'Basic (Cơ bản)',
+                        desc: 'Gỡ hoàn toàn Watermark',
+                      },
+                      {
+                        key: 'pro' as const,
+                        label: 'Pro (Full Quyền)',
+                        desc: 'Gỡ Watermark + Mở khóa 100% tính năng',
+                      },
+                    ].map((opt) => (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => setPlanType(opt.key)}
+                        className={`rounded-2xl border-2 p-3.5 text-left transition ${
+                          planType === opt.key
+                            ? 'border-[#8B1E24] bg-rose-50/70'
+                            : 'border-stone-200 bg-white hover:border-stone-300'
+                        }`}
+                      >
+                        <p className="text-xs font-bold text-stone-900">{opt.label}</p>
+                        <p className="mt-0.5 text-[11px] text-stone-500">{opt.desc}</p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
+                    Trạng thái xuất bản thiệp
+                  </label>
+                  <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+                    {[
+                      { key: 'published' as const, label: 'Đang công khai (Published)' },
+                      { key: 'draft' as const, label: 'Bản nháp (Draft)' },
+                      { key: 'expired' as const, label: 'Hết hạn (Expired)' },
+                    ].map((st) => (
+                      <button
+                        key={st.key}
+                        type="button"
+                        onClick={() => setWeddingStatus(st.key)}
+                        className={`rounded-xl border-2 px-3.5 py-2.5 text-left text-xs font-semibold transition ${
+                          weddingStatus === st.key
+                            ? 'border-stone-900 bg-stone-900 text-white'
+                            : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
+                        }`}
+                      >
+                        {st.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                        Giới hạn thời hạn lưu trữ
+                      </label>
+                      <p className="mt-0.5 text-[11px] text-stone-500">
+                        Để trống ngày hết hạn để đặt thiệp ở chế độ <strong>Vĩnh viễn (không giới hạn)</strong>.
+                      </p>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                        !expiresAtInput
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : 'bg-stone-200 text-stone-700'
+                      }`}
+                    >
+                      {!expiresAtInput ? (
+                        <>
+                          <InfinityIcon className="h-3.5 w-3.5" />
+                          Không giới hạn
+                        </>
+                      ) : (
+                        `Hết hạn: ${expiresAtInput}`
+                      )}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <input
+                      type="date"
+                      value={expiresAtInput}
+                      onChange={(e) => setExpiresAtInput(e.target.value)}
+                      className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-900"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExpiresAtInput('');
+                        if (weddingStatus === 'expired') setWeddingStatus('published');
+                      }}
+                      className="inline-flex items-center gap-1 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                    >
+                      <InfinityIcon className="h-3.5 w-3.5" />
+                      Bỏ giới hạn (Vĩnh viễn)
+                    </button>
+                    <button
+                      type="button"
+                      disabled={unlocking}
+                      onClick={() => handleAdminQuickExtend(6)}
+                      className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                    >
+                      +6 tháng ngay
+                    </button>
+                    <button
+                      type="button"
+                      disabled={unlocking}
+                      onClick={() => handleAdminQuickExtend(12)}
+                      className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                    >
+                      +12 tháng ngay
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white px-4 py-3">
+                  <p className="text-xs text-stone-500">
+                    Bấm <strong>Lưu thay đổi</strong> ở thanh trên cùng hoặc nút bên cạnh để lưu cấu hình Admin cùng nội dung thiệp.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleSave}
+                    disabled={saving}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-stone-900 px-4 py-2 text-xs font-semibold text-white hover:bg-stone-800 disabled:opacity-60"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    Lưu cấu hình Admin
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -1183,7 +1809,7 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                   templateCode={templateCode}
                   data={data}
                   guestName={previewGuest}
-                  showWatermark={wedding.planType === 'trial'}
+                  showWatermark={planType === 'trial'}
                   previewMode
                 />
               </div>

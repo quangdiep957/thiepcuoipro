@@ -58,7 +58,12 @@ const updateWeddingSchema = z.object({
     .max(100)
     .regex(/^[a-z0-9-]+$/, 'Đường dẫn chỉ gồm chữ thường, số và dấu gạch ngang')
     .optional(),
-  status: z.enum(['draft', 'published']).optional(),
+  status: z.enum(['draft', 'published', 'expired']).optional(),
+  planType: z.enum(['trial', 'basic', 'pro']).optional(),
+  expiresAt: z.string().nullable().optional(),
+  extendMonths: z.number().int().min(1).max(60).optional(),
+  removeExpiry: z.boolean().optional(),
+  unlockFull: z.boolean().optional(),
   weddingData: weddingDataSchema.optional(),
   customTheme: z.record(z.any()).optional(),
 });
@@ -137,8 +142,9 @@ router.get('/check-slug/:slug', async (req, res, next) => {
 router.post('/', requireAuth, async (req: AuthRequest, res, next) => {
   try {
     const body = createWeddingSchema.parse(req.body);
+    const isAdmin = req.user!.role === 'admin';
     const template = await prisma.template.findUnique({ where: { code: body.templateCode } });
-    if (!template || !template.isActive) {
+    if (!template || (!template.isActive && !isAdmin)) {
       return res.status(404).json({ message: 'Mẫu thiệp không tồn tại hoặc đã tạm ẩn' });
     }
 
@@ -173,8 +179,9 @@ router.post('/', requireAuth, async (req: AuthRequest, res, next) => {
         userId: req.user!.userId,
         templateId: template.id,
         slug: candidateSlug,
-        planType: 'trial',
-        status: 'published', // Trial invitations can be previewed & shared immediately with watermark
+        planType: isAdmin ? 'pro' : 'trial',
+        status: 'published', // Admin starts unlocked (Pro, no watermark, no expiry); users start trial
+        expiresAt: null,
         weddingDataJson: JSON.stringify(baseData),
       },
       include: {
@@ -226,6 +233,7 @@ router.patch('/:id', requireAuth, async (req: AuthRequest, res, next) => {
       return res.status(403).json({ message: 'Bạn không có quyền chỉnh sửa thiệp này' });
     }
 
+    const isAdmin = req.user!.role === 'admin';
     const body = updateWeddingSchema.parse(req.body);
     const updateData: Record<string, unknown> = {};
 
@@ -242,14 +250,54 @@ router.patch('/:id', requireAuth, async (req: AuthRequest, res, next) => {
 
     if (body.templateCode) {
       const tpl = await prisma.template.findUnique({ where: { code: body.templateCode } });
-      if (!tpl) return res.status(404).json({ message: 'Mẫu thiệp không tồn tại' });
+      if (!tpl || (!tpl.isActive && !isAdmin)) {
+        return res.status(404).json({ message: 'Mẫu thiệp không tồn tại' });
+      }
       updateData.templateId = tpl.id;
     } else if (body.templateId) {
       updateData.templateId = body.templateId;
     }
 
     if (body.status) {
-      updateData.status = body.status;
+      if (body.status !== 'expired' || isAdmin) {
+        updateData.status = body.status;
+      }
+    }
+
+    if (isAdmin) {
+      if (body.planType) {
+        updateData.planType = body.planType;
+      }
+      if (body.expiresAt !== undefined) {
+        if (body.expiresAt === null || body.expiresAt === '') {
+          updateData.expiresAt = null;
+        } else {
+          const parsedDate = new Date(body.expiresAt);
+          if (!Number.isNaN(parsedDate.getTime())) {
+            updateData.expiresAt = parsedDate;
+          }
+        }
+      }
+      if (body.extendMonths) {
+        const base =
+          existing.expiresAt && existing.expiresAt > new Date()
+            ? new Date(existing.expiresAt)
+            : new Date();
+        base.setMonth(base.getMonth() + body.extendMonths);
+        updateData.expiresAt = base;
+        updateData.status = 'published';
+      }
+      if (body.removeExpiry) {
+        updateData.expiresAt = null;
+        if (existing.status === 'expired' && !body.status) {
+          updateData.status = 'published';
+        }
+      }
+      if (body.unlockFull) {
+        updateData.planType = 'pro';
+        updateData.status = 'published';
+        updateData.expiresAt = null;
+      }
     }
 
     if (body.weddingData) {

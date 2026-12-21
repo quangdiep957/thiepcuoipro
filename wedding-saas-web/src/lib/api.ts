@@ -104,3 +104,16 @@ export async function uploadMediaFile(file: File, weddingId: number, type: 'imag
   });
   return result.url;
 }
+
+export async function uploadTemplateThumbnail(file: File, templateId: number) {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('targetType', 'template');
+  form.append('templateId', String(templateId));
+
+  const result = await apiFetch<{ url: string }>('/api/media/upload', {
+    method: 'POST',
+    body: form,
+  });
+  return result.url;
+}

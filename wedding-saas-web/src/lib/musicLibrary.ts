@@ -8,50 +8,84 @@ export interface WeddingTrack {
 
 export const WEDDING_MUSIC_LIBRARY: WeddingTrack[] = [
   {
-    id: 'canon-in-d',
-    title: 'Canon in D Major',
-    artist: 'Pachelbel — Giao hưởng kinh điển',
-    mood: 'Kinh điển',
-    url: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
+    id: 'ngay-dau-tien',
+    title: 'Ngày Đầu Tiên',
+    artist: 'Đức Phúc',
+    mood: 'Lễ cưới / Lãng mạn',
+    url: 'https://www.youtube.com/watch?v=rIXhXaQ8tiM',
   },
   {
-    id: 'touching-moments',
-    title: 'Touching Moments (Piano)',
-    artist: 'Piano & Strings lãng mạn',
-    mood: 'Lãng mạn',
-    url: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Touching%20Moments%20Two%20-%20Higher.mp3',
+    id: 'em-dong-y-i-do',
+    title: 'Em Đồng Ý (I Do)',
+    artist: 'Đức Phúc x 911 x Khắc Hưng',
+    mood: 'Cầu hôn / Quốc dân',
+    url: 'https://www.youtube.com/watch?v=IOe0tNoUGv8',
   },
   {
-    id: 'gymnopedie',
-    title: 'Gymnopédie No. 1',
-    artist: 'Erik Satie — Piano Pháp dịu êm',
-    mood: 'Hàn Quốc / Tối giản',
-    url: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3',
+    id: 'hon-ca-yeu',
+    title: 'Hơn Cả Yêu',
+    artist: 'Đức Phúc',
+    mood: 'Ngọt ngào / Ấm áp',
+    url: 'https://www.youtube.com/watch?v=__kGJZ-kPno',
   },
   {
-    id: 'heartwarming',
-    title: 'Heartwarming',
-    artist: 'Acoustic ngọt ngào & ấm áp',
-    mood: 'Ấm áp',
-    url: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3',
+    id: 'cuoi-nhau-di',
+    title: 'Cưới Nhau Đi (Yes I Do)',
+    artist: 'Bùi Anh Tuấn & Hiền Hồ',
+    mood: 'Tưng bừng / Rước dâu',
+    url: 'https://www.youtube.com/watch?v=o_lN37OAJ9U',
   },
   {
-    id: 'sovereign',
-    title: 'Sovereign Royal',
-    artist: 'Hòa tấu cung đình trang trọng',
-    mood: 'Hoàng gia / Cổ phục',
-    url: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Sovereign.mp3',
+    id: 'le-duong',
+    title: 'Lễ Đường',
+    artist: 'Kai Đinh',
+    mood: 'Lễ đường / Hiện đại',
+    url: 'https://www.youtube.com/watch?v=XqgyD0yadH0',
   },
   {
-    id: 'carefree',
-    title: 'Carefree Ukulele',
-    artist: 'Vui tươi, trẻ trung cho tiệc ngoài trời',
-    mood: 'Sân vườn / Gen Z',
-    url: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Carefree.mp3',
+    id: 'anh-nang-cua-anh',
+    title: 'Ánh Nắng Của Anh',
+    artist: 'Đức Phúc',
+    mood: 'Ballad / Dịu êm',
+    url: 'https://www.youtube.com/watch?v=ds_U7Ifvsx4',
+  },
+  {
+    id: 'mot-nha',
+    title: 'Một Nhà',
+    artist: 'Da LAB',
+    mood: 'Vui tươi / Gen Z',
+    url: 'https://www.youtube.com/watch?v=TKlXc3iywoM',
+  },
+  {
+    id: 'ta-la-cua-nhau',
+    title: 'Ta Là Của Nhau',
+    artist: 'Đông Nhi & Ông Cao Thắng',
+    mood: 'Hạnh phúc / Rộn ràng',
+    url: 'https://www.youtube.com/watch?v=XO9Gqz32ceE',
+  },
+  {
+    id: 'noi-nay-co-anh',
+    title: 'Nơi Này Có Anh',
+    artist: 'Sơn Tùng M-TP',
+    mood: 'Trẻ trung / Ngọt ngào',
+    url: 'https://www.youtube.com/watch?v=FN7ALfpGxiI',
   },
 ];
 
 export const DEFAULT_WEDDING_MUSIC_URL = WEDDING_MUSIC_LIBRARY[0].url;
+
+export function extractYouTubeVideoId(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  const patterns = [
+    /(?:youtube\.com\/watch\?.*v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+  ];
+  for (const re of patterns) {
+    const match = trimmed.match(re);
+    if (match?.[1]) return match[1];
+  }
+  return null;
+}
 
 export interface WeddingFontOption {
   id: string;

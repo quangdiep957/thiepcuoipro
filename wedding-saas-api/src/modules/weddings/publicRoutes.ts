@@ -84,6 +84,8 @@ router.get('/weddings/:slug', async (req, res, next) => {
         expiresAt: wedding.expiresAt,
         viewCount: wedding.viewCount + 1,
         showWatermark,
+        createdAt: wedding.createdAt,
+        updatedAt: wedding.updatedAt,
         template: wedding.template,
         weddingData,
       },

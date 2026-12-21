@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { API_URL, BRAND_NAME } from '@/lib/api';
+import { DEFAULT_WEDDING_MUSIC_URL } from '@/lib/musicLibrary';
 import {
   TEMPLATE_BY_PREVIEW_SLUG,
   VERIFIED_WEDDING_PHOTOS,
@@ -82,7 +83,7 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
         media: {
           coverImage: tpl.thumbnailUrl,
           gallery: demoGallery,
-          musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
+          musicUrl: DEFAULT_WEDDING_MUSIC_URL,
         },
         content: {
           greetingTitle: 'Trân trọng kính mời',
@@ -128,21 +129,36 @@ async function fetchPublicWedding(slug: string, guestCode?: string): Promise<Pub
       const res = await fetch(url, { cache: 'no-store' });
       if (res.ok) {
         const live = (await res.json()) as PublicWeddingResponse;
-        // Enrich demo-* showcases with each template's unique persona & non-duplicated 43-photo pool
+        // Enrich demo-* showcases ONLY for fields still matching untouched seed defaults,
+        // so Admin edits & uploaded replacement images are always preserved.
         const demoOverride = slug.startsWith('demo-') ? buildDemoFallback(slug, guestCode) : null;
         if (demoOverride) {
+          const liveData = live.wedding.weddingData;
+          const isSeedCouple =
+            liveData.couple.groom.fullName === 'Nguyễn Minh Tuấn' &&
+            liveData.couple.bride.fullName === 'Trần Thu Hà';
+          const isSeedEvents =
+            liveData.events.length === 2 &&
+            liveData.events[0]?.dateTime === '2026-12-28T09:00:00+07:00';
+          const isSeedGallery =
+            liveData.media.gallery.length === 8 &&
+            liveData.media.gallery[0] ===
+              'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80' &&
+            liveData.media.gallery[7] ===
+              'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80';
+
           return {
             ...live,
             wedding: {
               ...live.wedding,
               weddingData: {
-                ...live.wedding.weddingData,
-                couple: demoOverride.wedding.weddingData.couple,
-                events: demoOverride.wedding.weddingData.events,
+                ...liveData,
+                couple: isSeedCouple ? demoOverride.wedding.weddingData.couple : liveData.couple,
+                events: isSeedEvents ? demoOverride.wedding.weddingData.events : liveData.events,
                 media: {
-                  ...live.wedding.weddingData.media,
-                  coverImage: demoOverride.wedding.weddingData.media.coverImage,
-                  gallery: demoOverride.wedding.weddingData.media.gallery,
+                  ...liveData.media,
+                  coverImage: liveData.media.coverImage || demoOverride.wedding.weddingData.media.coverImage,
+                  gallery: isSeedGallery ? demoOverride.wedding.weddingData.media.gallery : liveData.media.gallery,
                 },
               },
             },

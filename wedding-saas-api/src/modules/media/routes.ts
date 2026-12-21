@@ -36,6 +36,19 @@ router.post('/upload', requireAuth, imageUpload.single('file'), async (req: Auth
       return res.status(400).json({ message: 'Vui lòng chọn tệp ảnh để tải lên' });
     }
 
+    const requestOrigin = req.get('host') ? `${req.protocol}://${req.get('host')}` : undefined;
+    const targetType = String(req.body.targetType || 'wedding');
+
+    if (targetType === 'template') {
+      if (req.user!.role !== 'admin') {
+        return res.status(403).json({ message: 'Chỉ quản trị viên mới có quyền thay ảnh mẫu thiệp' });
+      }
+      const templateId = Number(req.body.templateId || 0);
+      const folder = templateId > 0 ? `templates/${templateId}` : 'templates/common';
+      const url = await uploadWeddingImage(req.file.buffer, folder, requestOrigin);
+      return res.status(201).json({ url });
+    }
+
     const weddingId = Number(req.body.weddingId || 0);
     if (weddingId > 0) {
       const wedding = await prisma.wedding.findUnique({ where: { id: weddingId } });
@@ -44,7 +57,11 @@ router.post('/upload', requireAuth, imageUpload.single('file'), async (req: Auth
       }
     }
 
-    const url = await uploadWeddingImage(req.file.buffer, weddingId || req.user!.userId);
+    const url = await uploadWeddingImage(
+      req.file.buffer,
+      weddingId || req.user!.userId,
+      requestOrigin
+    );
     return res.status(201).json({ url });
   } catch (err) {
     return next(err);
@@ -61,8 +78,21 @@ router.post(
         return res.status(400).json({ message: 'Vui lòng chọn tệp nhạc để tải lên' });
       }
 
-      const weddingId = Number(req.body.weddingId || req.user!.userId);
-      const url = await uploadWeddingAudio(req.file.buffer, weddingId, req.file.originalname);
+      const requestOrigin = req.get('host') ? `${req.protocol}://${req.get('host')}` : undefined;
+      const weddingId = Number(req.body.weddingId || 0);
+      if (weddingId > 0) {
+        const wedding = await prisma.wedding.findUnique({ where: { id: weddingId } });
+        if (!wedding || (wedding.userId !== req.user!.userId && req.user!.role !== 'admin')) {
+          return res.status(403).json({ message: 'Không có quyền tải nhạc lên thiệp này' });
+        }
+      }
+
+      const url = await uploadWeddingAudio(
+        req.file.buffer,
+        weddingId || req.user!.userId,
+        req.file.originalname,
+        requestOrigin
+      );
       return res.status(201).json({ url });
     } catch (err) {
       return next(err);

@@ -104,7 +104,10 @@ router.get('/weddings', async (_req, res, next) => {
 const adminUpdateWeddingSchema = z.object({
   planType: z.enum(['trial', 'basic', 'pro']).optional(),
   status: z.enum(['draft', 'published', 'expired']).optional(),
-  extendMonths: z.number().int().min(1).max(36).optional(),
+  extendMonths: z.number().int().min(1).max(60).optional(),
+  expiresAt: z.string().nullable().optional(),
+  removeExpiry: z.boolean().optional(),
+  unlockFull: z.boolean().optional(),
 });
 
 router.patch('/weddings/:id', async (req, res, next) => {
@@ -117,11 +120,32 @@ router.patch('/weddings/:id', async (req, res, next) => {
     const data: Record<string, unknown> = {};
     if (body.planType) data.planType = body.planType;
     if (body.status) data.status = body.status;
+    if (body.expiresAt !== undefined) {
+      if (body.expiresAt === null || body.expiresAt === '') {
+        data.expiresAt = null;
+      } else {
+        const parsedDate = new Date(body.expiresAt);
+        if (!Number.isNaN(parsedDate.getTime())) {
+          data.expiresAt = parsedDate;
+        }
+      }
+    }
     if (body.extendMonths) {
       const base = existing.expiresAt && existing.expiresAt > new Date() ? new Date(existing.expiresAt) : new Date();
       base.setMonth(base.getMonth() + body.extendMonths);
       data.expiresAt = base;
       data.status = 'published';
+    }
+    if (body.removeExpiry) {
+      data.expiresAt = null;
+      if (existing.status === 'expired' && !body.status) {
+        data.status = 'published';
+      }
+    }
+    if (body.unlockFull) {
+      data.planType = 'pro';
+      data.status = 'published';
+      data.expiresAt = null;
     }
 
     const wedding = await prisma.wedding.update({ where: { id }, data });
@@ -147,6 +171,16 @@ const adminUpdateTemplateSchema = z.object({
   isActive: z.boolean().optional(),
   tier: z.enum(['free', 'basic', 'pro']).optional(),
   sortOrder: z.number().int().optional(),
+  name: z.string().trim().min(1).optional(),
+  description: z.string().trim().optional(),
+  thumbnailUrl: z
+    .string()
+    .trim()
+    .min(1)
+    .refine((v) => /^https?:\/\//i.test(v) || v.startsWith('/'), {
+      message: 'URL ảnh không hợp lệ',
+    })
+    .optional(),
 });
 
 router.patch('/templates/:id', async (req, res, next) => {
