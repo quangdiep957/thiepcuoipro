@@ -2,31 +2,47 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Sparkles, X } from 'lucide-react';
+import {
+  AMBIENT_EFFECT_OPTIONS,
+  AmbientEffectsOverlay,
+  AmbientEffectType,
+  resolveDefaultEffectForTemplate,
+} from '../effects/AmbientEffectsOverlay';
 
 interface Props {
   accentColor?: string;
+  templateCode?: string;
+  effectType?: AmbientEffectType;
   previewMode?: boolean;
   children: React.ReactNode;
 }
 
-const PETALS = [
-  { left: '8%', delay: '0s', duration: '13s', size: 10 },
-  { left: '22%', delay: '3.2s', duration: '15s', size: 8 },
-  { left: '38%', delay: '1.5s', duration: '14s', size: 11 },
-  { left: '54%', delay: '5s', duration: '16s', size: 9 },
-  { left: '71%', delay: '2.1s', duration: '13.5s', size: 10 },
-  { left: '86%', delay: '4.4s', duration: '15.5s', size: 8 },
-  { left: '93%', delay: '0.8s', duration: '14.5s', size: 9 },
-];
-
 export function ScrollExperience({
   accentColor = '#8B1E24',
+  templateCode,
+  effectType = 'auto',
   previewMode = false,
   children,
 }: Props) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [effectMenuOpen, setEffectMenuOpen] = useState(false);
+
+  const initialResolved =
+    effectType && effectType !== 'auto'
+      ? effectType
+      : resolveDefaultEffectForTemplate(templateCode);
+  const [activeEffect, setActiveEffect] =
+    useState<Exclude<AmbientEffectType, 'auto'>>(initialResolved);
+
+  useEffect(() => {
+    const resolved =
+      effectType && effectType !== 'auto'
+        ? effectType
+        : resolveDefaultEffectForTemplate(templateCode);
+    setActiveEffect(resolved);
+  }, [effectType, templateCode]);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -79,7 +95,6 @@ export function ScrollExperience({
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
 
-    // Select sections & card blocks (excluding fixed overlays and first hero section)
     const sections = Array.from(root.querySelectorAll('section'));
     const heroSection = sections[0] || null;
 
@@ -91,14 +106,12 @@ export function ScrollExperience({
       if (el === heroSection) return false;
       if (el.closest('.fixed')) return false;
       if (el.querySelector('.fixed')) return false;
-      // Avoid double-animating tightly nested cards inside an already animated small card
       if (
         (el.classList.contains('rounded-2xl') || el.classList.contains('rounded-3xl')) &&
         el.parentElement?.closest('.rounded-3xl, .rounded-2xl')
       ) {
         return false;
       }
-      // Skip giant containers taller than 1.6x viewport so long heritage wrappers never stay hidden
       const rect = el.getBoundingClientRect();
       if (rect.height > window.innerHeight * 1.8 && el.tagName !== 'SECTION') {
         return false;
@@ -142,6 +155,9 @@ export function ScrollExperience({
     };
   }, [previewMode]);
 
+  const currentOpt =
+    AMBIENT_EFFECT_OPTIONS.find((o) => o.key === activeEffect) || AMBIENT_EFFECT_OPTIONS[0];
+
   return (
     <div ref={stageRef} className="invitation-stage relative">
       {/* Silky Spring Scroll Progress Bar */}
@@ -152,45 +168,79 @@ export function ScrollExperience({
         />
       )}
 
-      {/* Subtle Ambient Floating Romantic Petals */}
-      {!previewMode && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
-        >
-          {PETALS.map((p, i) => (
-            <span
-              key={i}
-              className="petal-drift absolute -top-6 rounded-full opacity-35"
-              style={{
-                left: p.left,
-                width: `${p.size}px`,
-                height: `${Math.round(p.size * 1.35)}px`,
-                animationDelay: p.delay,
-                animationDuration: p.duration,
-                background: `radial-gradient(circle at 30% 30%, #fff7e6, ${accentColor})`,
-                borderRadius: '60% 40% 70% 30% / 50% 60% 40% 50%',
-              }}
-            />
-          ))}
-        </div>
-      )}
+      {/* Rich Falling Ambient Effect (Hoa Dao, Hoa Mai, Snow, Hearts, Gold Sparkles, Autumn Leaves) */}
+      <AmbientEffectsOverlay effect={activeEffect} contained={previewMode} />
 
       {children}
 
-      {/* Smooth Back-To-Top Floating Pill */}
-      {!previewMode && showBackToTop && (
-        <motion.button
-          type="button"
-          initial={{ opacity: 0, y: 16, scale: 0.85 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16 }}
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Lên đầu trang"
-          className="fixed bottom-5 left-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-stone-900/75 text-white shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-stone-900 active:scale-95"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </motion.button>
+      {/* Bottom-Left Controls: Effect Switcher + Back-To-Top */}
+      {!previewMode && (
+        <div className="fixed bottom-5 left-4 z-40 flex flex-col items-start gap-2">
+          {effectMenuOpen && (
+            <div className="w-56 overflow-hidden rounded-2xl border border-stone-200 bg-white/95 p-2 text-stone-900 shadow-2xl backdrop-blur-md">
+              <div className="flex items-center justify-between border-b border-stone-100 px-2 py-1.5">
+                <span className="flex items-center gap-1.5 text-xs font-bold">
+                  <Sparkles className="h-3.5 w-3.5" style={{ color: accentColor }} />
+                  Đổi Hiệu Ứng Rơi
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setEffectMenuOpen(false)}
+                  className="rounded-lg p-1 text-stone-400 hover:bg-stone-100"
+                  aria-label="Đóng"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+              <div className="mt-1.5 grid grid-cols-2 gap-1">
+                {AMBIENT_EFFECT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => {
+                      setActiveEffect(opt.key);
+                      setEffectMenuOpen(false);
+                    }}
+                    className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-left text-xs font-semibold transition ${
+                      activeEffect === opt.key
+                        ? 'text-white shadow-xs'
+                        : 'text-stone-700 hover:bg-stone-100'
+                    }`}
+                    style={activeEffect === opt.key ? { backgroundColor: accentColor } : undefined}
+                  >
+                    <span>{opt.emoji}</span>
+                    <span className="truncate">{opt.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex items-center gap-2">
+            {showBackToTop && (
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                aria-label="Lên đầu trang"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-stone-900/75 text-white shadow-lg backdrop-blur-md transition hover:bg-stone-900"
+              >
+                <ArrowUp className="h-4 w-4" />
+              </motion.button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setEffectMenuOpen((v) => !v)}
+              title="Đổi hiệu ứng tuyết rơi, hoa đào, hoa mai..."
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/40 bg-stone-900/75 px-3 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-stone-900"
+            >
+              <span>{currentOpt.emoji}</span>
+              <span className="hidden sm:inline">{currentOpt.label}</span>
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

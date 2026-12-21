@@ -110,6 +110,8 @@ export function InvitationRenderer({
       {showWatermark && <WatermarkBanner />}
       <ScrollExperience
         accentColor={data.settings.primaryColor}
+        templateCode={templateCode}
+        effectType={data.settings.effectType}
         previewMode={previewMode}
       >
         {renderTemplate()}

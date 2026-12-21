@@ -24,6 +24,7 @@ import {
   Upload,
 } from 'lucide-react';
 import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
+import { AMBIENT_EFFECT_OPTIONS, AmbientEffectType } from '@/components/effects/AmbientEffectsOverlay';
 import { apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import { WEDDING_FONT_OPTIONS, WEDDING_MUSIC_LIBRARY } from '@/lib/musicLibrary';
@@ -360,6 +361,52 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                           <p className="mt-0.5 text-[11px] text-stone-500">
                             <strong>{f.label}</strong> — {f.styleNote}
                           </p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
+                    Hiệu ứng rơi trên thiệp (Hoa đào, Tuyết rơi, Hoa mai, Kim tuyến...)
+                  </label>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setData({ ...data, settings: { ...data.settings, effectType: 'auto' } })
+                      }
+                      className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
+                        !data.settings.effectType || data.settings.effectType === 'auto'
+                          ? 'border-[#8B1E24] bg-rose-50/80 text-[#8B1E24]'
+                          : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
+                      }`}
+                    >
+                      🪄 Tự động theo mẫu
+                    </button>
+                    {AMBIENT_EFFECT_OPTIONS.map((opt) => {
+                      const active = data.settings.effectType === opt.key;
+                      return (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          onClick={() =>
+                            setData({
+                              ...data,
+                              settings: {
+                                ...data.settings,
+                                effectType: opt.key as AmbientEffectType,
+                              },
+                            })
+                          }
+                          className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
+                            active
+                              ? 'border-[#8B1E24] bg-rose-50/80 text-[#8B1E24]'
+                              : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
+                          }`}
+                        >
+                          {opt.emoji} {opt.label}
                         </button>
                       );
                     })}

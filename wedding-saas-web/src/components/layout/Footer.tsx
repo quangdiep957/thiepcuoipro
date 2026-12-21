@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import { BRAND_DOMAIN, BRAND_NAME } from '@/lib/api';
+import { SiteAmbientControl } from '@/components/effects/AmbientEffectsOverlay';
 
 export function Footer() {
   return (
@@ -71,6 +72,7 @@ export function Footer() {
           © {new Date().getFullYear()} {BRAND_NAME} ({BRAND_DOMAIN}). Mọi quyền được bảo lưu.
         </div>
       </div>
+      <SiteAmbientControl defaultEffect="hoa-dao" />
     </footer>
   );
 }

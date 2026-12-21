@@ -53,6 +53,7 @@ export interface WeddingData {
     showGiftQr: boolean;
     primaryColor: string;
     fontFamily: string;
+    effectType?: 'auto' | 'hoa-dao' | 'hoa-mai' | 'tuyet-roi' | 'trai-tim' | 'kim-tuyen' | 'la-thu' | 'none';
   };
 }
 

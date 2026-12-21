@@ -71,6 +71,9 @@ export const weddingDataSchema = z.object({
     showGiftQr: z.boolean().default(true),
     primaryColor: z.string().trim().default('#8B1E24'),
     fontFamily: z.string().trim().default('Playfair Display'),
+    effectType: z
+      .enum(['auto', 'hoa-dao', 'hoa-mai', 'tuyet-roi', 'trai-tim', 'kim-tuyen', 'la-thu', 'none'])
+      .optional(),
   }),
 });
 
@@ -170,6 +173,7 @@ export function createDefaultWeddingData(overrides?: Partial<WeddingData>): Wedd
       showGiftQr: true,
       primaryColor: '#8B1E24',
       fontFamily: 'Playfair Display',
+      effectType: 'auto',
     },
   };
 
