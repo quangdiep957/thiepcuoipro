@@ -559,51 +559,92 @@ export default function BrandLandingPage() {
             </Link>
           </div>
 
-          {/* LIMITED EDITION SPOTLIGHT BANNER */}
-          <div className="mt-8 overflow-hidden rounded-[2rem] border-2 border-emerald-700/30 bg-gradient-to-r from-[#09291E] via-[#124432] to-[#0B2E22] p-6 text-white shadow-2xl sm:p-8">
-            <div className="grid items-center gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-400/15 px-3.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.28em] text-amber-200">
-                  <Crown className="h-3.5 w-3.5" />
-                  BẢN LIMITED ĐỘC QUYỀN • SIGNATURE SERIES
-                </span>
-                <h3 className="mt-3 font-serif-luxury text-2xl font-bold text-white sm:text-3xl">
-                  Sơn Lâm Kỳ Cảnh 3D — Thiên Nhiên Núi Rừng &amp; Muôn Vật Sống Động
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-emerald-100/85">
-                  Phiên bản Limited thực cảnh 100% ảnh chụp thật (không hoạt hình): cây rừng đung
-                  đưa theo gió, 3 loài bướm thật vỗ cánh 3D, 4 loài chim bay thật qua thung lũng.
-                  Tùy biến trực tiếp <strong className="text-amber-200">5 khung cảnh thật</strong> ×{' '}
-                  <strong className="text-amber-200">5 hiệu ứng thời tiết 3D</strong> ×{' '}
-                  <strong className="text-amber-200">5 dạng hiển thị toàn trang</strong>!
-                </p>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  <Link
-                    href="/demo-forest-wildlife-3d?g=hoang-nam"
-                    target="_blank"
-                    className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    Trải Nghiệm Bản Limited 3D Ngay
-                  </Link>
-                  <Link
-                    href="/mau-thiep/forest-wildlife-3d"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-3 text-xs font-bold text-white hover:bg-white/20 transition"
-                  >
-                    Xem Chi Tiết Phiên Bản
-                  </Link>
-                </div>
-              </div>
-              <div className="lg:col-span-5">
+          {/* LIMITED EDITION SPOTLIGHT DUO (SƠN LÂM 3D + GIÁNG SINH 3D) */}
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {/* Limited #1: Forest 3D */}
+            <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-emerald-700/35 bg-gradient-to-br from-[#09291E] via-[#124432] to-[#0B2E22] p-6 text-white shadow-2xl">
+              <div>
                 <Link
                   href="/demo-forest-wildlife-3d?g=hoang-nam"
                   target="_blank"
-                  className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border-2 border-amber-300/50 shadow-2xl"
+                  className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl border-2 border-amber-300/50 shadow-xl"
                 >
                   <TemplateMiniPreview
                     code="forest-wildlife-3d"
                     name="Sơn Lâm Kỳ Cảnh 3D — Bản Limited"
                   />
+                </Link>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-400/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
+                  <Crown className="h-3.5 w-3.5" />
+                  LIMITED EDITION #01 • THIÊN NHIÊN 3D
+                </span>
+                <h3 className="mt-2.5 font-serif-luxury text-2xl font-bold text-white">
+                  Sơn Lâm Kỳ Cảnh 3D — Bồ Câu Trắng &amp; Núi Rừng Thực Cảnh
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-emerald-100/85">
+                  100% ảnh chụp thật xuyên suốt toàn trang: 5 cảnh núi rừng thật, bồ câu trắng bay
+                  mang quà &amp; lật ảnh 3D, đàn bướm thật vỗ cánh, hộp quà bốc quẻ hỷ &amp; 5 dạng
+                  hiển thị.
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link
+                  href="/demo-forest-wildlife-3d?g=hoang-nam"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Trải Nghiệm Sơn Lâm 3D
+                </Link>
+                <Link
+                  href="/mau-thiep/forest-wildlife-3d"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition"
+                >
+                  Chi tiết
+                </Link>
+              </div>
+            </div>
+
+            {/* Limited #2: Christmas Santa 3D */}
+            <div className="flex flex-col justify-between overflow-hidden rounded-[2rem] border-2 border-amber-400/45 bg-gradient-to-br from-[#4D0A10] via-[#6B1117] to-[#2B0609] p-6 text-white shadow-2xl">
+              <div>
+                <Link
+                  href="/demo-christmas-santa-3d?g=hoang-nam"
+                  target="_blank"
+                  className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl border-2 border-amber-300/60 shadow-xl"
+                >
+                  <TemplateMiniPreview
+                    code="christmas-santa-3d"
+                    name="Giáng Sinh An Lành 3D — Bản Limited"
+                  />
+                </Link>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/70 bg-amber-400/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
+                  <Crown className="h-3.5 w-3.5" />
+                  LIMITED EDITION #02 • GIÁNG SINH 3D
+                </span>
+                <h3 className="mt-2.5 font-serif-luxury text-2xl font-bold text-amber-100">
+                  Giáng Sinh An Lành 3D — Ông Già Noel, Tuần Lộc &amp; Dây Tất Đỏ
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-rose-100/85">
+                  Tuyết pha lê rơi &amp; đèn lễ hội xuyên suốt trang: chạm bắt Ông Già Noel cưỡi tuần
+                  lộc thả quà, dây 5 vớ/tất nhung đỏ rút ảnh bí mật, xe tuần lộc lật ảnh 3D &amp; 4
+                  dạng hiển thị!
+                </p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link
+                  href="/demo-christmas-santa-3d?g=hoang-nam"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Trải Nghiệm Giáng Sinh 3D
+                </Link>
+                <Link
+                  href="/mau-thiep/christmas-santa-3d"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition"
+                >
+                  Chi tiết
                 </Link>
               </div>
             </div>

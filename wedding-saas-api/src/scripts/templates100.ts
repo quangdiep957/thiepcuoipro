@@ -27,6 +27,19 @@ export const TEMPLATES_100: SeedTemplate[] = [
     "effectType": "la-thu"
   },
   {
+    "code": "christmas-santa-3d",
+    "name": "Giáng Sinh An Lành 3D — Bản Limited Ông Già Noel & Tuần Lộc",
+    "category": "interactive",
+    "tier": "pro",
+    "description": "Phiên bản Limited Giáng Sinh 3D: Ông Già Noel cưỡi tuần lộc thả quà, dây 5 vớ/tất nhung đỏ rút ảnh bí mật, xe tuần lộc lật ảnh 3D & tuyết rơi.",
+    "thumbnailUrl": "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
+    "previewSlug": "demo-christmas-santa-3d",
+    "sortOrder": 0,
+    "primaryColor": "#B91C1C",
+    "fontFamily": "Playfair Display",
+    "effectType": "tuyet-roi"
+  },
+  {
     "code": "wax-seal-red",
     "name": "Wax Seal Red — Phong Bì Dấu Sáp Đỏ",
     "category": "interactive",

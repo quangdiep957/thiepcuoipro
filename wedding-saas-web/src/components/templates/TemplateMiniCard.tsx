@@ -129,6 +129,51 @@ export function TemplateMiniPreview({
     );
   }
 
+  // LIMITED EDITION 2: Giáng Sinh An Lành 3D (Real Pine Lights + Golden Spiral Tree + Snowflakes)
+  if (code === 'christmas-santa-3d') {
+    return (
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#3B080D] p-3 text-center text-white">
+        <img
+          src="/effects/christmas/bg-xmas-tree-lights.jpg"
+          alt={name}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-red-950/60 via-red-950/20 to-red-950/85" />
+        <img
+          src="/effects/tuyet-roi-frost.png"
+          alt=""
+          className="absolute left-4 top-9 h-6 w-6 drop-shadow"
+        />
+        <img
+          src="/effects/christmas/bell.png"
+          alt=""
+          className="absolute right-4 top-9 h-6 w-6 drop-shadow"
+        />
+        <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/70 bg-[#4A0A10]/70 px-3.5 py-2 backdrop-blur-sm">
+          <span className="text-[7px] font-extrabold uppercase tracking-[0.28em] text-amber-300">
+            ★ LIMITED NOEL 3D
+          </span>
+          <p className="mt-0.5 font-script-wedding text-lg leading-none text-amber-200">
+            {coupleText}
+          </p>
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
+          <img
+            src="/effects/christmas/xmas-tree-gold.webp"
+            alt=""
+            className="forest-tree-sway -ml-2 h-18 w-auto drop-shadow"
+          />
+          <img
+            src="/effects/christmas/xmas-tree-gold.webp"
+            alt=""
+            className="forest-tree-sway-alt -mr-2 h-18 w-auto -scale-x-100 drop-shadow"
+          />
+        </div>
+      </div>
+    );
+  }
+
   // Concept: Spotify Playlist
   if (code === 'spotify-playlist') {
     return (

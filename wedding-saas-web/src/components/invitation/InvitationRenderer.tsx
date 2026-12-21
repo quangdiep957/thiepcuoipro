@@ -34,6 +34,7 @@ import { GoldenMarbleTemplate } from './templates/GoldenMarbleTemplate';
 import { BlushPinkRomanceTemplate } from './templates/BlushPinkRomanceTemplate';
 import { BilingualLuxuryTemplate } from './templates/BilingualLuxuryTemplate';
 import { ForestWildlife3DTemplate } from './templates/ForestWildlife3DTemplate';
+import { ChristmasSanta3DTemplate } from './templates/ChristmasSanta3DTemplate';
 
 interface Props {
   templateCode: string;
@@ -73,6 +74,8 @@ export function InvitationRenderer({
     switch (templateCode) {
       case 'forest-wildlife-3d':
         return <ForestWildlife3DTemplate {...commonProps} />;
+      case 'christmas-santa-3d':
+        return <ChristmasSanta3DTemplate {...commonProps} />;
       case 'wax-seal-red':
         return <WaxSealRedTemplate {...commonProps} />;
       case 'crimson-envelope-luxury':
