@@ -24,6 +24,12 @@ import { SpotifyPlaylistTemplate } from './templates/SpotifyPlaylistTemplate';
 import { LovePassportTemplate } from './templates/LovePassportTemplate';
 import { SocialFeedTemplate } from './templates/SocialFeedTemplate';
 import { NhatBinhRoyalTemplate } from './templates/NhatBinhRoyalTemplate';
+import { CrimsonEnvelopeTemplate } from './templates/CrimsonEnvelopeTemplate';
+import { MochaBrownTemplate } from './templates/MochaBrownTemplate';
+import { OceanBlueTemplate } from './templates/OceanBlueTemplate';
+import { GoldenMarbleTemplate } from './templates/GoldenMarbleTemplate';
+import { BlushPinkRomanceTemplate } from './templates/BlushPinkRomanceTemplate';
+import { BilingualLuxuryTemplate } from './templates/BilingualLuxuryTemplate';
 
 interface Props {
   templateCode: string;
@@ -63,6 +69,8 @@ export function InvitationRenderer({
     switch (templateCode) {
       case 'wax-seal-red':
         return <WaxSealRedTemplate {...commonProps} />;
+      case 'crimson-envelope-luxury':
+        return <CrimsonEnvelopeTemplate {...commonProps} />;
       case 'song-hy-curtain':
         return <SongHyCurtainTemplate {...commonProps} />;
       case 'traditional-heritage':
@@ -71,8 +79,18 @@ export function InvitationRenderer({
         return <JadeSongHyTemplate {...commonProps} />;
       case 'nhat-binh-royal':
         return <NhatBinhRoyalTemplate {...commonProps} />;
+      case 'golden-marble-luxury':
+        return <GoldenMarbleTemplate {...commonProps} />;
       case 'korean-minimalist':
         return <KoreanMinimalistTemplate {...commonProps} />;
+      case 'mocha-brown-editorial':
+        return <MochaBrownTemplate {...commonProps} />;
+      case 'ocean-blue-elegance':
+        return <OceanBlueTemplate {...commonProps} />;
+      case 'blush-pink-romance':
+        return <BlushPinkRomanceTemplate {...commonProps} />;
+      case 'bilingual-vi-en':
+        return <BilingualLuxuryTemplate {...commonProps} />;
       case 'greenery-watercolor':
         return <GreeneryWatercolorTemplate {...commonProps} />;
       case 'boarding-pass':

@@ -254,6 +254,90 @@ const TEMPLATES: SeedTemplate[] = [
     primaryColor: '#6B1117',
     fontFamily: 'Cormorant Garamond',
   },
+  {
+    code: 'crimson-envelope-luxury',
+    name: 'Phong Bì Đỏ Trầm & Lịch Trái Tim — Boutique',
+    category: 'interactive',
+    tier: 'pro',
+    description:
+      'Phong bì rút thiệp kem đỏ trầm chuẩn gu boutique Việt Nam, tích hợp Lịch Tháng Trái Tim khoanh tròn đúng ngày cưới.',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80',
+    previewSlug: 'demo-crimson-envelope-luxury',
+    sortOrder: 18,
+    primaryColor: '#7E1920',
+    fontFamily: 'Playfair Display',
+  },
+  {
+    code: 'mocha-brown-editorial',
+    name: 'Nâu Trầm Cổ Điển — Mocha Retro Editorial',
+    category: 'modern',
+    tier: 'pro',
+    description:
+      'Tông Nâu Espresso & Kem Latte ấm áp cực thịnh hành, tích hợp Lịch Trái Tim và khung ảnh nghệ thuật đậm chất Đà Lạt.',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=80',
+    previewSlug: 'demo-mocha-brown-editorial',
+    sortOrder: 19,
+    primaryColor: '#5E4032',
+    fontFamily: 'Lora',
+  },
+  {
+    code: 'ocean-blue-elegance',
+    name: 'Xanh Dương Thanh Lịch — Serenity Dusty Blue',
+    category: 'modern',
+    tier: 'basic',
+    description:
+      'Tông Xanh Dương pastel thanh thoát chuẩn Something Blue, có Lịch Tháng Trái Tim và khung ảnh vòm nhẹ nhàng.',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80',
+    previewSlug: 'demo-ocean-blue-elegance',
+    sortOrder: 20,
+    primaryColor: '#2B4C6F',
+    fontFamily: 'Playfair Display',
+  },
+  {
+    code: 'golden-marble-luxury',
+    name: 'Vàng Cẩm Thạch Hoàng Gia — Royal Gold Marble',
+    category: 'traditional',
+    tier: 'pro',
+    description:
+      'Nền cẩm thạch trắng phối viền đôi vàng champagne đẳng cấp khách sạn 5 sao, kèm Lịch Trái Tim sang trọng.',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80',
+    previewSlug: 'demo-golden-marble-luxury',
+    sortOrder: 21,
+    primaryColor: '#B68D40',
+    fontFamily: 'Cormorant Garamond',
+  },
+  {
+    code: 'blush-pink-romance',
+    name: 'Hồng Phấn Ngọt Ngào — Blush Rose Romance',
+    category: 'modern',
+    tier: 'basic',
+    description:
+      'Sắc hồng phấn pastel ngọt ngào chuẩn công chúa hiện đại, khung vòm lãng mạn kèm Lịch Trái Tim và trái tim bay.',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80',
+    previewSlug: 'demo-blush-pink-romance',
+    sortOrder: 22,
+    primaryColor: '#BE4B6A',
+    fontFamily: 'Playfair Display',
+  },
+  {
+    code: 'bilingual-vi-en',
+    name: 'Song Ngữ Việt – Anh Cao Cấp (VI | EN 1 Chạm)',
+    category: 'modern',
+    tier: 'pro',
+    description:
+      'Chuyển đổi ngôn ngữ Tiếng Việt / English tức thì ngay trên thiệp — lựa chọn hoàn hảo khi có khách mời quốc tế & Việt kiều.',
+    thumbnailUrl:
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80',
+    previewSlug: 'demo-bilingual-vi-en',
+    sortOrder: 23,
+    primaryColor: '#2C3E50',
+    fontFamily: 'Playfair Display',
+  },
 ];
 
 async function main() {

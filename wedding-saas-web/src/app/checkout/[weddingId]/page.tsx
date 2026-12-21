@@ -49,7 +49,7 @@ const PLANS = [
     recommended: true,
     features: [
       'Toàn bộ quyền lợi gói Basic',
-      'Mở khóa toàn bộ 17 mẫu Hot Trend, Concept độc lạ & Hiệu ứng mở phong bì/cửa Song Hỷ',
+      'Mở khóa toàn bộ 23 mẫu Hot Trend, Song ngữ VI/EN, Concept độc lạ & Lịch Trái Tim',
       'Cá nhân hóa tên khách mời không giới hạn (?g=)',
       'Nhạc nền riêng MP3 & không giới hạn album ảnh WebP',
     ],

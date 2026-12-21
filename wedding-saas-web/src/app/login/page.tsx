@@ -68,7 +68,7 @@ function LoginFormContent() {
           <p className="mt-1 text-sm text-stone-500">
             {mode === 'login'
               ? 'Quản lý thiệp cưới, khách mời và danh sách RSVP của bạn'
-              : 'Dùng thử toàn bộ 17 mẫu thiệp & concept độc lạ 2026 không giới hạn'}
+              : 'Dùng thử toàn bộ 23 mẫu thiệp & concept độc lạ 2026 không giới hạn'}
           </p>
         </div>
 

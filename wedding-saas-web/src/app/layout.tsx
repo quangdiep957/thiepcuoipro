@@ -51,11 +51,11 @@ const lora = Lora({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${BRAND_NAME} — Tạo Thiệp Cưới Online Cao Cấp 2026 | 17 Mẫu Độc Lạ & VietQR`,
+    default: `${BRAND_NAME} — Tạo Thiệp Cưới Online Cao Cấp 2026 | 23 Mẫu Độc Lạ & VietQR`,
     template: `%s | ${BRAND_NAME}`,
   },
   description:
-    'Nền tảng tạo thiệp cưới online chuẩn xu hướng 2026 với 17 mẫu độc lạ: mở phong bì dấu sáp, cổ phục Nhật Bình, Spotify, Báo Hỷ, cá nhân hóa tên khách mời Zalo, RSVP xuất Excel & VietQR mừng cưới.',
+    'Nền tảng tạo thiệp cưới online chuẩn xu hướng 2026 với 23 mẫu độc lạ: phong bì đỏ trầm lịch trái tim, cổ phục Nhật Bình, song ngữ Việt-Anh, Spotify, Báo Hỷ, cá nhân hóa tên khách mời Zalo, RSVP xuất Excel & VietQR.',
   keywords: [
     'tạo thiệp cưới online',
     'thiệp cưới online',

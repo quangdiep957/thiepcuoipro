@@ -27,7 +27,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-stone-400">
               <li>
                 <Link href="/templates" className="hover:text-white transition">
-                  Kho 17 mẫu thiệp 2026
+                  Kho 23 mẫu thiệp 2026
                 </Link>
               </li>
               <li>
