@@ -44,3 +44,23 @@ services:
         sync: false
       - key: R2_PUBLIC_DOMAIN
         sync: false
+
+  - type: web
+    name: thiepcuoipro-web
+    runtime: node
+    rootDir: wedding-saas-web
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_BRAND_NAME
+        value: ThiepCuoiPro
+      - key: NEXT_PUBLIC_BRAND_DOMAIN
+        value: thiepcuoipro.vn
