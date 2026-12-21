@@ -149,3 +149,13 @@ model Order {
 
   @@map("orders")
 }
+
+model MediaAsset {
+  id        String   @id @db.VarChar(64)
+  mimeType  String   @map("mime_type") @db.VarChar(80)
+  data      Bytes    @db.LongBlob
+  weddingId Int?     @map("wedding_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("media_assets")
+}

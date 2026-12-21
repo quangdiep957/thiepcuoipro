@@ -6,6 +6,28 @@ import { AuthRequest, requireAuth } from '../../middlewares/auth';
 
 const router = Router();
 
+// Public persistent asset serving endpoint (backed by MySQL/SQLite MediaAsset)
+router.get('/assets/:id', async (req, res, next) => {
+  try {
+    const id = String(req.params.id || '').trim();
+    if (!id || id.length > 64 || !/^[a-zA-Z0-9._-]+$/.test(id)) {
+      return res.status(400).json({ message: 'Mã tệp không hợp lệ' });
+    }
+
+    const asset = await prisma.mediaAsset.findUnique({ where: { id } });
+    if (!asset) {
+      return res.status(404).json({ message: 'Không tìm thấy tệp ảnh' });
+    }
+
+    res.setHeader('Content-Type', asset.mimeType || 'image/webp');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    return res.send(Buffer.from(asset.data));
+  } catch (err) {
+    return next(err);
+  }
+});
+
 const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 12 * 1024 * 1024 }, // 12MB raw upload, compressed to WebP

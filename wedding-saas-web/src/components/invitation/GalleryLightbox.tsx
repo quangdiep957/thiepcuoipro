@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -1204,142 +1205,146 @@ export function GalleryLightbox({
       {/* ================================================================
           LUXURY FULL-SCREEN LIGHTBOX WITH AMBIENT BACKDROP + ZOOM + AUTOPLAY
       ================================================================= */}
-      <AnimatePresence>
-        {lightboxIndex !== null && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-black/95 p-4 backdrop-blur-md"
-            onClick={() => {
-              setLightboxIndex(null);
-              setLightboxZoomed(false);
-              setLightboxPlay(false);
-            }}
-          >
-            {/* Ambient Blurred Matching Backdrop */}
-            <img
-              src={images[lightboxIndex]}
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-3xl"
-            />
-
-            {/* Top Bar */}
-            <div
-              className="relative z-10 flex w-full max-w-4xl items-center justify-between text-white"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-white/15 px-3.5 py-1 font-mono text-xs font-semibold">
-                  {lightboxIndex + 1} / {images.length}
-                </span>
-                <span className="hidden font-script-wedding text-lg text-white/90 sm:inline">
-                  {CAPTION_NOTES[lightboxIndex % CAPTION_NOTES.length]}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setLightboxPlay((v) => !v)}
-                  className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25"
-                  title="Tự động trình chiếu"
-                >
-                  {lightboxPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  <span className="hidden sm:inline">{lightboxPlay ? 'Dừng' : 'Chiếu tự động'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLightboxZoomed((z) => !z)}
-                  className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
-                  aria-label="Phóng to / thu nhỏ"
-                >
-                  {lightboxZoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLightboxIndex(null);
-                    setLightboxZoomed(false);
-                    setLightboxPlay(false);
-                  }}
-                  className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
-                  aria-label="Đóng ảnh"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-            </div>
-
-            {/* Main Swipable + Zoomable Image */}
-            <div
-              className="relative z-10 flex w-full max-w-5xl flex-1 items-center justify-center py-3"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={prevLightbox}
-                className="absolute left-1 z-20 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/30 sm:left-3"
-                aria-label="Ảnh trước"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </button>
-
-              <motion.img
-                key={lightboxIndex}
-                src={images[lightboxIndex]}
-                alt={`Ảnh cưới ${lightboxIndex + 1}`}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: lightboxZoomed ? 1.55 : 1 }}
-                transition={{ duration: 0.25 }}
-                drag={lightboxZoomed ? true : 'x'}
-                dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-                onDoubleClick={() => setLightboxZoomed((z) => !z)}
-                onDragEnd={(_e, info) => {
-                  if (lightboxZoomed) return;
-                  if (info.offset.x < -60) nextLightbox();
-                  if (info.offset.x > 60) prevLightbox();
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxIndex !== null && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[9999] flex flex-col items-center justify-between overflow-hidden bg-black/95 p-4 backdrop-blur-md"
+                onClick={() => {
+                  setLightboxIndex(null);
+                  setLightboxZoomed(false);
+                  setLightboxPlay(false);
                 }}
-                className="max-h-[70dvh] max-w-full cursor-zoom-in rounded-2xl object-contain shadow-2xl"
-              />
-
-              <button
-                type="button"
-                onClick={nextLightbox}
-                className="absolute right-1 z-20 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/30 sm:right-3"
-                aria-label="Ảnh tiếp theo"
               >
-                <ChevronRight className="h-6 w-6" />
-              </button>
-            </div>
+                {/* Ambient Blurred Matching Backdrop */}
+                <img
+                  src={images[lightboxIndex]}
+                  alt=""
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-3xl"
+                />
 
-            {/* Bottom Filmstrip */}
-            <div
-              className="no-scrollbar relative z-10 flex max-w-full gap-2 overflow-x-auto pb-1"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {images.map((url, idx) => (
-                <button
-                  key={`lb-thumb-${idx}`}
-                  type="button"
-                  onClick={() => {
-                    setLightboxZoomed(false);
-                    setLightboxIndex(idx);
-                  }}
-                  className={`h-12 w-14 shrink-0 overflow-hidden rounded-lg border-2 transition ${
-                    lightboxIndex === idx
-                      ? 'scale-105 border-white opacity-100'
-                      : 'border-transparent opacity-45 hover:opacity-80'
-                  }`}
+                {/* Top Bar */}
+                <div
+                  className="relative z-10 flex w-full max-w-4xl items-center justify-between text-white"
+                  onClick={(e) => e.stopPropagation()}
                 >
-                  <img src={url} alt="" className="h-full w-full object-cover" />
-                </button>
-              ))}
-            </div>
-          </motion.div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-white/15 px-3.5 py-1 font-mono text-xs font-semibold">
+                      {lightboxIndex + 1} / {images.length}
+                    </span>
+                    <span className="hidden font-script-wedding text-lg text-white/90 sm:inline">
+                      {CAPTION_NOTES[lightboxIndex % CAPTION_NOTES.length]}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxPlay((v) => !v)}
+                      className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25"
+                      title="Tự động trình chiếu"
+                    >
+                      {lightboxPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                      <span className="hidden sm:inline">{lightboxPlay ? 'Dừng' : 'Chiếu tự động'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxZoomed((z) => !z)}
+                      className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+                      aria-label="Phóng to / thu nhỏ"
+                    >
+                      {lightboxZoomed ? <ZoomOut className="h-4 w-4" /> : <ZoomIn className="h-4 w-4" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLightboxIndex(null);
+                        setLightboxZoomed(false);
+                        setLightboxPlay(false);
+                      }}
+                      className="rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+                      aria-label="Đóng ảnh"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Main Swipable + Zoomable Image */}
+                <div
+                  className="relative z-10 flex w-full max-w-5xl flex-1 items-center justify-center py-3"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    onClick={prevLightbox}
+                    className="absolute left-1 z-20 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/30 sm:left-3"
+                    aria-label="Ảnh trước"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </button>
+
+                  <motion.img
+                    key={lightboxIndex}
+                    src={images[lightboxIndex]}
+                    alt={`Ảnh cưới ${lightboxIndex + 1}`}
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: lightboxZoomed ? 1.55 : 1 }}
+                    transition={{ duration: 0.25 }}
+                    drag={lightboxZoomed ? true : 'x'}
+                    dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+                    onDoubleClick={() => setLightboxZoomed((z) => !z)}
+                    onDragEnd={(_e, info) => {
+                      if (lightboxZoomed) return;
+                      if (info.offset.x < -60) nextLightbox();
+                      if (info.offset.x > 60) prevLightbox();
+                    }}
+                    className="max-h-[70dvh] max-w-full cursor-zoom-in rounded-2xl object-contain shadow-2xl"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={nextLightbox}
+                    className="absolute right-1 z-20 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/30 sm:right-3"
+                    aria-label="Ảnh tiếp theo"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </button>
+                </div>
+
+                {/* Bottom Filmstrip */}
+                <div
+                  className="no-scrollbar relative z-10 flex max-w-full gap-2 overflow-x-auto pb-1"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {images.map((url, idx) => (
+                    <button
+                      key={`lb-thumb-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        setLightboxZoomed(false);
+                        setLightboxIndex(idx);
+                      }}
+                      className={`h-12 w-14 shrink-0 overflow-hidden rounded-lg border-2 transition ${
+                        lightboxIndex === idx
+                          ? 'scale-105 border-white opacity-100'
+                          : 'border-transparent opacity-45 hover:opacity-80'
+                      }`}
+                    >
+                      <img src={url} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </div>
   );
 }

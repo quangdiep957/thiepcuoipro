@@ -9,11 +9,16 @@ const optionalUrl = z
     message: 'URL không hợp lệ',
   });
 
-export const bankInfoSchema = z.object({
-  bankId: z.string().trim().min(1, 'Chọn ngân hàng'),
-  accountNo: z.string().trim().min(4, 'Nhập số tài khoản'),
-  accountName: z.string().trim().min(2, 'Nhập tên chủ tài khoản'),
-});
+export const bankInfoSchema = z
+  .object({
+    bankId: z.string().trim().default('VCB'),
+    accountNo: z.string().trim().default(''),
+    accountName: z.string().trim().default(''),
+  })
+  .transform((val) => {
+    if (!val.accountNo && !val.accountName) return undefined;
+    return val;
+  });
 
 export const personSchema = z.object({
   fullName: z.string().trim().min(1, 'Vui lòng nhập họ tên'),
@@ -28,14 +33,14 @@ export const weddingEventSchema = z.object({
   title: z.string().trim().min(1, 'Nhập tên sự kiện'),
   dateTime: z.string().trim().min(1, 'Nhập ngày giờ'),
   lunarDate: z.string().trim().optional().default(''),
-  venueName: z.string().trim().min(1, 'Nhập tên địa điểm'),
-  address: z.string().trim().min(1, 'Nhập địa chỉ'),
+  venueName: z.string().trim().default(''),
+  address: z.string().trim().default(''),
   mapUrl: optionalUrl,
 });
 
 export const loveStoryItemSchema = z.object({
-  year: z.string().trim().min(1),
-  title: z.string().trim().min(1),
+  year: z.string().trim().default(''),
+  title: z.string().trim().default(''),
   description: z.string().trim().default(''),
   imageUrl: optionalUrl,
 });

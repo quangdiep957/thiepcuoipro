@@ -33,7 +33,7 @@ import {
 import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
 import { ALBUM_STYLE_OPTIONS, AlbumModeSetting } from '@/components/invitation/GalleryLightbox';
 import { AMBIENT_EFFECT_OPTIONS, AmbientEffectType } from '@/components/effects/AmbientEffectsOverlay';
-import { apiFetch, uploadMediaFile } from '@/lib/api';
+import { ApiError, apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import {
   extractYouTubeVideoId,
@@ -136,15 +136,22 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
       .finally(() => setLoading(false));
   }, [authLoading, user, id, router]);
 
-  const handleSave = async () => {
-    if (!wedding || !data) return;
+  const formatApiError = (err: unknown, fallback: string) => {
+    if (err instanceof ApiError && err.errors && err.errors.length > 0) {
+      return `${err.message}: ${err.errors.map((e) => e.message).join(' • ')}`;
+    }
+    return err instanceof Error ? err.message : fallback;
+  };
+
+  const persistWeddingData = async (nextData: WeddingData) => {
+    if (!wedding) return;
     setSaving(true);
     setError('');
     try {
       const payload: Record<string, unknown> = {
         slug: slug.trim(),
         templateCode,
-        weddingData: data,
+        weddingData: nextData,
       };
       if (isAdmin) {
         payload.planType = planType;
@@ -162,10 +169,15 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
       setSavedToast(true);
       setTimeout(() => setSavedToast(false), 2500);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Lưu thất bại');
+      setError(formatApiError(err, 'Lưu thất bại'));
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSave = async () => {
+    if (!data) return;
+    await persistWeddingData(data);
   };
 
   const handleAdminUnlockFull = async () => {
@@ -214,16 +226,18 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   const handleImageUpload = async (
     file: File | undefined,
     fieldKey: string,
-    onSuccess: (url: string) => void
+    buildNextData: (prev: WeddingData, url: string) => WeddingData
   ) => {
-    if (!file || !wedding) return;
+    if (!file || !wedding || !data) return;
     setUploadingField(fieldKey);
     setError('');
     try {
       const url = await uploadMediaFile(file, wedding.id, 'image');
-      onSuccess(url);
+      const nextData = buildNextData(data, url);
+      setData(nextData);
+      await persistWeddingData(nextData);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Upload ảnh thất bại';
+      const msg = formatApiError(err, 'Upload ảnh thất bại');
       setError(msg);
       alert(msg);
     } finally {
@@ -244,33 +258,29 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
         uploadedUrls.push(url);
       }
       if (uploadedUrls.length > 0) {
-        setData((prev) =>
-          prev
-            ? {
-                ...prev,
-                media: {
-                  ...prev.media,
-                  gallery: [...prev.media.gallery, ...uploadedUrls],
-                },
-              }
-            : prev
-        );
+        const nextData: WeddingData = {
+          ...data,
+          media: {
+            ...data.media,
+            gallery: [...data.media.gallery, ...uploadedUrls],
+          },
+        };
+        setData(nextData);
+        await persistWeddingData(nextData);
       }
     } catch (err) {
       if (uploadedUrls.length > 0) {
-        setData((prev) =>
-          prev
-            ? {
-                ...prev,
-                media: {
-                  ...prev.media,
-                  gallery: [...prev.media.gallery, ...uploadedUrls],
-                },
-              }
-            : prev
-        );
+        const nextData: WeddingData = {
+          ...data,
+          media: {
+            ...data.media,
+            gallery: [...data.media.gallery, ...uploadedUrls],
+          },
+        };
+        setData(nextData);
+        await persistWeddingData(nextData);
       }
-      const msg = err instanceof Error ? err.message : 'Upload ảnh thất bại';
+      const msg = formatApiError(err, 'Upload ảnh thất bại');
       setError(msg);
       alert(msg);
     } finally {
@@ -292,11 +302,16 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   const handleAudioUpload = async (file: File | undefined) => {
     if (!file || !wedding || !data) return;
     setUploadingField('music');
+    setError('');
     try {
       const url = await uploadMediaFile(file, wedding.id, 'audio');
-      setData({ ...data, media: { ...data.media, musicUrl: url } });
+      const nextData: WeddingData = { ...data, media: { ...data.media, musicUrl: url } };
+      setData(nextData);
+      await persistWeddingData(nextData);
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Upload nhạc thất bại');
+      const msg = formatApiError(err, 'Upload nhạc thất bại');
+      setError(msg);
+      alert(msg);
     } finally {
       setUploadingField(null);
     }
@@ -436,8 +451,14 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
       </header>
 
       {error && (
-        <div className="bg-red-600 px-4 py-2 text-center text-xs font-medium text-white">
+        <div className="sticky top-[61px] z-30 bg-red-600 px-4 py-2.5 text-center text-xs font-semibold text-white shadow-sm">
           {error}
+        </div>
+      )}
+
+      {savedToast && (
+        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-xl">
+          ✓ Đã lưu thay đổi thành công!
         </div>
       )}
 
@@ -762,19 +783,13 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                               onChange={(e) => {
                                 const file = e.target.files?.[0];
                                 e.target.value = '';
-                                handleImageUpload(file, `avatar-${side}`, (url) =>
-                                  setData((prev) =>
-                                    prev
-                                      ? {
-                                          ...prev,
-                                          couple: {
-                                            ...prev.couple,
-                                            [side]: { ...prev.couple[side], avatarUrl: url },
-                                          },
-                                        }
-                                      : prev
-                                  )
-                                );
+                                handleImageUpload(file, `avatar-${side}`, (prev, url) => ({
+                                  ...prev,
+                                  couple: {
+                                    ...prev.couple,
+                                    [side]: { ...prev.couple[side], avatarUrl: url },
+                                  },
+                                }));
                               }}
                             />
                           </label>
@@ -1012,11 +1027,10 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                           onChange={(e) => {
                             const file = e.target.files?.[0];
                             e.target.value = '';
-                            handleImageUpload(file, 'cover', (url) =>
-                              setData((prev) =>
-                                prev ? { ...prev, media: { ...prev.media, coverImage: url } } : prev
-                              )
-                            );
+                            handleImageUpload(file, 'cover', (prev, url) => ({
+                              ...prev,
+                              media: { ...prev.media, coverImage: url },
+                            }));
                           }}
                         />
                       </label>
@@ -1139,17 +1153,14 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                                 onChange={(e) => {
                                   const file = e.target.files?.[0];
                                   e.target.value = '';
-                                  handleImageUpload(file, `gallery-replace-${i}`, (url) =>
-                                    setData((prev) => {
-                                      if (!prev) return prev;
-                                      const nextGallery = [...prev.media.gallery];
-                                      nextGallery[i] = url;
-                                      return {
-                                        ...prev,
-                                        media: { ...prev.media, gallery: nextGallery },
-                                      };
-                                    })
-                                  );
+                                  handleImageUpload(file, `gallery-replace-${i}`, (prev, url) => {
+                                    const nextGallery = [...prev.media.gallery];
+                                    nextGallery[i] = url;
+                                    return {
+                                      ...prev,
+                                      media: { ...prev.media, gallery: nextGallery },
+                                    };
+                                  });
                                 }}
                               />
                             </label>
@@ -1444,15 +1455,12 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                             onChange={(e) => {
                               const file = e.target.files?.[0];
                               e.target.value = '';
-                              handleImageUpload(file, `story-${idx}`, (url) =>
-                                setData((prev) => {
-                                  if (!prev) return prev;
-                                  const next = [...prev.content.loveStory];
-                                  if (!next[idx]) return prev;
-                                  next[idx] = { ...next[idx], imageUrl: url };
-                                  return { ...prev, content: { ...prev.content, loveStory: next } };
-                                })
-                              );
+                              handleImageUpload(file, `story-${idx}`, (prev, url) => {
+                                const next = [...prev.content.loveStory];
+                                if (!next[idx]) return prev;
+                                next[idx] = { ...next[idx], imageUrl: url };
+                                return { ...prev, content: { ...prev.content, loveStory: next } };
+                              });
                             }}
                           />
                         </label>

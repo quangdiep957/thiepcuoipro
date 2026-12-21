@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { Check, Copy, Gift, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Check, Copy, Download, Gift, X } from 'lucide-react';
 import { BankInfo } from '@/lib/types';
 import { buildGiftVietQrUrl } from '@/lib/vietqr';
 
@@ -22,14 +23,172 @@ export function GiftQrSection({
 }: Props) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
 
-  if (!groomBank && !brideBank) return null;
+  const hasGroomBank = Boolean(groomBank?.accountNo?.trim());
+  const hasBrideBank = Boolean(brideBank?.accountNo?.trim());
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
+
+  if (!hasGroomBank && !hasBrideBank) return null;
 
   const copyAccount = (accNo: string) => {
     navigator.clipboard?.writeText(accNo);
     setCopied(accNo);
     setTimeout(() => setCopied(null), 2000);
   };
+
+  const bankCards = [
+    hasGroomBank && groomBank
+      ? {
+          key: 'groom',
+          badge: 'Mừng cưới Chú Rể',
+          badgeClass: 'bg-stone-200 text-stone-700',
+          personName: groomName,
+          bank: groomBank,
+          qrUrl: buildGiftVietQrUrl(groomBank, `Mung cuoi ${groomName}`),
+        }
+      : null,
+    hasBrideBank && brideBank
+      ? {
+          key: 'bride',
+          badge: 'Mừng cưới Cô Dâu',
+          badgeClass: 'bg-rose-100 text-rose-800',
+          personName: brideName,
+          bank: brideBank,
+          qrUrl: buildGiftVietQrUrl(brideBank, `Mung cuoi ${brideName}`),
+        }
+      : null,
+  ].filter(Boolean) as Array<{
+    key: string;
+    badge: string;
+    badgeClass: string;
+    personName: string;
+    bank: BankInfo;
+    qrUrl: string;
+  }>;
+
+  const modalContent = open ? (
+    <div
+      className="fixed inset-0 z-[9999] overflow-y-auto bg-black/75 p-3 sm:p-6 backdrop-blur-sm"
+      onClick={() => setOpen(false)}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Hộp Mừng Cưới VietQR"
+    >
+      <div className="flex min-h-full items-center justify-center py-2">
+        <div
+          className="relative w-full max-w-2xl overflow-hidden rounded-3xl bg-white text-stone-900 shadow-2xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Sticky Modal Header */}
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-stone-100 bg-white/95 px-5 py-4 backdrop-blur-sm sm:px-6">
+            <div>
+              <h3 className="font-serif-luxury text-lg font-bold text-stone-900 sm:text-xl">
+                Gửi Quà Mừng Cưới
+              </h3>
+              <p className="text-xs text-stone-500">
+                Quét mã VietQR bằng ứng dụng ngân hàng bất kỳ
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Đóng hộp mừng cưới"
+              className="rounded-full bg-stone-100 p-2 text-stone-600 transition hover:bg-stone-200 hover:text-stone-900"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* QR Cards Grid */}
+          <div
+            className={`grid gap-4 p-4 sm:gap-5 sm:p-6 ${
+              bankCards.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-sm grid-cols-1'
+            }`}
+          >
+            {bankCards.map((item) => (
+              <div
+                key={item.key}
+                className="flex flex-col items-center rounded-2xl border border-stone-200 bg-stone-50/80 p-4 text-center"
+              >
+                <span
+                  className={`inline-block rounded-full px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${item.badgeClass}`}
+                >
+                  {item.badge}
+                </span>
+                <p className="mt-1.5 font-serif-luxury text-base font-bold text-stone-900">
+                  {item.personName}
+                </p>
+
+                <div className="mt-3 w-full max-w-[260px] overflow-hidden rounded-2xl border border-stone-200 bg-white p-2 shadow-xs">
+                  <img
+                    src={item.qrUrl}
+                    alt={`VietQR ${item.personName}`}
+                    className="block h-auto w-full object-contain"
+                  />
+                </div>
+
+                <div className="mt-3 space-y-0.5 text-xs text-stone-600">
+                  <p className="font-semibold text-stone-900">{item.bank.bankId}</p>
+                  <p className="font-mono text-sm font-bold text-stone-900">
+                    {item.bank.accountNo}
+                  </p>
+                  {item.bank.accountName && <p>{item.bank.accountName}</p>}
+                </div>
+
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => copyAccount(item.bank.accountNo)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                  >
+                    {copied === item.bank.accountNo ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        Đã sao chép STK
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        Sao chép STK
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={item.qrUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    download={`vietqr-${item.bank.accountNo}.png`}
+                    className="inline-flex items-center gap-1 rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Mở ảnh QR
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <>
@@ -45,117 +204,7 @@ export function GiftQrSection({
         </button>
       </div>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            className="max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-stone-100 pb-4">
-              <div>
-                <h3 className="font-serif-luxury text-xl font-bold text-stone-900">
-                  Gửi Quà Mừng Cưới
-                </h3>
-                <p className="text-xs text-stone-500">
-                  Quét mã VietQR bằng ứng dụng ngân hàng bất kỳ
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="rounded-full p-2 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="mt-5 grid gap-5 sm:grid-cols-2">
-              {groomBank && (
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 text-center">
-                  <span className="inline-block rounded-full bg-stone-200 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-stone-700">
-                    Mừng cưới Chú Rể
-                  </span>
-                  <p className="mt-1.5 font-serif-luxury text-base font-bold text-stone-900">
-                    {groomName}
-                  </p>
-                  <img
-                    src={buildGiftVietQrUrl(groomBank, `Mung cuoi ${groomName}`)}
-                    alt={`VietQR ${groomName}`}
-                    className="mx-auto mt-3 h-48 w-48 rounded-xl border border-stone-200 bg-white object-contain p-1.5"
-                  />
-                  <div className="mt-3 space-y-0.5 text-xs text-stone-600">
-                    <p className="font-semibold text-stone-900">{groomBank.bankId}</p>
-                    <p className="font-mono text-sm font-bold text-stone-900">
-                      {groomBank.accountNo}
-                    </p>
-                    <p>{groomBank.accountName}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => copyAccount(groomBank.accountNo)}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
-                  >
-                    {copied === groomBank.accountNo ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
-                        Đã sao chép STK
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Sao chép STK
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
-
-              {brideBank && (
-                <div className="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 text-center">
-                  <span className="inline-block rounded-full bg-rose-100 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-rose-800">
-                    Mừng cưới Cô Dâu
-                  </span>
-                  <p className="mt-1.5 font-serif-luxury text-base font-bold text-stone-900">
-                    {brideName}
-                  </p>
-                  <img
-                    src={buildGiftVietQrUrl(brideBank, `Mung cuoi ${brideName}`)}
-                    alt={`VietQR ${brideName}`}
-                    className="mx-auto mt-3 h-48 w-48 rounded-xl border border-stone-200 bg-white object-contain p-1.5"
-                  />
-                  <div className="mt-3 space-y-0.5 text-xs text-stone-600">
-                    <p className="font-semibold text-stone-900">{brideBank.bankId}</p>
-                    <p className="font-mono text-sm font-bold text-stone-900">
-                      {brideBank.accountNo}
-                    </p>
-                    <p>{brideBank.accountName}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => copyAccount(brideBank.accountNo)}
-                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 hover:bg-stone-100"
-                  >
-                    {copied === brideBank.accountNo ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
-                        Đã sao chép STK
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        Sao chép STK
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      {mounted && modalContent ? createPortal(modalContent, document.body) : null}
     </>
   );
 }
