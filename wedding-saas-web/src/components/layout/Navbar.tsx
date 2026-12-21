@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Heart, LayoutDashboard, LogOut, Menu, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { Heart, LayoutDashboard, LogOut, Menu, PhoneCall, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/lib/auth';
 import { BRAND_NAME } from '@/lib/api';
@@ -14,10 +14,12 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   const navLinks = [
-    { href: '/templates', label: 'Kho Mẫu Thiệp' },
-    { href: '/huong-dan', label: 'Hướng Dẫn' },
-    { href: '/#tinh-nang', label: 'Tính Năng' },
+    { href: '/templates', label: 'Kho 100 Mẫu' },
+    { href: '/#ve-chung-toi', label: 'Thương Hiệu' },
+    { href: '/#feedback', label: 'Feedback' },
     { href: '/#bang-gia', label: 'Bảng Giá' },
+    { href: '/#lien-he', label: 'Liên Hệ' },
+    { href: '/huong-dan', label: 'Hướng Dẫn' },
   ];
 
   const handleLogout = () => {
@@ -59,6 +61,13 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <a
+            href="tel:0911067145"
+            className="hidden items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-[#8B1E24] shadow-2xs hover:bg-rose-50 transition xl:inline-flex"
+          >
+            <PhoneCall className="h-3.5 w-3.5" />
+            0911 067 145
+          </a>
           {user ? (
             <>
               {user.role === 'admin' && (

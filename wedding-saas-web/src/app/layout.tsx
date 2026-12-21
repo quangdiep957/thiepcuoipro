@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     title: `${BRAND_NAME} — Tạo Thiệp Cưới Online Đẳng Cấp Trong 3 Phút`,
     description:
-      '17 mẫu thiệp cưới & concept độc lạ 2026, tối ưu hiển thị Zalo/Mobile, cá nhân hóa tên khách mời ?g=, xác nhận RSVP xuất Excel & VietQR tự động.',
+      '100 mẫu thiệp cưới & concept độc lạ 2026, 8 hiệu ứng Album 3D/Lật sách, tối ưu hiển thị Zalo/Mobile, cá nhân hóa tên khách mời ?g=, xác nhận RSVP xuất Excel & VietQR tự động.',
     images: [
       {
         url: '/opengraph-image',
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${BRAND_NAME} — Tạo Thiệp Cưới Online Cao Cấp 2026`,
     description:
-      'Tạo thiệp cưới online đẹp trong 3 phút với 17 mẫu độc lạ, cá nhân hóa Zalo, RSVP & VietQR.',
+      'Tạo thiệp cưới online đẹp trong 3 phút với 100 mẫu độc lạ, 8 hiệu ứng Album, cá nhân hóa Zalo, RSVP & VietQR.',
     images: ['/opengraph-image'],
   },
   robots: {

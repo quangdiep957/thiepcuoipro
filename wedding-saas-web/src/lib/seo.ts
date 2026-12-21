@@ -507,7 +507,7 @@ export const TEMPLATE_SEO_CATALOG: TemplateSeoMeta[] = [
 export const HOME_FAQS = [
   {
     q: 'Tạo thiệp cưới online tại ThiepCuoiPro có miễn phí không?',
-    a: 'Có. Bạn hoàn toàn được tạo tài khoản miễn phí, dùng thử toàn bộ 17 mẫu thiệp cưới & concept độc lạ 2026, xem trước live trên khung điện thoại và chia sẻ link nháp. Khi ưng ý mới cần thanh toán 1 lần (từ 199.000đ) để gỡ watermark và mở khóa đầy đủ tính năng.',
+    a: 'Có. Bạn hoàn toàn được tạo tài khoản miễn phí, dùng thử toàn bộ 100 mẫu thiệp cưới & concept độc lạ 2026, xem trước live trên khung điện thoại và chia sẻ link nháp. Khi ưng ý mới cần thanh toán 1 lần (từ 199.000đ) để gỡ watermark và mở khóa đầy đủ tính năng.',
   },
   {
     q: 'Gửi link thiệp cưới online qua Zalo, Messenger có hiện tên từng khách mời không?',
@@ -515,7 +515,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Thiệp cưới online có phát nhạc nền trên iPhone và Zalo WebView không?',
-    a: 'Có. Tất cả 17 mẫu đều được thiết kế màn hình mở thiệp tương tác (chạm dấu sáp, mở cửa Song Hỷ, bấm Play Spotify, xé vé rạp phim...) giúp kích hoạt phát nhạc nền hợp lệ 100% theo chính sách của iOS Safari và Zalo/Facebook WebView.',
+    a: 'Có. Tất cả 100 mẫu đều được thiết kế màn hình mở thiệp tương tác (chạm dấu sáp, mở cửa Song Hỷ, bấm Play Spotify, xé vé rạp phim...) giúp kích hoạt phát nhạc nền hợp lệ 100% theo chính sách của iOS Safari và Zalo/Facebook WebView.',
   },
   {
     q: 'Thiệp cưới online có tích hợp mã QR mừng cưới và xác nhận tham dự (RSVP) không?',
@@ -569,10 +569,15 @@ export function buildOrganizationJsonLd() {
     name: BRAND_NAME,
     url: SITE_URL,
     logo: `${SITE_URL}/opengraph-image`,
-    sameAs: [`https://${BRAND_DOMAIN}`],
+    founder: {
+      '@type': 'Person',
+      name: 'Bùi Quang Điệp',
+    },
+    sameAs: [`https://${BRAND_DOMAIN}`, 'https://zalo.me/0911067145'],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer support',
+      telephone: '+84-911-067-145',
       email: `support@${BRAND_DOMAIN}`,
       availableLanguage: ['Vietnamese'],
     },

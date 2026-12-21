@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     step: 'Bước 1',
-    title: 'Chọn 1 trong 17 mẫu thiệp cưới & concept độc lạ 2026',
+    title: 'Chọn 1 trong 100 mẫu thiệp cưới & concept độc lạ 2026',
     content:
       'Khám phá kho mẫu đa dạng từ Phong bì dấu sáp, Cửa mở Song Hỷ, Cổ phục Nhật Bình Hoàng Cung đến các concept Gen Z như Spotify Playlist, Báo Hỷ The Wedding Times, Vé Concert, Hộ Chiếu Passport hay Concept IT / Y Tế / Văn Phòng. Bạn có thể đổi mẫu bất cứ lúc nào mà không mất dữ liệu đã nhập.',
   },
@@ -133,7 +133,7 @@ export default function GuidePage() {
               href="/templates"
               className="inline-flex items-center gap-2 rounded-full border border-stone-300 px-6 py-3.5 text-sm font-semibold text-stone-800 hover:bg-stone-50"
             >
-              Xem đủ 17 mẫu thiệp 2026
+              Xem đủ 100 mẫu thiệp 2026
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

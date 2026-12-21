@@ -1,7 +1,11 @@
 import Link from 'next/link';
-import { Heart } from 'lucide-react';
+import { Heart, MessageCircle, PhoneCall } from 'lucide-react';
 import { BRAND_DOMAIN, BRAND_NAME } from '@/lib/api';
 import { SiteAmbientControl } from '@/components/effects/AmbientEffectsOverlay';
+
+const OWNER_NAME = 'Bùi Quang Điệp';
+const OWNER_PHONE_RAW = '0911067145';
+const OWNER_PHONE_DISPLAY = '0911 067 145';
 
 export function Footer() {
   return (
@@ -16,9 +20,13 @@ export function Footer() {
               <span className="font-serif-luxury text-lg font-bold text-white">{BRAND_NAME}</span>
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-400">
-              Nền tảng SaaS tạo thiệp cưới online chuẩn xu hướng 2026 — tối ưu hiển thị siêu mượt
-              trên Zalo, Facebook Messenger, tích hợp cá nhân hóa tên khách mời, RSVP xuất Excel và
-              VietQR mừng cưới tự động.
+              Thương hiệu thiệp cưới online hàng đầu 2026 với 100 mẫu thiết kế độc bản, 8 hiệu ứng
+              Album 3D/Lật sách, cá nhân hóa tên khách mời Zalo, RSVP xuất Excel và hộp mừng cưới
+              VietQR tự động.
+            </p>
+            <p className="mt-3 text-xs text-stone-400">
+              Chủ sở hữu &amp; Chịu trách nhiệm nội dung:{' '}
+              <strong className="text-white">{OWNER_NAME}</strong>
             </p>
           </div>
 
@@ -31,23 +39,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/huong-dan" className="hover:text-white transition">
-                  Hướng dẫn tạo thiệp A–Z
+                <Link href="/#ve-chung-toi" className="hover:text-white transition">
+                  Về thương hiệu {BRAND_NAME}
                 </Link>
               </li>
               <li>
-                <Link href="/mau-thiep/wax-seal-red" className="hover:text-white transition">
-                  Mẫu Phong Bì Dấu Sáp
-                </Link>
-              </li>
-              <li>
-                <Link href="/mau-thiep/nhat-binh-royal" className="hover:text-white transition">
-                  Mẫu Cổ Phục Nhật Bình
-                </Link>
-              </li>
-              <li>
-                <Link href="/mau-thiep/spotify-playlist" className="hover:text-white transition">
-                  Mẫu Spotify Playlist
+                <Link href="/#feedback" className="hover:text-white transition">
+                  Feedback cặp đôi &amp; Studio
                 </Link>
               </li>
               <li>
@@ -55,23 +53,75 @@ export function Footer() {
                   Bảng giá dịch vụ
                 </Link>
               </li>
+              <li>
+                <Link href="/huong-dan" className="hover:text-white transition">
+                  Hướng dẫn tạo thiệp A–Z
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Hỗ trợ</h4>
-            <ul className="mt-3 space-y-2 text-sm text-stone-400">
-              <li>Hotline / Zalo: 0988 123 456</li>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+              Liên hệ &amp; Hỗ trợ
+            </h4>
+            <ul className="mt-3 space-y-2.5 text-sm text-stone-400">
+              <li>
+                Chủ sở hữu: <strong className="text-white">{OWNER_NAME}</strong>
+              </li>
+              <li>
+                Hotline / Zalo:{' '}
+                <a
+                  href={`tel:${OWNER_PHONE_RAW}`}
+                  className="font-mono font-bold text-amber-300 hover:underline"
+                >
+                  {OWNER_PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`https://zalo.me/${OWNER_PHONE_RAW}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sky-400 hover:underline"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  Nhắn Zalo tư vấn ngay
+                </a>
+              </li>
               <li>Email: support@{BRAND_DOMAIN}</li>
-              <li>Chính sách Studio & Đại lý</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-10 border-t border-stone-800 pt-6 text-center text-xs text-stone-500">
-          © {new Date().getFullYear()} {BRAND_NAME} ({BRAND_DOMAIN}). Mọi quyền được bảo lưu.
+          © {new Date().getFullYear()} {BRAND_NAME} ({BRAND_DOMAIN}) — Chủ sở hữu: {OWNER_NAME} •
+          Hotline/Zalo: {OWNER_PHONE_DISPLAY}. Mọi quyền được bảo lưu.
         </div>
       </div>
+
+      {/* Floating Quick Zalo + Call Action Buttons (Bottom-Right) */}
+      <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+        <a
+          href={`https://zalo.me/${OWNER_PHONE_RAW}`}
+          target="_blank"
+          rel="noreferrer"
+          title={`Nhắn Zalo ${OWNER_NAME} (${OWNER_PHONE_DISPLAY})`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#0068FF] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-600/30 hover:scale-105 transition"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span className="hidden sm:inline">Zalo tư vấn</span>
+        </a>
+        <a
+          href={`tel:${OWNER_PHONE_RAW}`}
+          title={`Gọi Hotline ${OWNER_PHONE_DISPLAY}`}
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#8B1E24] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#8B1E24]/30 hover:scale-105 transition"
+        >
+          <PhoneCall className="h-4 w-4" />
+          <span>{OWNER_PHONE_DISPLAY}</span>
+        </a>
+      </div>
+
       <SiteAmbientControl defaultEffect="hoa-dao" />
     </footer>
   );
