@@ -18,16 +18,95 @@ export const AMBIENT_EFFECT_OPTIONS: Array<{
   key: Exclude<AmbientEffectType, 'auto'>;
   label: string;
   emoji: string;
+  iconSrc?: string;
   desc: string;
 }> = [
-  { key: 'hoa-dao', label: 'Hoa Đào', emoji: '🌸', desc: 'Cánh hoa đào hồng phấn' },
-  { key: 'hoa-mai', label: 'Hoa Mai', emoji: '🌼', desc: 'Hoa mai vàng rực rỡ' },
-  { key: 'tuyet-roi', label: 'Tuyết Rơi', emoji: '❄️', desc: 'Bông tuyết mùa đông' },
-  { key: 'trai-tim', label: 'Trái Tim', emoji: '💗', desc: 'Trái tim bay lãng mạn' },
-  { key: 'kim-tuyen', label: 'Kim Tuyến', emoji: '✨', desc: 'Ánh kim & pháo giấy' },
-  { key: 'la-thu', label: 'Lá Thu', emoji: '🍂', desc: 'Lá phong thu lãng mạn' },
-  { key: 'none', label: 'Tắt', emoji: '○', desc: 'Không hiện hiệu ứng' },
+  {
+    key: 'hoa-dao',
+    label: 'Hoa Đào',
+    emoji: '🌸',
+    iconSrc: '/effects/hoa-dao.png',
+    desc: 'Hoa đào hồng 3D sắc nét',
+  },
+  {
+    key: 'hoa-mai',
+    label: 'Hoa Mai',
+    emoji: '🌼',
+    iconSrc: '/effects/hoa-mai.png',
+    desc: 'Hoa mai vàng 5 cánh 3D',
+  },
+  {
+    key: 'tuyet-roi',
+    label: 'Tuyết Rơi',
+    emoji: '❄️',
+    iconSrc: '/effects/tuyet-roi.png',
+    desc: 'Bông tuyết pha lê 3D',
+  },
+  {
+    key: 'trai-tim',
+    label: 'Trái Tim',
+    emoji: '💗',
+    iconSrc: '/effects/trai-tim.png',
+    desc: 'Trái tim lấp lánh 3D',
+  },
+  {
+    key: 'kim-tuyen',
+    label: 'Kim Tuyến',
+    emoji: '✨',
+    iconSrc: '/effects/kim-tuyen.png',
+    desc: 'Sao & ánh kim 3D rực rỡ',
+  },
+  {
+    key: 'la-thu',
+    label: 'Lá Thu',
+    emoji: '🍁',
+    iconSrc: '/effects/la-thu.png',
+    desc: 'Lá phong đỏ & lá vàng thu 3D',
+  },
+  {
+    key: 'none',
+    label: 'Tắt',
+    emoji: '○',
+    desc: 'Không hiện hiệu ứng',
+  },
 ];
+
+// Primary + secondary real 3D PNG artwork per effect for natural visual richness
+const EFFECT_ICON_MAP: Record<
+  Exclude<AmbientEffectType, 'auto' | 'none'>,
+  { primary: string; secondary: string; shadow: string }
+> = {
+  'hoa-dao': {
+    primary: '/effects/hoa-dao.png',
+    secondary: '/effects/hoa-dao.png',
+    shadow: 'drop-shadow(0 3px 5px rgba(244, 114, 182, 0.35))',
+  },
+  'hoa-mai': {
+    primary: '/effects/hoa-mai.png',
+    secondary: '/effects/hoa-mai.png',
+    shadow: 'drop-shadow(0 3px 5px rgba(245, 158, 11, 0.35))',
+  },
+  'tuyet-roi': {
+    primary: '/effects/tuyet-roi.png',
+    secondary: '/effects/tuyet-roi-frost.png',
+    shadow: 'drop-shadow(0 2px 6px rgba(56, 189, 248, 0.45))',
+  },
+  'trai-tim': {
+    primary: '/effects/trai-tim.png',
+    secondary: '/effects/trai-tim-2.png',
+    shadow: 'drop-shadow(0 3px 5px rgba(225, 29, 72, 0.3))',
+  },
+  'kim-tuyen': {
+    primary: '/effects/kim-tuyen.png',
+    secondary: '/effects/kim-tuyen-2.png',
+    shadow: 'drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45))',
+  },
+  'la-thu': {
+    primary: '/effects/la-thu.png',
+    secondary: '/effects/la-thu-2.png',
+    shadow: 'drop-shadow(0 3px 5px rgba(234, 88, 12, 0.3))',
+  },
+};
 
 export function resolveDefaultEffectForTemplate(
   templateCode?: string
@@ -77,112 +156,29 @@ interface ParticleSeed {
   size: number;
   sway: 'a' | 'b';
   opacity: number;
-  altColor?: boolean;
+  useSecondary?: boolean;
+  farLayer?: boolean;
 }
 
+// 18 layered particles (foreground crisp + background soft depth-of-field)
 const PARTICLES: ParticleSeed[] = [
-  { left: '4%', delay: '0s', duration: '11s', size: 18, sway: 'a', opacity: 0.75 },
-  { left: '11%', delay: '3.4s', duration: '14s', size: 13, sway: 'b', opacity: 0.55, altColor: true },
-  { left: '19%', delay: '1.2s', duration: '12.5s', size: 16, sway: 'a', opacity: 0.7 },
-  { left: '27%', delay: '5.1s', duration: '15s', size: 12, sway: 'b', opacity: 0.5, altColor: true },
-  { left: '34%', delay: '2.3s', duration: '11.8s', size: 20, sway: 'a', opacity: 0.8 },
-  { left: '42%', delay: '6.4s', duration: '13.5s', size: 14, sway: 'b', opacity: 0.6, altColor: true },
-  { left: '51%', delay: '0.7s', duration: '12s', size: 17, sway: 'a', opacity: 0.72 },
-  { left: '59%', delay: '4.2s', duration: '15.5s', size: 12, sway: 'b', opacity: 0.52, altColor: true },
-  { left: '67%', delay: '1.9s', duration: '13s', size: 19, sway: 'a', opacity: 0.78 },
-  { left: '75%', delay: '5.8s', duration: '11.5s', size: 13, sway: 'b', opacity: 0.58, altColor: true },
-  { left: '83%', delay: '2.8s', duration: '14.2s', size: 16, sway: 'a', opacity: 0.7 },
-  { left: '91%', delay: '0.4s', duration: '12.8s', size: 15, sway: 'b', opacity: 0.65, altColor: true },
-  { left: '96%', delay: '4.9s', duration: '16s', size: 11, sway: 'a', opacity: 0.5 },
+  { left: '3%', delay: '0s', duration: '11.5s', size: 26, sway: 'a', opacity: 0.92 },
+  { left: '9%', delay: '3.6s', duration: '15.2s', size: 17, sway: 'b', opacity: 0.65, useSecondary: true, farLayer: true },
+  { left: '15%', delay: '1.1s', duration: '12.4s', size: 22, sway: 'a', opacity: 0.85 },
+  { left: '22%', delay: '5.4s', duration: '16.0s', size: 16, sway: 'b', opacity: 0.6, useSecondary: true, farLayer: true },
+  { left: '28%', delay: '2.2s', duration: '11.8s', size: 28, sway: 'a', opacity: 0.95 },
+  { left: '34%', delay: '6.8s', duration: '14.4s', size: 20, sway: 'b', opacity: 0.78, useSecondary: true },
+  { left: '41%', delay: '0.6s', duration: '12.9s', size: 24, sway: 'a', opacity: 0.88 },
+  { left: '48%', delay: '4.1s', duration: '15.8s', size: 17, sway: 'b', opacity: 0.62, useSecondary: true, farLayer: true },
+  { left: '54%', delay: '1.8s', duration: '11.2s', size: 27, sway: 'a', opacity: 0.92 },
+  { left: '61%', delay: '5.9s', duration: '13.7s', size: 21, sway: 'b', opacity: 0.8, useSecondary: true },
+  { left: '67%', delay: '2.9s', duration: '14.9s', size: 16, sway: 'a', opacity: 0.6, farLayer: true },
+  { left: '73%', delay: '0.3s', duration: '12.1s', size: 25, sway: 'b', opacity: 0.9, useSecondary: true },
+  { left: '79%', delay: '4.7s', duration: '15.5s', size: 18, sway: 'a', opacity: 0.68, farLayer: true },
+  { left: '85%', delay: '1.5s', duration: '12.6s', size: 24, sway: 'b', opacity: 0.86, useSecondary: true },
+  { left: '91%', delay: '6.1s', duration: '13.4s', size: 22, sway: 'a', opacity: 0.82 },
+  { left: '96%', delay: '3.1s', duration: '16.2s', size: 16, sway: 'b', opacity: 0.58, useSecondary: true, farLayer: true },
 ];
-
-function ParticleGraphic({
-  effect,
-  size,
-  altColor,
-}: {
-  effect: Exclude<AmbientEffectType, 'auto' | 'none'>;
-  size: number;
-  altColor?: boolean;
-}) {
-  switch (effect) {
-    case 'hoa-dao':
-      return (
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-          <g fill={altColor ? '#F9A8D4' : '#F472B6'}>
-            <ellipse cx="16" cy="8" rx="4.2" ry="6.2" />
-            <ellipse cx="23.5" cy="13.5" rx="4.2" ry="6.2" transform="rotate(72 23.5 13.5)" />
-            <ellipse cx="20.6" cy="22.4" rx="4.2" ry="6.2" transform="rotate(144 20.6 22.4)" />
-            <ellipse cx="11.4" cy="22.4" rx="4.2" ry="6.2" transform="rotate(-144 11.4 22.4)" />
-            <ellipse cx="8.5" cy="13.5" rx="4.2" ry="6.2" transform="rotate(-72 8.5 13.5)" />
-          </g>
-          <circle cx="16" cy="16" r="2.8" fill="#FDE047" />
-        </svg>
-      );
-
-    case 'hoa-mai':
-      return (
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-          <g fill={altColor ? '#FDE047' : '#FACC15'}>
-            <ellipse cx="16" cy="8" rx="4.3" ry="6.2" />
-            <ellipse cx="23.5" cy="13.5" rx="4.3" ry="6.2" transform="rotate(72 23.5 13.5)" />
-            <ellipse cx="20.6" cy="22.4" rx="4.3" ry="6.2" transform="rotate(144 20.6 22.4)" />
-            <ellipse cx="11.4" cy="22.4" rx="4.3" ry="6.2" transform="rotate(-144 11.4 22.4)" />
-            <ellipse cx="8.5" cy="13.5" rx="4.3" ry="6.2" transform="rotate(-72 8.5 13.5)" />
-          </g>
-          <circle cx="16" cy="16" r="2.8" fill="#D97706" />
-        </svg>
-      );
-
-    case 'tuyet-roi':
-      return (
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-          <g
-            stroke={altColor ? '#E0F2FE' : '#FFFFFF'}
-            strokeWidth="2.1"
-            strokeLinecap="round"
-            style={{ filter: 'drop-shadow(0 0 3px rgba(148,163,184,0.65))' }}
-          >
-            <line x1="16" y1="3" x2="16" y2="29" />
-            <line x1="3" y1="16" x2="29" y2="16" />
-            <line x1="6.8" y1="6.8" x2="25.2" y2="25.2" />
-            <line x1="25.2" y1="6.8" x2="6.8" y2="25.2" />
-          </g>
-          <circle cx="16" cy="16" r="2.2" fill="#BAE6FD" />
-        </svg>
-      );
-
-    case 'trai-tim':
-      return (
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-          <path
-            d="M16 27.5C16 27.5 4.5 20.3 4.5 11.8C4.5 8 7.5 5 11.2 5C13.5 5 15.3 6.2 16 7.9C16.7 6.2 18.5 5 20.8 5C24.5 5 27.5 8 27.5 11.8C27.5 20.3 16 27.5 16 27.5Z"
-            fill={altColor ? '#FB7185' : '#E11D48'}
-          />
-        </svg>
-      );
-
-    case 'kim-tuyen':
-      return (
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-          <path
-            d="M16 2L19.2 12.8L30 16L19.2 19.2L16 30L12.8 19.2L2 16L12.8 12.8L16 2Z"
-            fill={altColor ? '#FDE68A' : '#F59E0B'}
-          />
-        </svg>
-      );
-
-    case 'la-thu':
-      return (
-        <svg width={size} height={size} viewBox="0 0 32 32" fill="none">
-          <path
-            d="M16 3C13 9 7 11 5 16C9 17 11 19 10 24C13 22 15 23 16 29C17 23 19 22 22 24C21 19 23 17 27 16C25 11 19 9 16 3Z"
-            fill={altColor ? '#F59E0B' : '#EA580C'}
-          />
-        </svg>
-      );
-  }
-}
 
 export function AmbientEffectsOverlay({
   effect,
@@ -192,6 +188,8 @@ export function AmbientEffectsOverlay({
   contained?: boolean;
 }) {
   if (effect === 'none') return null;
+
+  const asset = EFFECT_ICON_MAP[effect];
 
   return (
     <div
@@ -203,7 +201,7 @@ export function AmbientEffectsOverlay({
       {PARTICLES.map((p, idx) => (
         <span
           key={`${effect}-${idx}`}
-          className={p.sway === 'a' ? 'ambient-fall-a absolute -top-8' : 'ambient-fall-b absolute -top-8'}
+          className={p.sway === 'a' ? 'ambient-fall-a absolute -top-10' : 'ambient-fall-b absolute -top-10'}
           style={{
             left: p.left,
             animationDelay: p.delay,
@@ -211,7 +209,20 @@ export function AmbientEffectsOverlay({
             opacity: p.opacity,
           }}
         >
-          <ParticleGraphic effect={effect} size={p.size} altColor={p.altColor} />
+          <img
+            src={p.useSecondary ? asset.secondary : asset.primary}
+            alt=""
+            width={p.size}
+            height={p.size}
+            decoding="async"
+            draggable={false}
+            style={{
+              width: `${p.size}px`,
+              height: `${p.size}px`,
+              filter: p.farLayer ? `${asset.shadow} blur(0.6px)` : asset.shadow,
+            }}
+            className="select-none object-contain"
+          />
         </span>
       ))}
     </div>
@@ -254,7 +265,8 @@ export function SiteAmbientControl({
     <>
       <AmbientEffectsOverlay effect={effect} />
 
-      <div className="fixed bottom-5 right-4 z-40">
+      {/* Positioned bottom-left so it never overlaps bottom-right Zalo/Hotline CTA buttons */}
+      <div className="fixed bottom-4 left-4 z-40">
         {open && (
           <div className="mb-2 w-60 overflow-hidden rounded-2xl border border-stone-200 bg-white/95 p-2 shadow-2xl backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-stone-100 px-2.5 py-2">
@@ -285,7 +297,13 @@ export function SiteAmbientControl({
                         : 'text-stone-700 hover:bg-stone-100'
                     }`}
                   >
-                    <span>{opt.emoji}</span>
+                    {opt.iconSrc ? (
+                      <img src={opt.iconSrc} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                    ) : (
+                      <span className="inline-flex h-4 w-4 items-center justify-center text-xs">
+                        {opt.emoji}
+                      </span>
+                    )}
                     <span className="truncate">{opt.label}</span>
                   </button>
                 );
@@ -297,9 +315,13 @@ export function SiteAmbientControl({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/90 px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white"
+          className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white"
         >
-          <span>{current.emoji}</span>
+          {current.iconSrc ? (
+            <img src={current.iconSrc} alt="" className="h-4 w-4 object-contain" />
+          ) : (
+            <span>{current.emoji}</span>
+          )}
           <span>Hiệu ứng: {current.label}</span>
         </button>
       </div>

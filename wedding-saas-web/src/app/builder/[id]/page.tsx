@@ -403,13 +403,18 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                               },
                             })
                           }
-                          className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
+                          className={`inline-flex items-center gap-2 rounded-xl border-2 px-3 py-2 text-left text-xs font-semibold transition ${
                             active
                               ? 'border-[#8B1E24] bg-rose-50/80 text-[#8B1E24]'
                               : 'border-stone-200 bg-white text-stone-700 hover:border-stone-300'
                           }`}
                         >
-                          {opt.emoji} {opt.label}
+                          {opt.iconSrc ? (
+                            <img src={opt.iconSrc} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                          ) : (
+                            <span>{opt.emoji}</span>
+                          )}
+                          <span>{opt.label}</span>
                         </button>
                       );
                     })}

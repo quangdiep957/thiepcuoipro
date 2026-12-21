@@ -208,7 +208,11 @@ export function ScrollExperience({
                     }`}
                     style={activeEffect === opt.key ? { backgroundColor: accentColor } : undefined}
                   >
-                    <span>{opt.emoji}</span>
+                    {opt.iconSrc ? (
+                      <img src={opt.iconSrc} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                    ) : (
+                      <span>{opt.emoji}</span>
+                    )}
                     <span className="truncate">{opt.label}</span>
                   </button>
                 ))}
@@ -236,7 +240,11 @@ export function ScrollExperience({
               title="Đổi hiệu ứng tuyết rơi, hoa đào, hoa mai..."
               className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/40 bg-stone-900/75 px-3 text-[11px] font-semibold text-white shadow-lg backdrop-blur-md transition hover:bg-stone-900"
             >
-              <span>{currentOpt.emoji}</span>
+              {currentOpt.iconSrc ? (
+                <img src={currentOpt.iconSrc} alt="" className="h-4 w-4 object-contain" />
+              ) : (
+                <span>{currentOpt.emoji}</span>
+              )}
               <span className="hidden sm:inline">{currentOpt.label}</span>
             </button>
           </div>
