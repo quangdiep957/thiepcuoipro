@@ -19,6 +19,7 @@ import {
 import { DynamicThemePreset, TemplateOrnament } from '@/lib/templateCatalog100';
 import { formatWeddingDate } from '@/lib/vietqr';
 import { CountdownTimer } from './CountdownTimer';
+import { ExtraDynamicHeroBanner } from './DynamicHeroBanners';
 import { GalleryLightbox } from './GalleryLightbox';
 import { GiftQrSection } from './GiftQrModal';
 import { RsvpAndWishesSection } from './RsvpAndWishesSection';
@@ -1048,12 +1049,33 @@ export function DynamicWeddingTemplate({
         </section>
       )}
 
+      {/* HEROES #9 -> #16 (STAMP, DIAGONAL, TRIPTYCH FILM, ORIENTAL SCROLL, HEART CUTOUT, MUSEUM, OVERLAP, RIBBON GLASS) */}
+      {(theme.layout === 'stamp-vintage' ||
+        theme.layout === 'diagonal-editorial' ||
+        theme.layout === 'triptych-film' ||
+        theme.layout === 'scroll-oriental' ||
+        theme.layout === 'heart-cutout' ||
+        theme.layout === 'gallery-museum' ||
+        theme.layout === 'overlap-collage' ||
+        theme.layout === 'ribbon-glass') && (
+        <ExtraDynamicHeroBanner
+          data={data}
+          theme={theme}
+          accent={accent}
+          guestName={guestName}
+          invitedLabel={labels.invited}
+          mainDate={mainDate}
+          secondaryPhoto1={secondaryPhoto1}
+          secondaryPhoto2={secondaryPhoto2}
+        />
+      )}
+
       {/* =================================================================
-          3. COUPLE & GIA PHẢ SECTION (VARIED BY ARCHETYPE)
+          3. COUPLE & GIA PHẢ SECTION (6 INDEPENDENT LAYOUTS)
       ================================================================== */}
       <section className="mx-auto max-w-3xl px-4 py-12 space-y-10">
         {/* STYLE 1: MAGAZINE-EDITORIAL ALTERNATING FULL-WIDTH FEATURE ROWS */}
-        {theme.layout === 'magazine-editorial' ? (
+        {theme.coupleLayout === 'editorial-rows' ? (
           <div className="space-y-8">
             <div className="text-center">
               <p className="text-[10px] font-bold uppercase tracking-[0.35em]" style={{ color: theme.mutedText }}>
@@ -1104,7 +1126,7 @@ export function DynamicWeddingTemplate({
               </div>
             ))}
           </div>
-        ) : theme.layout === 'polaroid-story' ? (
+        ) : theme.coupleLayout === 'polaroid-taped' ? (
           /* STYLE 2: POLAROID-STORY TILTED TAPED COUPLE CARDS */
           <div className="text-center">
             <p className="mx-auto max-w-lg font-script-wedding text-3xl" style={{ color: accent }}>
@@ -1141,7 +1163,7 @@ export function DynamicWeddingTemplate({
               ))}
             </div>
           </div>
-        ) : theme.layout === 'gate-heritage' ? (
+        ) : theme.coupleLayout === 'song-than-plaque' ? (
           /* STYLE 3: TRADITIONAL VIETNAMESE SONG THÂN GIA PHẢ PLAQUE */
           <div
             className="relative overflow-hidden rounded-3xl border-2 p-7 text-center shadow-md sm:p-10"
@@ -1198,7 +1220,7 @@ export function DynamicWeddingTemplate({
               </div>
             </div>
           </div>
-        ) : theme.layout === 'arch-botanical' ? (
+        ) : theme.coupleLayout === 'botanical-arch' ? (
           /* STYLE 4: BOTANICAL ARCHED CAMEO PORTRAITS */
           <div className="text-center">
             <OrnamentBadge ornament={theme.ornament} color={accent} />
@@ -1237,8 +1259,46 @@ export function DynamicWeddingTemplate({
               ))}
             </div>
           </div>
+        ) : theme.coupleLayout === 'museum-mat' ? (
+          /* STYLE 5: MUSEUM FINE-ART MATBOARD DUAL PORTRAITS */
+          <div className="space-y-6 text-center">
+            <p className="mx-auto max-w-xl font-lora-editorial text-base italic leading-relaxed" style={{ color: theme.mutedText }}>
+              “{data.content.quote || data.content.invitationMessage}”
+            </p>
+            <div className="grid gap-6 sm:grid-cols-2">
+              {[
+                { num: 'I', role: `${labels.groomHouse} • ${labels.groom}`, p: data.couple.groom },
+                { num: 'II', role: `${labels.brideHouse} • ${labels.bride}`, p: data.couple.bride },
+              ].map(({ num, role, p }) => (
+                <div
+                  key={num}
+                  className="border-8 p-5 shadow-lg"
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.borderColor }}
+                >
+                  <div className="overflow-hidden border" style={{ borderColor: theme.borderColor }}>
+                    <img
+                      src={p.avatarUrl || data.media.coverImage}
+                      alt={p.fullName}
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  </div>
+                  <p className="mt-4 font-mono text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: theme.mutedText }}>
+                    PORTRAIT {num} • {role}
+                  </p>
+                  <h2 className="mt-1 font-display-heritage text-2xl font-bold" style={{ color: accent }}>
+                    {p.fullName}
+                  </h2>
+                  {p.parentTitle && (
+                    <p className="mt-1 text-xs" style={{ color: theme.mutedText }}>
+                      {p.parentTitle}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         ) : (
-          /* STYLE 5: CLASSICAL / ROYAL / GALA / SPLIT / ENVELOPE COUPLE CARD */
+          /* STYLE 6: CLASSICAL / ROYAL / GALA / SPLIT / ENVELOPE COUPLE CARD */
           <div
             className="relative overflow-hidden rounded-3xl border p-7 text-center shadow-xs sm:p-10"
             style={{ backgroundColor: theme.cardBg, borderColor: theme.borderColor }}
@@ -1339,7 +1399,7 @@ export function DynamicWeddingTemplate({
           </div>
 
           {/* STORY A: HORIZONTAL MAGAZINE CHAPTER CARDS */}
-          {theme.layout === 'magazine-editorial' || theme.layout === 'split-modern' ? (
+          {theme.storyLayout === 'chapters-scroll' ? (
             <div className="no-scrollbar mt-6 flex gap-4 overflow-x-auto pb-3 snap-x">
               {data.content.loveStory.map((story, idx) => (
                 <article
@@ -1369,7 +1429,7 @@ export function DynamicWeddingTemplate({
                 </article>
               ))}
             </div>
-          ) : theme.layout === 'polaroid-story' ? (
+          ) : theme.storyLayout === 'scrapbook-pins' ? (
             /* STORY B: SCRAPBOOK PINNED NOTE CARDS */
             <div className="mt-6 grid gap-5 sm:grid-cols-3">
               {data.content.loveStory.map((story, idx) => (
@@ -1398,7 +1458,7 @@ export function DynamicWeddingTemplate({
                 </div>
               ))}
             </div>
-          ) : theme.layout === 'gala-dark' ? (
+          ) : theme.storyLayout === 'cinema-acts' ? (
             /* STORY C: DARK CINEMA ACT STORYBOARD */
             <div className="mt-6 space-y-4">
               {data.content.loveStory.map((story, idx) => (
@@ -1427,8 +1487,44 @@ export function DynamicWeddingTemplate({
                 </div>
               ))}
             </div>
+          ) : theme.storyLayout === 'minimal-index' ? (
+            /* STORY D: MINIMALIST NUMBERED EDITORIAL INDEX */
+            <div
+              className="mt-6 divide-y rounded-3xl border"
+              style={{ backgroundColor: theme.cardBg, borderColor: theme.borderColor }}
+            >
+              {data.content.loveStory.map((story, idx) => (
+                <div
+                  key={idx}
+                  className="grid items-center gap-4 p-5 sm:grid-cols-12"
+                  style={{ borderColor: theme.borderColor }}
+                >
+                  <div className="sm:col-span-2">
+                    <span className="font-display-heritage text-3xl font-bold opacity-35" style={{ color: accent }}>
+                      0{idx + 1}
+                    </span>
+                    <p className="font-mono text-[11px] font-bold" style={{ color: accent }}>
+                      {story.year}
+                    </p>
+                  </div>
+                  <div className="sm:col-span-7">
+                    <h4 className="font-serif-luxury text-lg font-bold">{story.title}</h4>
+                    <p className="mt-1 text-xs leading-relaxed" style={{ color: theme.mutedText }}>
+                      {story.description}
+                    </p>
+                  </div>
+                  <div className="sm:col-span-3">
+                    <img
+                      src={story.imageUrl || gallery[idx % Math.max(1, gallery.length)] || data.media.coverImage}
+                      alt={story.title}
+                      className="aspect-[4/3] w-full rounded-xl object-cover"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : (
-            /* STORY D: ZIGZAG ALTERNATING PHOTO-MILESTONE TIMELINE */
+            /* STORY E: ZIGZAG ALTERNATING PHOTO-MILESTONE TIMELINE */
             <div className="relative mt-8 space-y-6 before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-current before:opacity-15 sm:before:left-1/2">
               {data.content.loveStory.map((story, idx) => {
                 const isRight = idx % 2 === 1;
@@ -1488,10 +1584,8 @@ export function DynamicWeddingTemplate({
           <OrnamentalFlourish color={theme.secondaryColor} variant="diamond" />
         </div>
 
-        {/* SCHEDULE A: PERFORATED TICKET STUBS (ENVELOPE / POLAROID / GALA) */}
-        {theme.layout === 'envelope-luxury' ||
-        theme.layout === 'polaroid-story' ||
-        theme.layout === 'gala-dark' ? (
+        {/* SCHEDULE A: PERFORATED TICKET STUBS */}
+        {theme.scheduleLayout === 'ticket-stubs' ? (
           <div className="mt-6 space-y-4">
             {data.events.map((ev) => {
               const d = formatWeddingDate(ev.dateTime);
@@ -1559,7 +1653,7 @@ export function DynamicWeddingTemplate({
               );
             })}
           </div>
-        ) : theme.layout === 'split-modern' || theme.layout === 'magazine-editorial' ? (
+        ) : theme.scheduleLayout === 'swiss-timetable' ? (
           /* SCHEDULE B: MINIMALIST SWISS EDITORIAL TIMETABLE */
           <div
             className="mt-6 divide-y rounded-3xl border"
@@ -1607,8 +1701,59 @@ export function DynamicWeddingTemplate({
               );
             })}
           </div>
+        ) : theme.scheduleLayout === 'glass-ribbon' ? (
+          /* SCHEDULE C: RIBBON BANNER HORIZONTAL EVENT CARDS */
+          <div className="mt-6 space-y-4">
+            {data.events.map((ev, idx) => {
+              const d = formatWeddingDate(ev.dateTime);
+              return (
+                <div
+                  key={ev.id}
+                  className="overflow-hidden rounded-3xl border shadow-sm"
+                  style={{ backgroundColor: theme.cardBg, borderColor: theme.borderColor }}
+                >
+                  <div
+                    className="flex items-center justify-between px-6 py-3 text-xs font-bold uppercase tracking-[0.22em] text-white"
+                    style={{ backgroundColor: accent }}
+                  >
+                    <span>
+                      0{idx + 1} • {ev.title}
+                    </span>
+                    <span className="font-mono">
+                      {d.time} • {d.day}.{d.month}.{d.year}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-4 p-6">
+                    <div>
+                      <p className="text-base font-bold">{ev.venueName}</p>
+                      <p className="mt-0.5 text-xs" style={{ color: theme.mutedText }}>
+                        {ev.address}
+                      </p>
+                      {ev.lunarDate && (
+                        <p className="mt-1 text-xs italic" style={{ color: theme.mutedText }}>
+                          ({ev.lunarDate})
+                        </p>
+                      )}
+                    </div>
+                    {ev.mapUrl && (
+                      <a
+                        href={ev.mapUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition hover:opacity-80"
+                        style={{ borderColor: accent, color: accent }}
+                      >
+                        <MapPin className="h-3.5 w-3.5" />
+                        {labels.map}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         ) : (
-          /* SCHEDULE C: ORNATE CEREMONIAL / BOTANICAL DUAL GRID CARDS */
+          /* SCHEDULE D: ORNATE CEREMONIAL / BOTANICAL DUAL GRID CARDS */
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
             {data.events.map((ev) => {
               const d = formatWeddingDate(ev.dateTime);

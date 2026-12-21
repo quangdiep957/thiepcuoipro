@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { API_URL, BRAND_NAME } from '@/lib/api';
-import { TEMPLATE_BY_PREVIEW_SLUG } from '@/lib/templateCatalog100';
+import {
+  TEMPLATE_BY_PREVIEW_SLUG,
+  VERIFIED_WEDDING_PHOTOS,
+} from '@/lib/templateCatalog100';
 import { PublicWeddingResponse } from '@/lib/types';
 import { InvitationClientPage } from './InvitationClientPage';
 
@@ -14,6 +17,12 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
         .replace(/[-_+]+/g, ' ')
         .replace(/\b\w/g, (c) => c.toUpperCase())
     : null;
+
+  const persona = tpl.demoPersona;
+  const baseIdx = tpl.id % VERIFIED_WEDDING_PHOTOS.length;
+  const demoGallery = Array.from({ length: 8 }, (_, i) => {
+    return VERIFIED_WEDDING_PHOTOS[(baseIdx + i * 3) % VERIFIED_WEDDING_PHOTOS.length];
+  });
 
   return {
     wedding: {
@@ -34,16 +43,16 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
       weddingData: {
         couple: {
           groom: {
-            fullName: 'Nguyễn Minh Tuấn',
-            shortName: 'Minh Tuấn',
+            fullName: persona.groomFull,
+            shortName: persona.groomShort,
             parentTitle: 'Con ông Nguyễn Văn Hùng & Bà Trần Thị Lan',
             avatarUrl:
               'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
             bank: { bankId: 'VCB', accountNo: '1029384756', accountName: 'NGUYEN MINH TUAN' },
           },
           bride: {
-            fullName: 'Trần Thu Hà',
-            shortName: 'Thu Hà',
+            fullName: persona.brideFull,
+            shortName: persona.brideShort,
             parentTitle: 'Con ông Trần Văn Dũng & Bà Lê Thị Mai',
             avatarUrl:
               'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
@@ -54,7 +63,7 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
           {
             id: 'vu-quy',
             title: 'Lễ Vu Quy',
-            dateTime: '2026-12-28T09:00:00+07:00',
+            dateTime: persona.isoDate.replace(/T\d\d:\d\d/, 'T09:00'),
             lunarDate: 'Ngày 20 tháng 11 năm Bính Ngọ',
             venueName: 'Tư Gia Nhà Gái',
             address: '123 Cầu Giấy, Quận Cầu Giấy, Hà Nội',
@@ -63,7 +72,7 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
           {
             id: 'tiec-cuoi',
             title: 'Tiệc Cưới Thân Mật',
-            dateTime: '2026-12-28T17:30:00+07:00',
+            dateTime: persona.isoDate,
             lunarDate: 'Ngày 20 tháng 11 năm Bính Ngọ',
             venueName: 'Trung Tâm Tiệc Cưới Trống Đồng Palace',
             address: '456 Nguyễn Trãi, Quận Thanh Xuân, Hà Nội',
@@ -72,16 +81,7 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
         ],
         media: {
           coverImage: tpl.thumbnailUrl,
-          gallery: [
-            'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80',
-            'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=80',
-          ],
+          gallery: demoGallery,
           musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
         },
         content: {
@@ -126,7 +126,30 @@ async function fetchPublicWedding(slug: string, guestCode?: string): Promise<Pub
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(url, { cache: 'no-store' });
-      if (res.ok) return (await res.json()) as PublicWeddingResponse;
+      if (res.ok) {
+        const live = (await res.json()) as PublicWeddingResponse;
+        // Enrich demo-* showcases with each template's unique persona & non-duplicated 43-photo pool
+        const demoOverride = slug.startsWith('demo-') ? buildDemoFallback(slug, guestCode) : null;
+        if (demoOverride) {
+          return {
+            ...live,
+            wedding: {
+              ...live.wedding,
+              weddingData: {
+                ...live.wedding.weddingData,
+                couple: demoOverride.wedding.weddingData.couple,
+                events: demoOverride.wedding.weddingData.events,
+                media: {
+                  ...live.wedding.weddingData.media,
+                  coverImage: demoOverride.wedding.weddingData.media.coverImage,
+                  gallery: demoOverride.wedding.weddingData.media.gallery,
+                },
+              },
+            },
+          };
+        }
+        return live;
+      }
       if (res.status === 404) break;
     } catch {
       // retry once in case Render Free API is waking up
