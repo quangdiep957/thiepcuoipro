@@ -84,7 +84,7 @@ export function TemplateMiniPreview({
 
   // === BESPOKE CONCEPT MINI-MOCKUPS (CUSTOM HAND-CRAFTED CONCEPTS) ===
 
-  // LIMITED EDITION: Sơn Lâm Kỳ Cảnh 3D (Misty Forest + 3D Pine Trees + Deer + Butterfly)
+  // LIMITED EDITION: Sơn Lâm Kỳ Cảnh 3D (100% Real Photographic Forest, Trees, Morpho Butterfly & Flying Swift)
   if (code === 'forest-wildlife-3d') {
     return (
       <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#0B2E22] p-3 text-center text-white">
@@ -92,36 +92,38 @@ export function TemplateMiniPreview({
           src="/effects/forest/mountain-backdrop.jpg"
           alt={name}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-emerald-950/60 via-emerald-950/20 to-emerald-950/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-emerald-950/60 via-emerald-950/15 to-emerald-950/85" />
         <img
-          src="/effects/forest/butterfly-blue.png"
+          src="/effects/forest/real/morpho-butterfly.webp"
           alt=""
-          className="butterfly-wing-3d absolute left-5 top-10 h-7 w-7 drop-shadow"
+          className="butterfly-wing-3d absolute left-4 top-9 h-7 w-auto drop-shadow"
         />
         <img
-          src="/effects/forest/dove.png"
+          src="/effects/forest/real/flying-alpine-swift.webp"
           alt=""
-          className="absolute right-5 top-10 h-7 w-7 drop-shadow"
+          className="absolute right-4 top-9 h-7 w-auto drop-shadow"
         />
-        <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/60 bg-black/35 px-3.5 py-2 backdrop-blur-sm">
+        <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/60 bg-black/40 px-3.5 py-2 backdrop-blur-sm">
           <span className="text-[7px] font-extrabold uppercase tracking-[0.28em] text-amber-300">
-            ★ LIMITED EDITION 3D
+            ★ LIMITED 3D THỰC CẢNH
           </span>
           <p className="mt-0.5 font-script-wedding text-lg leading-none text-white">
             {coupleText}
           </p>
         </div>
-        <div className="pointer-events-none absolute inset-x-2 bottom-1 z-10 flex items-end justify-between">
-          <div className="flex items-end">
-            <img src="/effects/forest/pine-tree.png" alt="" className="forest-tree-sway h-11 w-11" />
-            <img src="/effects/forest/deer.png" alt="" className="deer-breathe -ml-3 h-9 w-9" />
-          </div>
-          <div className="flex items-end">
-            <img src="/effects/forest/rabbit.png" alt="" className="rabbit-hop h-6 w-6" />
-            <img src="/effects/forest/forest-tree.png" alt="" className="forest-tree-sway-alt -ml-1 h-11 w-11" />
-          </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
+          <img
+            src="/effects/forest/real/real-forest-tree-emerald.webp"
+            alt=""
+            className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
+          />
+          <img
+            src="/effects/forest/real/real-forest-tree.webp"
+            alt=""
+            className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
+          />
         </div>
       </div>
     );

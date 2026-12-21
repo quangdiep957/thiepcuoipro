@@ -571,10 +571,11 @@ export default function BrandLandingPage() {
                   Sơn Lâm Kỳ Cảnh 3D — Thiên Nhiên Núi Rừng &amp; Muôn Vật Sống Động
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-emerald-100/85">
-                  Phiên bản Limited dành riêng với không gian núi rừng 3D đa tầng tương tác: cây
-                  thông đung đưa theo gió, bướm vỗ cánh 3D, chim bồ câu bay qua thung lũng, hươu nai
-                  &amp; thỏ rừng sống động cùng 3 chế độ ánh sáng{' '}
-                  <strong className="text-amber-200">Bình Minh • Hoàng Hôn • Đêm Đom Đóm</strong>.
+                  Phiên bản Limited thực cảnh 100% ảnh chụp thật (không hoạt hình): cây rừng đung
+                  đưa theo gió, 3 loài bướm thật vỗ cánh 3D, 4 loài chim bay thật qua thung lũng.
+                  Tùy biến trực tiếp <strong className="text-amber-200">5 khung cảnh thật</strong> ×{' '}
+                  <strong className="text-amber-200">5 hiệu ứng thời tiết 3D</strong> ×{' '}
+                  <strong className="text-amber-200">5 dạng hiển thị toàn trang</strong>!
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <Link

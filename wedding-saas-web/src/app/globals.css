@@ -420,6 +420,51 @@ body {
   animation: sunbeam-shimmer 6s ease-in-out infinite;
 }
 
+@keyframes forest-rain-fall {
+  0% {
+    transform: translate3d(8vw, -18vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(-12vw, 110vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes forest-snow-drift {
+  0% {
+    transform: translate3d(-10px, -10vh, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(24px, 50vh, 0);
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-16px, 110vh, 0);
+    opacity: 0;
+  }
+}
+
+.forest-rain-streak {
+  animation: forest-rain-fall 1.35s linear infinite;
+}
+
+.forest-snow-orb {
+  animation: forest-snow-drift 9s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-reveal-item {
     opacity: 1 !important;
