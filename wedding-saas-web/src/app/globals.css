@@ -63,3 +63,63 @@ body {
   background-image: radial-gradient(rgba(139, 30, 36, 0.04) 1px, transparent 0);
   background-size: 20px 20px;
 }
+
+/* Luxury Editorial Scroll Reveal Animations (60fps GPU-accelerated) */
+.scroll-reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.975);
+  filter: blur(4px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.scroll-reveal-item.scroll-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  will-change: auto;
+}
+
+/* Ambient romantic drifting petals */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(26px, 52vh, 0) rotate(180deg);
+    opacity: 0.28;
+  }
+  88% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate3d(-18px, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.petal-drift {
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .petal-drift {
+    display: none;
+  }
+}

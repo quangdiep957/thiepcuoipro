@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import { WEDDING_FONT_OPTIONS } from '@/lib/musicLibrary';
 import { RsvpItem, WeddingData } from '@/lib/types';
 import { AudioPlayer, AudioPlayerHandle } from './AudioPlayer';
+import { ScrollExperience } from './ScrollExperience';
 import { WatermarkBanner } from './WatermarkBanner';
 import { WaxSealRedTemplate } from './templates/WaxSealRedTemplate';
 import { SongHyCurtainTemplate } from './templates/SongHyCurtainTemplate';
@@ -107,7 +108,12 @@ export function InvitationRenderer({
   return (
     <div className="relative" style={fontStyle}>
       {showWatermark && <WatermarkBanner />}
-      {renderTemplate()}
+      <ScrollExperience
+        accentColor={data.settings.primaryColor}
+        previewMode={previewMode}
+      >
+        {renderTemplate()}
+      </ScrollExperience>
       {!previewMode && (
         <AudioPlayer
           ref={audioRef}
