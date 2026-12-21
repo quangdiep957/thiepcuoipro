@@ -1,0 +1,113 @@
+'use client';
+
+import { useRef } from 'react';
+import { RsvpItem, WeddingData } from '@/lib/types';
+import { AudioPlayer, AudioPlayerHandle } from './AudioPlayer';
+import { WatermarkBanner } from './WatermarkBanner';
+import { WaxSealRedTemplate } from './templates/WaxSealRedTemplate';
+import { SongHyCurtainTemplate } from './templates/SongHyCurtainTemplate';
+import { TraditionalHeritageTemplate } from './templates/TraditionalHeritageTemplate';
+import { KoreanMinimalistTemplate } from './templates/KoreanMinimalistTemplate';
+import { GreeneryWatercolorTemplate } from './templates/GreeneryWatercolorTemplate';
+import { BoardingPassTemplate } from './templates/BoardingPassTemplate';
+import { VintageCinemaTemplate } from './templates/VintageCinemaTemplate';
+import { ItGitMergeTemplate } from './templates/ItGitMergeTemplate';
+import { HappyPrescriptionTemplate } from './templates/HappyPrescriptionTemplate';
+import { LifetimeTaskTemplate } from './templates/LifetimeTaskTemplate';
+import { JadeSongHyTemplate } from './templates/JadeSongHyTemplate';
+import { VietnamNewspaperTemplate } from './templates/VietnamNewspaperTemplate';
+import { ConcertFestivalTemplate } from './templates/ConcertFestivalTemplate';
+import { SpotifyPlaylistTemplate } from './templates/SpotifyPlaylistTemplate';
+import { LovePassportTemplate } from './templates/LovePassportTemplate';
+import { SocialFeedTemplate } from './templates/SocialFeedTemplate';
+import { NhatBinhRoyalTemplate } from './templates/NhatBinhRoyalTemplate';
+
+interface Props {
+  templateCode: string;
+  data: WeddingData;
+  guestName?: string;
+  slug?: string;
+  wishes?: RsvpItem[];
+  showWatermark?: boolean;
+  previewMode?: boolean;
+}
+
+export function InvitationRenderer({
+  templateCode,
+  data,
+  guestName,
+  slug,
+  wishes = [],
+  showWatermark = false,
+  previewMode = false,
+}: Props) {
+  const audioRef = useRef<AudioPlayerHandle>(null);
+
+  const handleReveal = () => {
+    audioRef.current?.play();
+  };
+
+  const renderTemplate = () => {
+    const commonProps = {
+      data,
+      guestName,
+      slug,
+      wishes,
+      onReveal: handleReveal,
+      previewMode,
+    };
+
+    switch (templateCode) {
+      case 'wax-seal-red':
+        return <WaxSealRedTemplate {...commonProps} />;
+      case 'song-hy-curtain':
+        return <SongHyCurtainTemplate {...commonProps} />;
+      case 'traditional-heritage':
+        return <TraditionalHeritageTemplate {...commonProps} />;
+      case 'jade-song-hy':
+        return <JadeSongHyTemplate {...commonProps} />;
+      case 'nhat-binh-royal':
+        return <NhatBinhRoyalTemplate {...commonProps} />;
+      case 'korean-minimalist':
+        return <KoreanMinimalistTemplate {...commonProps} />;
+      case 'greenery-watercolor':
+        return <GreeneryWatercolorTemplate {...commonProps} />;
+      case 'boarding-pass':
+        return <BoardingPassTemplate {...commonProps} />;
+      case 'love-passport':
+        return <LovePassportTemplate {...commonProps} />;
+      case 'concert-festival':
+        return <ConcertFestivalTemplate {...commonProps} />;
+      case 'spotify-playlist':
+        return <SpotifyPlaylistTemplate {...commonProps} />;
+      case 'social-feed':
+        return <SocialFeedTemplate {...commonProps} />;
+      case 'vintage-cinema':
+        return <VintageCinemaTemplate {...commonProps} />;
+      case 'it-git-merge':
+        return <ItGitMergeTemplate {...commonProps} />;
+      case 'happy-prescription':
+        return <HappyPrescriptionTemplate {...commonProps} />;
+      case 'lifetime-task':
+        return <LifetimeTaskTemplate {...commonProps} />;
+      case 'vietnam-newspaper':
+        return <VietnamNewspaperTemplate {...commonProps} />;
+      default:
+        return <WaxSealRedTemplate {...commonProps} />;
+    }
+  };
+
+  return (
+    <div className="relative">
+      {showWatermark && <WatermarkBanner />}
+      {renderTemplate()}
+      {!previewMode && (
+        <AudioPlayer
+          ref={audioRef}
+          musicUrl={data.media.musicUrl}
+          accentColor={data.settings.primaryColor}
+        />
+      )}
+    </div>
+  );
+}

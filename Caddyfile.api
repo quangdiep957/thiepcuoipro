@@ -1,0 +1,8 @@
+api.{$APP_DOMAIN:thiepcuoipro.vn} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+	}
+	reverse_proxy api:4000
+}

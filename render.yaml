@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: thiepcuoipro-api
+    runtime: docker
+    rootDir: wedding-saas-api
+    dockerfilePath: ./Dockerfile
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_NAME
+        value: ThiepCuoiPro
+      - key: APP_DOMAIN
+        value: thiepcuoipro.vn
+      - key: ALLOW_VERCEL_PREVIEWS
+        value: "true"
+      - key: FRONTEND_URL
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_PASSWORD
+        value: Admin@123
+      - key: SEPAY_API_KEY
+        value: demo-sepay-key
+      - key: PAYMENT_BANK_ID
+        value: MB
+      - key: PAYMENT_ACCOUNT_NO
+        value: "0988123456"
+      - key: PAYMENT_ACCOUNT_NAME
+        value: CONG TY THIEPCUOIPRO
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
+        sync: false
+      - key: R2_PUBLIC_DOMAIN
+        sync: false

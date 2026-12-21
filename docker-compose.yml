@@ -1,0 +1,86 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: thiepcuoipro-caddy
+    restart: unless-stopped
+    depends_on:
+      - web
+      - api
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-thiepcuoipro.vn}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  mysql:
+    image: mysql:8.0
+    container_name: thiepcuoipro-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_change_me}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-thiepcuoipro}
+      MYSQL_USER: ${MYSQL_USER:-wedding_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wedding_pass_change_me}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./wedding-saas-api/prisma/mysql_init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./wedding-saas-api
+    container_name: thiepcuoipro-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      APP_NAME: ThiepCuoiPro
+      APP_DOMAIN: ${APP_DOMAIN:-thiepcuoipro.vn}
+      DATABASE_URL: mysql://${MYSQL_USER:-wedding_user}:${MYSQL_PASSWORD:-wedding_pass_change_me}@mysql:3306/${MYSQL_DATABASE:-thiepcuoipro}
+      FRONTEND_URL: https://${APP_DOMAIN:-thiepcuoipro.vn}
+      API_PUBLIC_URL: https://api.${APP_DOMAIN:-thiepcuoipro.vn}
+      JWT_SECRET: ${JWT_SECRET:-please-change-jwt-secret}
+      SEPAY_API_KEY: ${SEPAY_API_KEY:-please-change-sepay-key}
+      PAYMENT_BANK_ID: ${PAYMENT_BANK_ID:-MB}
+      PAYMENT_ACCOUNT_NO: ${PAYMENT_ACCOUNT_NO:-0988123456}
+      PAYMENT_ACCOUNT_NAME: ${PAYMENT_ACCOUNT_NAME:-CONG TY THIEPCUOIPRO}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      R2_BUCKET_NAME: ${R2_BUCKET_NAME:-}
+      R2_PUBLIC_DOMAIN: ${R2_PUBLIC_DOMAIN:-}
+    volumes:
+      - api_uploads:/app/uploads
+
+  web:
+    build:
+      context: ./wedding-saas-web
+      args:
+        NEXT_PUBLIC_API_URL: https://api.${APP_DOMAIN:-thiepcuoipro.vn}
+        NEXT_PUBLIC_SITE_URL: https://${APP_DOMAIN:-thiepcuoipro.vn}
+        NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION:-}
+    container_name: thiepcuoipro-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    environment:
+      NEXT_PUBLIC_API_URL: https://api.${APP_DOMAIN:-thiepcuoipro.vn}
+      NEXT_PUBLIC_SITE_URL: https://${APP_DOMAIN:-thiepcuoipro.vn}
+      NEXT_PUBLIC_BRAND_NAME: ThiepCuoiPro
+      NEXT_PUBLIC_BRAND_DOMAIN: ${APP_DOMAIN:-thiepcuoipro.vn}
+
+volumes:
+  mysql_data:
+  api_uploads:
+  caddy_data:
+  caddy_config:

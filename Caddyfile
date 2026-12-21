@@ -1,0 +1,19 @@
+# Auto-HTTPS Reverse Proxy with 301 www -> non-www canonical redirect for Google SEO
+www.{$APP_DOMAIN:thiepcuoipro.vn} {
+	redir https://{$APP_DOMAIN:thiepcuoipro.vn}{uri} permanent
+}
+
+{$APP_DOMAIN:thiepcuoipro.vn} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+	reverse_proxy web:3000
+}
+
+api.{$APP_DOMAIN:thiepcuoipro.vn} {
+	encode zstd gzip
+	reverse_proxy api:4000
+}

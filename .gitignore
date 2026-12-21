@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js
+wedding-saas-web/.next/
+wedding-saas-web/out/
+
+# Backend build & local dev files
+wedding-saas-api/dist/
+wedding-saas-api/prisma/*.db
+wedding-saas-api/prisma/*.db-journal
+wedding-saas-api/uploads/
+
+# Environment secrets
+.env
+.env.local
+.env.production
+wedding-saas-api/.env
+wedding-saas-web/.env.local
+
+# Logs & OS
+*.log
+.DS_Store
