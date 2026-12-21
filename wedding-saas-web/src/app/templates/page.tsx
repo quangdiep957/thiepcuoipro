@@ -6,6 +6,12 @@ import { useRouter } from 'next/navigation';
 import { ExternalLink, Search, Sparkles } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import {
+  resolveVisualStyleGroup,
+  STYLE_FILTER_LABELS,
+  TemplateMiniPreview,
+  VisualStyleGroup,
+} from '@/components/templates/TemplateMiniCard';
 import { apiFetch } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
 import {
@@ -37,6 +43,7 @@ export default function TemplatesPage() {
   const { user } = useAuth();
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
+  const [styleGroup, setStyleGroup] = useState<'all' | VisualStyleGroup>('all');
   const [color, setColor] = useState<'all' | TemplateColorTag>('all');
   const [tier, setTier] = useState('all');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -46,6 +53,7 @@ export default function TemplatesPage() {
     const q = search.trim().toLowerCase();
     return ALL_100_TEMPLATES.filter((t) => {
       if (category !== 'all' && t.category !== category) return false;
+      if (styleGroup !== 'all' && resolveVisualStyleGroup(t) !== styleGroup) return false;
       if (color !== 'all' && t.colorTag !== color) return false;
       if (tier !== 'all' && t.tier !== tier) return false;
       if (q) {
@@ -54,7 +62,7 @@ export default function TemplatesPage() {
       }
       return true;
     });
-  }, [search, category, color, tier]);
+  }, [search, category, styleGroup, color, tier]);
 
   const displayed = filtered.slice(0, visibleCount);
 
@@ -155,6 +163,33 @@ export default function TemplatesPage() {
             </div>
           </div>
 
+          {/* Architectural Style Filter Bar (9 Distinct Page Layouts) */}
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-stone-100 pt-3.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-1">
+              Bố cục trang:
+            </span>
+            {STYLE_FILTER_LABELS.map((s) => {
+              const active = styleGroup === s.key;
+              return (
+                <button
+                  key={s.key}
+                  type="button"
+                  onClick={() => {
+                    setStyleGroup(s.key);
+                    resetPaging();
+                  }}
+                  className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                    active
+                      ? 'border-[#8B1E24] bg-[#8B1E24] text-white'
+                      : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Color Swatch Filter Bar */}
           <div className="flex flex-wrap items-center gap-2 border-t border-stone-100 pt-3.5">
             <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
@@ -193,12 +228,13 @@ export default function TemplatesPage() {
             Đang hiển thị <strong>{displayed.length}</strong> / <strong>{filtered.length}</strong> mẫu
             phù hợp (tổng kho 100 mẫu)
           </span>
-          {(search || category !== 'all' || color !== 'all' || tier !== 'all') && (
+          {(search || category !== 'all' || styleGroup !== 'all' || color !== 'all' || tier !== 'all') && (
             <button
               type="button"
               onClick={() => {
                 setSearch('');
                 setCategory('all');
+                setStyleGroup('all');
                 setColor('all');
                 setTier('all');
                 resetPaging();
@@ -225,19 +261,19 @@ export default function TemplatesPage() {
                   className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs transition hover:-translate-y-1 hover:shadow-lg"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
-                    <img
-                      src={tpl.thumbnailUrl}
-                      alt={tpl.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    <TemplateMiniPreview
+                      code={tpl.code}
+                      name={tpl.name}
+                      thumbnailUrl={tpl.thumbnailUrl}
+                      theme={tpl.theme}
                     />
-                    <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                      <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold text-stone-800 backdrop-blur-xs">
+                    <div className="absolute left-3 top-3 z-20 flex items-center gap-1.5">
+                      <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-bold text-stone-800 backdrop-blur-xs shadow-xs">
                         #{String(tpl.id).padStart(2, '0')} • {tpl.categoryLabel}
                       </span>
                     </div>
                     <span
-                      className={`absolute right-3 top-3 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                      className={`absolute right-3 top-3 z-20 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase shadow-xs ${
                         tpl.tier === 'pro'
                           ? 'bg-amber-400 text-stone-950'
                           : tpl.tier === 'free'

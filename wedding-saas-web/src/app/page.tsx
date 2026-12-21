@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { TemplateMiniPreview } from '@/components/templates/TemplateMiniCard';
 import { API_URL } from '@/lib/api';
 import {
   buildFaqJsonLd,
@@ -264,14 +265,12 @@ export default async function HomePage() {
               className="group flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-stone-200">
-                {tpl.thumbnailUrl && (
-                  <img
-                    src={tpl.thumbnailUrl}
-                    alt={tpl.name}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                )}
-                <div className="absolute left-3.5 top-3.5 flex gap-1.5">
+                <TemplateMiniPreview
+                  code={tpl.code}
+                  name={tpl.name}
+                  thumbnailUrl={tpl.thumbnailUrl}
+                />
+                <div className="absolute left-3.5 top-3.5 z-20 flex gap-1.5">
                   <span className="rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-stone-800 backdrop-blur-xs">
                     {CATEGORY_LABELS[tpl.category] || tpl.category}
                   </span>
