@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef } from 'react';
+import type { CSSProperties } from 'react';
+import { WEDDING_FONT_OPTIONS } from '@/lib/musicLibrary';
 import { RsvpItem, WeddingData } from '@/lib/types';
 import { AudioPlayer, AudioPlayerHandle } from './AudioPlayer';
 import { WatermarkBanner } from './WatermarkBanner';
@@ -97,8 +99,13 @@ export function InvitationRenderer({
     }
   };
 
+  const selectedFont = WEDDING_FONT_OPTIONS.find((f) => f.id === data.settings.fontFamily);
+  const fontStyle = selectedFont
+    ? ({ '--wedding-heading-font': selectedFont.cssVar } as CSSProperties)
+    : undefined;
+
   return (
-    <div className="relative">
+    <div className="relative" style={fontStyle}>
       {showWatermark && <WatermarkBanner />}
       {renderTemplate()}
       {!previewMode && (

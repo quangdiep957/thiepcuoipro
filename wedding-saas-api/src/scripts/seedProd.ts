@@ -342,7 +342,9 @@ export async function runSeed() {
 
     await prisma.wedding.upsert({
       where: { slug: tpl.previewSlug },
-      update: {},
+      update: {
+        weddingDataJson: JSON.stringify(defaultData),
+      },
       create: {
         userId: tpl.code === 'wax-seal-red' ? demoUser.id : admin.id,
         templateId: template.id,

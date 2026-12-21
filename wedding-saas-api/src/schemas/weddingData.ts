@@ -135,7 +135,7 @@ export function createDefaultWeddingData(overrides?: Partial<WeddingData>): Wedd
         'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=80',
         'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80',
       ],
-      musicUrl: 'https://cdn.pixabay.com/download/audio/2022/02/07/audio_c527a921cb.mp3',
+      musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
     },
     content: {
       greetingTitle: 'Trân trọng kính mời',

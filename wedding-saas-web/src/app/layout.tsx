@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import {
   Be_Vietnam_Pro,
   Cormorant_Garamond,
-  Great_Vibes,
+  Dancing_Script,
+  Lora,
   Playfair_Display,
 } from 'next/font/google';
 import './globals.css';
@@ -18,7 +19,7 @@ const beVietnam = Be_Vietnam_Pro({
 
 const playfair = Playfair_Display({
   subsets: ['vietnamese', 'latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   style: ['normal', 'italic'],
   variable: '--font-playfair',
   display: 'swap',
@@ -32,10 +33,18 @@ const cormorant = Cormorant_Garamond({
   display: 'swap',
 });
 
-const greatVibes = Great_Vibes({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400'],
-  variable: '--font-great-vibes',
+const dancingScript = Dancing_Script({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-dancing-script',
+  display: 'swap',
+});
+
+const lora = Lora({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-lora',
   display: 'swap',
 });
 
@@ -115,9 +124,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="vi"
-      className={`${beVietnam.variable} ${playfair.variable} ${cormorant.variable} ${greatVibes.variable}`}
+      className={`${beVietnam.variable} ${playfair.variable} ${cormorant.variable} ${dancingScript.variable} ${lora.variable}`}
     >
-      <body className="min-h-dvh-safe antialiased selection:bg-rose-200 selection:text-rose-950">
+      <body className="min-h-dvh-safe font-sans antialiased selection:bg-rose-200 selection:text-rose-950">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

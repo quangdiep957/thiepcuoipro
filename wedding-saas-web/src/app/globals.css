@@ -1,33 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-script: var(--font-great-vibes), cursive;
+@theme inline {
+  --font-sans: var(--font-be-vietnam), "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
+  font-feature-settings: "kern" 1, "liga" 1;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-be-vietnam), "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
   background-color: #faf7f5;
   color: #1f1a18;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-serif-luxury {
-  font-family: var(--font-serif);
+  font-family: var(--wedding-heading-font, var(--font-playfair)), "Playfair Display", Georgia, serif;
 }
 
 .font-display-heritage {
-  font-family: var(--font-display);
+  font-family: var(--wedding-heading-font, var(--font-cormorant)), "Cormorant Garamond", Georgia, serif;
 }
 
+/* Full Vietnamese calligraphy script (Dancing Script supports 100% Vietnamese diacritics!) */
 .font-script-wedding {
-  font-family: var(--font-script);
+  font-family: var(--font-dancing-script), "Dancing Script", cursive;
+  font-weight: 600;
+}
+
+.font-lora-editorial {
+  font-family: var(--font-lora), "Lora", Georgia, serif;
 }
 
 /* Safe dynamic viewport height for Zalo / Facebook / iOS Safari WebView */

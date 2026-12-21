@@ -78,7 +78,7 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
             'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1000&q=80',
             'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=80',
           ],
-          musicUrl: 'https://cdn.pixabay.com/download/audio/2022/02/07/audio_c527a921cb.mp3',
+          musicUrl: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20Major.mp3',
         },
         content: {
           greetingTitle: 'Trân trọng kính mời',

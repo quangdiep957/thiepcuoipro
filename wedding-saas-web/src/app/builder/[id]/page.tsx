@@ -12,7 +12,10 @@ import {
   Heart,
   Image as ImageIcon,
   Loader2,
+  Music2,
   Palette,
+  Pause,
+  Play,
   Plus,
   QrCode,
   Save,
@@ -23,6 +26,7 @@ import {
 import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
 import { apiFetch, uploadMediaFile } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { WEDDING_FONT_OPTIONS, WEDDING_MUSIC_LIBRARY } from '@/lib/musicLibrary';
 import { TemplateItem, WeddingData, WeddingItem } from '@/lib/types';
 import { VIET_BANKS } from '@/lib/vietqr';
 
@@ -45,6 +49,28 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
   const [savedToast, setSavedToast] = useState(false);
   const [uploadingField, setUploadingField] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [previewAudioUrl, setPreviewAudioUrl] = useState<string | null>(null);
+  const [previewAudioEl, setPreviewAudioEl] = useState<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => {
+      previewAudioEl?.pause();
+    };
+  }, [previewAudioEl]);
+
+  const togglePreviewTrack = (url: string) => {
+    if (previewAudioUrl === url && previewAudioEl) {
+      previewAudioEl.pause();
+      setPreviewAudioUrl(null);
+      return;
+    }
+    previewAudioEl?.pause();
+    const audio = new Audio(url);
+    audio.play().catch(() => {});
+    audio.onended = () => setPreviewAudioUrl(null);
+    setPreviewAudioEl(audio);
+    setPreviewAudioUrl(url);
+  };
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -302,6 +328,41 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                       }
                       className="h-9 w-12 cursor-pointer rounded-lg border border-stone-200"
                     />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
+                    Phông chữ tiếng Việt (áp dụng cho tiêu đề thiệp)
+                  </label>
+                  <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
+                    {WEDDING_FONT_OPTIONS.map((f) => {
+                      const active = data.settings.fontFamily === f.id;
+                      return (
+                        <button
+                          key={f.id}
+                          type="button"
+                          onClick={() =>
+                            setData({ ...data, settings: { ...data.settings, fontFamily: f.id } })
+                          }
+                          className={`rounded-2xl border-2 px-4 py-3 text-left transition ${
+                            active
+                              ? 'border-[#8B1E24] bg-rose-50/70'
+                              : 'border-stone-200 bg-white hover:border-stone-300'
+                          }`}
+                        >
+                          <p
+                            className="text-lg font-bold text-stone-900"
+                            style={{ fontFamily: f.cssVar }}
+                          >
+                            {data.couple.groom.shortName} &amp; {data.couple.bride.shortName}
+                          </p>
+                          <p className="mt-0.5 text-[11px] text-stone-500">
+                            <strong>{f.label}</strong> — {f.styleNote}
+                          </p>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
@@ -696,23 +757,73 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-600">
-                    Nhạc nền đám cưới (MP3)
+                <div className="space-y-3">
+                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-600">
+                    <Music2 className="h-4 w-4 text-[#8B1E24]" />
+                    Thư viện nhạc nền đám cưới (bấm nghe thử &amp; chọn 1 chạm)
                   </label>
-                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {WEDDING_MUSIC_LIBRARY.map((track) => {
+                      const isSelected = data.media.musicUrl === track.url;
+                      const isPreviewing = previewAudioUrl === track.url;
+                      return (
+                        <div
+                          key={track.id}
+                          className={`flex items-center justify-between gap-2 rounded-2xl border-2 p-3 transition ${
+                            isSelected
+                              ? 'border-[#8B1E24] bg-rose-50/70'
+                              : 'border-stone-200 bg-stone-50/60 hover:border-stone-300'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => togglePreviewTrack(track.url)}
+                            title={isPreviewing ? 'Tạm dừng' : 'Nghe thử'}
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-900 text-white hover:bg-[#8B1E24] transition"
+                          >
+                            {isPreviewing ? (
+                              <Pause className="h-4 w-4" />
+                            ) : (
+                              <Play className="ml-0.5 h-4 w-4" />
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setData({ ...data, media: { ...data.media, musicUrl: track.url } })
+                            }
+                            className="min-w-0 flex-1 text-left"
+                          >
+                            <p className="truncate text-xs font-bold text-stone-900">
+                              {track.title}
+                            </p>
+                            <p className="truncate text-[11px] text-stone-500">
+                              {track.mood} • {track.artist}
+                            </p>
+                          </button>
+                          {isSelected && (
+                            <span className="shrink-0 rounded-full bg-[#8B1E24] px-2 py-0.5 text-[10px] font-bold text-white">
+                              Đang chọn
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
                     <input
                       type="url"
                       value={data.media.musicUrl || ''}
                       onChange={(e) =>
                         setData({ ...data, media: { ...data.media, musicUrl: e.target.value } })
                       }
-                      placeholder="https://.../beautiful-in-white.mp3"
+                      placeholder="Hoặc dán link nhạc MP3 riêng..."
                       className="flex-1 rounded-xl border border-stone-300 px-3 py-2 text-xs"
                     />
                     <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50">
                       <Upload className="h-3.5 w-3.5" />
-                      {uploadingField === 'music' ? 'Đang tải...' : 'Tải file MP3'}
+                      {uploadingField === 'music' ? 'Đang tải...' : 'Tải file MP3 riêng'}
                       <input
                         type="file"
                         accept="audio/*"
