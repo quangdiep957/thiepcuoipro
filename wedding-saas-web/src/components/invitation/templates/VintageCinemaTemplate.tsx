@@ -267,7 +267,7 @@ export function VintageCinemaTemplate({
           <h3 className="mb-6 text-center font-serif-luxury text-2xl font-bold text-[#F5D79E]">
             Thước Phim Kỷ Niệm
           </h3>
-          <GalleryLightbox images={data.media.gallery} roundedClass="rounded-xl" />
+          <GalleryLightbox images={data.media.gallery} roundedClass="rounded-xl" defaultMode="slideshow" accentColor={accent} />
         </section>
       )}
 

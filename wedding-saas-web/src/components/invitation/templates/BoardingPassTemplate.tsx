@@ -215,7 +215,7 @@ export function BoardingPassTemplate({
           <h3 className="mb-6 text-center font-serif-luxury text-2xl font-bold" style={{ color: accent }}>
             Nhật Ký Hành Trình
           </h3>
-          <GalleryLightbox images={data.media.gallery} />
+          <GalleryLightbox images={data.media.gallery} defaultMode="polaroid" accentColor={accent} />
         </section>
       )}
 

@@ -238,7 +238,7 @@ export function LovePassportTemplate({
           <h3 className="mb-5 text-center font-serif-luxury text-2xl font-bold" style={{ color: accent }}>
             Kỷ Niệm Những Chuyến Đi
           </h3>
-          <GalleryLightbox images={data.media.gallery} />
+          <GalleryLightbox images={data.media.gallery} defaultMode="polaroid" accentColor={accent} />
         </section>
       )}
 
