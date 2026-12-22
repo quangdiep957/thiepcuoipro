@@ -7,9 +7,50 @@ import {
   AMBIENT_EFFECT_OPTIONS,
   AmbientEffectsOverlay,
   AmbientEffectType,
-  resolveDefaultEffectForTemplate,
 } from '../effects/AmbientEffectsOverlay';
 import { isLimitedTemplateCode } from '@/lib/limitedConfig';
+import { TEMPLATE_BY_CODE } from '@/lib/templateCatalog100';
+
+function resolveDefaultEffectForTemplate(
+  templateCode?: string
+): Exclude<AmbientEffectType, 'auto'> {
+  if (templateCode) {
+    const presetEffect = TEMPLATE_BY_CODE[templateCode]?.theme?.effect;
+    if (presetEffect) return presetEffect;
+  }
+  switch (templateCode) {
+    case 'jade-song-hy':
+    case 'golden-marble-luxury':
+      return 'hoa-mai';
+    case 'korean-minimalist':
+    case 'boarding-pass':
+    case 'love-passport':
+    case 'ocean-blue-elegance':
+    case 'bilingual-vi-en':
+      return 'tuyet-roi';
+    case 'concert-festival':
+    case 'spotify-playlist':
+    case 'vintage-cinema':
+      return 'kim-tuyen';
+    case 'greenery-watercolor':
+    case 'vietnam-newspaper':
+    case 'mocha-brown-editorial':
+      return 'la-thu';
+    case 'social-feed':
+    case 'it-git-merge':
+    case 'happy-prescription':
+    case 'lifetime-task':
+    case 'blush-pink-romance':
+      return 'trai-tim';
+    case 'wax-seal-red':
+    case 'crimson-envelope-luxury':
+    case 'song-hy-curtain':
+    case 'traditional-heritage':
+    case 'nhat-binh-royal':
+    default:
+      return 'hoa-dao';
+  }
+}
 
 interface Props {
   accentColor?: string;

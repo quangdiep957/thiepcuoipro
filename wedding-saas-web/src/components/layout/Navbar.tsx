@@ -32,19 +32,19 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5 group">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#8B1E24] to-[#b93138] text-white shadow-sm group-hover:scale-105 transition">
-            <Heart className="h-4 w-4 fill-current" />
+            <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
           </span>
           <div className="leading-tight">
             <span className="font-serif-luxury text-lg font-bold tracking-tight text-stone-900">
               {BRAND_NAME}
             </span>
-            <span className="block text-[10px] uppercase tracking-[0.2em] text-stone-500">
+            <span className="block text-[10px] uppercase tracking-[0.2em] text-stone-600">
               Thiệp Cưới Online
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-7 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -52,7 +52,7 @@ export function Navbar() {
               className={`text-sm font-medium transition ${
                 pathname === link.href
                   ? 'text-[#8B1E24]'
-                  : 'text-stone-600 hover:text-stone-950'
+                  : 'text-stone-700 hover:text-stone-950'
               }`}
             >
               {link.label}
@@ -87,11 +87,13 @@ export function Navbar() {
                 Thiệp của tôi
               </Link>
               <button
+                type="button"
                 onClick={handleLogout}
                 title="Đăng xuất"
-                className="rounded-full p-2 text-stone-500 hover:bg-stone-200/70 hover:text-stone-900 transition"
+                aria-label="Đăng xuất"
+                className="rounded-full p-2 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 transition"
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
             </>
           ) : (
@@ -114,11 +116,13 @@ export function Navbar() {
         </div>
 
         <button
+          type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-stone-700 md:hidden"
-          aria-label="Mở menu"
+          className="rounded-lg p-2 text-stone-800 md:hidden"
+          aria-label={open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+          aria-expanded={open}
         >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
         </button>
       </div>
 

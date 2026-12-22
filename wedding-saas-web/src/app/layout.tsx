@@ -12,40 +12,45 @@ import { BRAND_NAME, SITE_URL } from '@/lib/api';
 
 const beVietnam = Be_Vietnam_Pro({
   subsets: ['vietnamese', 'latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-be-vietnam',
   display: 'swap',
+  preload: true,
 });
 
 const playfair = Playfair_Display({
   subsets: ['vietnamese', 'latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  style: ['normal', 'italic'],
+  weight: ['600', '700'],
+  style: ['normal'],
   variable: '--font-playfair',
   display: 'swap',
+  preload: true,
 });
 
 const cormorant = Cormorant_Garamond({
   subsets: ['vietnamese', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  weight: ['600', '700'],
+  style: ['normal'],
   variable: '--font-cormorant',
   display: 'swap',
+  preload: false,
 });
 
 const dancingScript = Dancing_Script({
   subsets: ['vietnamese', 'latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600'],
   variable: '--font-dancing-script',
   display: 'swap',
+  preload: true,
 });
 
 const lora = Lora({
   subsets: ['vietnamese', 'latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600'],
   style: ['normal', 'italic'],
   variable: '--font-lora',
   display: 'swap',
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -126,6 +131,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="vi"
       className={`${beVietnam.variable} ${playfair.variable} ${cormorant.variable} ${dancingScript.variable} ${lora.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+      </head>
       <body className="min-h-dvh-safe font-sans antialiased selection:bg-rose-200 selection:text-rose-950">
         <AuthProvider>{children}</AuthProvider>
       </body>

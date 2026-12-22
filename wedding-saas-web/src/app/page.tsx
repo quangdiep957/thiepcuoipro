@@ -95,7 +95,7 @@ const FEEDBACKS = [
     comment:
       'Gửi link qua Zalo mà cả họ hàng lẫn bạn bè đều khen đẹp quá trời! Mở phong bì có tên riêng từng người, nhạc phát êm trên iPhone, lại còn lật album ảnh như sách thật. Anh Điệp hỗ trợ chỉnh sửa siêu nhiệt tình lúc 11h đêm.',
     avatar:
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=80',
+      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
   {
     couple: 'Quốc Bảo & Thảo Nguyên',
@@ -105,7 +105,7 @@ const FEEDBACKS = [
     comment:
       'Mình chọn mẫu Spotify độc lạ cho hội bạn trẻ, còn bên gia đình mình đổi sang mẫu Cổng Song Hỷ — chỉ cần đổi mẫu 1 click không phải nhập lại ảnh. Phần xuất danh sách RSVP ra Excel giúp hai đứa chốt mâm cỗ cực chuẩn.',
     avatar:
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=300&q=80',
+      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
   {
     couple: 'Hoàng Long & Ngọc Diệp',
@@ -115,7 +115,7 @@ const FEEDBACKS = [
     comment:
       'Điểm ưng nhất là phần Album ảnh có tới 8 hiệu ứng Sân Khấu 3D và Dải Phim Chạy cực kỳ nghệ, gửi link cho người nhà ở nước ngoài xem mượt ru. Tiền mừng cưới VietQR hiện gọn gàng, tinh tế chứ không bị phô.',
     avatar:
-      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=300&q=80',
+      'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
   {
     couple: 'Đức Mạnh & Phương Linh',
@@ -125,7 +125,7 @@ const FEEDBACKS = [
     comment:
       'Tụi mình chụp ảnh cưới áo Nhật Bình nên tìm mãi mới thấy bên ThiepCuoiPro có mẫu chuẩn dải Ngũ Sắc Huế. Bố mẹ hai bên xem trên điện thoại chữ to rõ, có đủ ngày âm lịch nên rất hài lòng.',
     avatar:
-      'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=300&q=80',
+      'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
   {
     couple: 'Lamour Bridal Studio',
@@ -135,7 +135,7 @@ const FEEDBACKS = [
     comment:
       'Studio bên mình hợp tác với anh Bùi Quang Điệp hơn 40 đám cưới mùa vừa rồi. Khách chọn mẫu nào cũng có trong kho 100 mẫu, tự động nén ảnh WebP cực nhẹ, kích hoạt VietQR 5 giây là xong. Chiết khấu rất tốt!',
     avatar:
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=300&q=80',
+      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
   {
     couple: 'David & Minh Thư',
@@ -145,7 +145,7 @@ const FEEDBACKS = [
     comment:
       'Đám cưới có cả khách Việt Nam và bạn bè bên Úc nên mẫu Song Ngữ bấm đổi VI/EN tức thì tiện vô cùng. Tư vấn qua Zalo 0911 067 145 phản hồi nhanh và chu đáo từng chi tiết nhỏ.',
     avatar:
-      'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=300&q=80',
+      'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
 ];
 
@@ -280,8 +280,16 @@ export default function BrandLandingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildFaqJsonLd()) }}
       />
 
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#8B1E24] focus:px-4 focus:py-2 focus:text-xs font-bold focus:text-white focus:shadow-lg"
+      >
+        Chuyển tới nội dung chính
+      </a>
+
       <Navbar />
 
+      <main id="main-content">
       {/* =================================================================
           1. BRAND HERO SECTION (STORYTELLING + TRUST + CONVERSION)
       ================================================================== */}
@@ -362,8 +370,12 @@ export default function BrandLandingPage() {
                 <div className="mx-auto h-4 w-24 rounded-full bg-stone-900" />
                 <div className="mt-4 overflow-hidden rounded-t-[7rem] rounded-b-2xl border-2 border-[#D4AF37]/60">
                   <img
-                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&fm=webp&q=80"
                     alt="Thiệp cưới online ThiepCuoiPro"
+                    width={300}
+                    height={375}
+                    fetchPriority="high"
+                    decoding="async"
                     className="aspect-[4/5] w-full object-cover"
                   />
                 </div>
@@ -374,37 +386,38 @@ export default function BrandLandingPage() {
                   Minh Tuấn &amp; Thu Hà
                 </p>
                 <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#D4AF37]/20 px-4 py-1.5 text-[11px] font-semibold text-[#F5D79E]">
-                  <Heart className="h-3 w-3 fill-current" />
+                  <Heart className="h-3 w-3 fill-current" aria-hidden="true" />
                   Kính gửi: Anh Hoàng Nam
                 </div>
                 <Link
                   href="/demo-wax-seal-red?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#F5D79E] py-2.5 text-xs font-extrabold text-[#4D0F14] shadow-md hover:bg-amber-200 transition"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   Mở Thử Thiệp Thực Tế
                 </Link>
               </div>
 
               {/* Floating Rating Pill */}
               <div className="absolute -left-6 top-14 hidden rounded-2xl border border-stone-200 bg-white/95 px-4 py-3 shadow-xl backdrop-blur-md sm:block">
-                <div className="flex items-center gap-1 text-amber-500">
+                <div className="flex items-center gap-1 text-amber-500" role="img" aria-label="Đánh giá 5 trên 5 sao">
                   {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} className="h-3.5 w-3.5 fill-current" />
+                    <Star key={s} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   ))}
                 </div>
                 <p className="mt-1 text-xs font-bold text-stone-900">4.9 / 5.0 Hài lòng</p>
-                <p className="text-[10px] text-stone-500">1.280+ đánh giá cặp đôi</p>
+                <p className="text-[11px] text-stone-600">1.280+ đánh giá cặp đôi</p>
               </div>
 
               {/* Floating RSVP Notification */}
               <div className="absolute -bottom-4 -right-5 hidden rounded-2xl border border-emerald-200 bg-white/95 px-4 py-3 shadow-xl backdrop-blur-md sm:block">
-                <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                  <Check className="h-4 w-4 rounded-full bg-emerald-100 p-0.5" />
+                <p className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                  <Check className="h-4 w-4 rounded-full bg-emerald-100 p-0.5" aria-hidden="true" />
                   Chị Ngọc Lan vừa xác nhận
                 </p>
-                <p className="mt-0.5 text-[10px] text-stone-500">
+                <p className="mt-0.5 text-[11px] text-stone-600">
                   “Tham dự 2 người • Chúc hai bạn trăm năm!”
                 </p>
               </div>
@@ -428,7 +441,7 @@ export default function BrandLandingPage() {
               <p className="font-serif-luxury text-3xl font-bold text-[#8B1E24] sm:text-4xl">
                 {stat.value}
               </p>
-              <p className="mt-1 text-xs font-medium text-stone-500">{stat.label}</p>
+              <p className="mt-1 text-xs font-medium text-stone-600">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -449,7 +462,7 @@ export default function BrandLandingPage() {
                   <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-amber-200">
                     Chủ sở hữu &amp; Nhà sáng lập
                   </p>
-                  <h3 className="font-serif-luxury text-2xl font-bold text-white">{OWNER_NAME}</h3>
+                  <p className="font-serif-luxury text-2xl font-bold text-white">{OWNER_NAME}</p>
                 </div>
               </div>
 
@@ -545,7 +558,7 @@ export default function BrandLandingPage() {
               <h2 className="mt-2 font-serif-luxury text-3xl font-bold text-stone-950 sm:text-4xl">
                 Đa Dạng Từ Nghi Lễ Truyền Thống Đến Concept Độc Lạ
               </h2>
-              <p className="mt-2 text-sm text-stone-500">
+              <p className="mt-2 text-sm text-stone-600">
                 Mỗi bộ sưu tập sở hữu ngôn ngữ thiết kế, hiệu ứng mở thiệp và kiểu trình chiếu album
                 ảnh cưới hoàn toàn khác biệt.
               </p>
@@ -567,6 +580,7 @@ export default function BrandLandingPage() {
                 <Link
                   href="/demo-forest-wildlife-3d?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl border-2 border-amber-300/50 shadow-xl"
                 >
                   <TemplateMiniPreview
@@ -575,13 +589,13 @@ export default function BrandLandingPage() {
                   />
                 </Link>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/60 bg-amber-400/15 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
-                  <Crown className="h-3.5 w-3.5" />
+                  <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                   LIMITED EDITION #01 • THIÊN NHIÊN 3D
                 </span>
                 <h3 className="mt-2.5 font-serif-luxury text-2xl font-bold text-white">
                   Sơn Lâm Kỳ Cảnh 3D — Bồ Câu Trắng &amp; Núi Rừng Thực Cảnh
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-emerald-100/85">
+                <p className="mt-2 text-xs leading-relaxed text-emerald-50">
                   100% ảnh chụp thật xuyên suốt toàn trang: 5 cảnh núi rừng thật, bồ câu trắng bay
                   mang quà &amp; lật ảnh 3D, đàn bướm thật vỗ cánh, hộp quà bốc quẻ hỷ &amp; 5 dạng
                   hiển thị.
@@ -591,9 +605,10 @@ export default function BrandLandingPage() {
                 <Link
                   href="/demo-forest-wildlife-3d?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   Trải Nghiệm Sơn Lâm 3D
                 </Link>
                 <Link
@@ -611,6 +626,7 @@ export default function BrandLandingPage() {
                 <Link
                   href="/demo-christmas-santa-3d?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl border-2 border-amber-300/60 shadow-xl"
                 >
                   <TemplateMiniPreview
@@ -619,13 +635,13 @@ export default function BrandLandingPage() {
                   />
                 </Link>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/70 bg-amber-400/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
-                  <Crown className="h-3.5 w-3.5" />
+                  <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                   LIMITED EDITION #02 • GIÁNG SINH 3D
                 </span>
                 <h3 className="mt-2.5 font-serif-luxury text-2xl font-bold text-amber-100">
                   Giáng Sinh An Lành 3D — Ông Già Noel, Tuần Lộc &amp; Dây Tất Đỏ
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-rose-100/85">
+                <p className="mt-2 text-xs leading-relaxed text-rose-50">
                   Tuyết pha lê rơi &amp; đèn lễ hội xuyên suốt trang: chạm bắt Ông Già Noel cưỡi tuần
                   lộc thả quà, dây 5 vớ/tất nhung đỏ rút ảnh bí mật, xe tuần lộc lật ảnh 3D &amp; 4
                   dạng hiển thị!
@@ -635,9 +651,10 @@ export default function BrandLandingPage() {
                 <Link
                   href="/demo-christmas-santa-3d?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   Trải Nghiệm Giáng Sinh 3D
                 </Link>
                 <Link
@@ -655,6 +672,7 @@ export default function BrandLandingPage() {
                 <Link
                   href="/demo-royal-wedding-3d?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-2xl border-2 border-amber-300/70 shadow-xl"
                 >
                   <TemplateMiniPreview
@@ -663,13 +681,13 @@ export default function BrandLandingPage() {
                   />
                 </Link>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/75 bg-amber-400/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
-                  <Crown className="h-3.5 w-3.5" />
+                  <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                   LIMITED EDITION #03 • CHUẨN ĐÁM CƯỚI 3D
                 </span>
                 <h3 className="mt-2.5 font-serif-luxury text-2xl font-bold text-amber-100">
                   Lễ Đường Hoàng Gia 3D — Cổng Hoa 5 Sao, Bồ Câu Trắng &amp; Kỷ Vật Cưới
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-rose-100/85">
+                <p className="mt-2 text-xs leading-relaxed text-rose-50">
                   4 sảnh lễ đường thực cảnh 5 sao xuyên suốt trang: đôi bồ câu trắng mang tin hỷ, 5
                   kỷ vật cưới rút ảnh bí mật, hộp Song Hỷ bốc quẻ cát tường &amp; 4 dạng hiển thị
                   chuẩn cưới sang trọng!
@@ -679,9 +697,10 @@ export default function BrandLandingPage() {
                 <Link
                   href="/demo-royal-wedding-3d?g=hoang-nam"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-stone-950 shadow-lg hover:bg-amber-300 transition"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   Trải Nghiệm Lễ Đường 3D
                 </Link>
                 <Link
@@ -751,7 +770,7 @@ export default function BrandLandingPage() {
               key={s.num}
               className="relative rounded-3xl border border-stone-200 bg-white p-6 shadow-xs"
             >
-              <span className="font-display-heritage text-4xl font-bold text-[#8B1E24]/25">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 font-display-heritage text-xl font-bold text-[#8B1E24]">
                 {s.num}
               </span>
               <h3 className="mt-2 font-serif-luxury text-lg font-bold text-stone-950">{s.title}</h3>
@@ -814,9 +833,9 @@ export default function BrandLandingPage() {
             <div className="flex items-center gap-4 rounded-2xl border border-amber-200 bg-white px-5 py-3.5 shadow-sm">
               <div className="text-center">
                 <p className="font-serif-luxury text-3xl font-bold text-[#8B1E24]">4.9</p>
-                <div className="flex text-amber-400">
+                <div className="flex text-amber-500" role="img" aria-label="Đánh giá 5 trên 5 sao">
                   {[1, 2, 3, 4, 5].map((i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   ))}
                 </div>
               </div>
@@ -833,11 +852,11 @@ export default function BrandLandingPage() {
                 key={fb.couple}
                 className="relative flex flex-col justify-between rounded-3xl border border-stone-200 bg-white p-6 shadow-xs transition hover:shadow-md"
               >
-                <Quote className="absolute right-5 top-5 h-8 w-8 text-[#8B1E24]/10" />
+                <Quote className="absolute right-5 top-5 h-8 w-8 text-[#8B1E24]/10" aria-hidden="true" />
                 <div>
-                  <div className="flex items-center gap-1 text-amber-400">
+                  <div className="flex items-center gap-1 text-amber-500" role="img" aria-label={`Đánh giá ${fb.rating} trên 5 sao`}>
                     {Array.from({ length: fb.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" />
+                      <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
                     ))}
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-stone-700">“{fb.comment}”</p>
@@ -847,14 +866,17 @@ export default function BrandLandingPage() {
                   <img
                     src={fb.avatar}
                     alt={fb.couple}
+                    width={44}
+                    height={44}
                     loading="lazy"
+                    decoding="async"
                     className="h-11 w-11 rounded-full border-2 border-rose-100 object-cover"
                   />
                   <div className="min-w-0">
                     <p className="truncate font-serif-luxury text-sm font-bold text-stone-950">
                       {fb.couple}
                     </p>
-                    <p className="truncate text-[11px] text-stone-500">
+                    <p className="truncate text-xs text-stone-600">
                       {fb.location} • Mẫu: {fb.templateUsed}
                     </p>
                   </div>
@@ -894,7 +916,7 @@ export default function BrandLandingPage() {
                 </span>
               )}
               <h3 className="font-serif-luxury text-xl font-bold">{p.name}</h3>
-              <p className={`mt-1 text-xs ${p.recommended ? 'text-rose-200' : 'text-stone-500'}`}>
+              <p className={`mt-1 text-xs ${p.recommended ? 'text-rose-100' : 'text-stone-600'}`}>
                 {p.sub}
               </p>
               <p className="mt-5 font-serif-luxury text-3xl font-bold">{p.price}</p>
@@ -956,10 +978,10 @@ export default function BrandLandingPage() {
                 <div className="mt-6 space-y-3">
                   <div className="flex items-center gap-3.5 rounded-2xl border border-stone-200 bg-white p-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#8B1E24] text-white">
-                      <UserCheck className="h-5 w-5" />
+                      <UserCheck className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                         Chủ sở hữu thương hiệu
                       </p>
                       <p className="font-serif-luxury text-lg font-bold text-stone-950">
@@ -972,11 +994,11 @@ export default function BrandLandingPage() {
                     href={`tel:${OWNER_PHONE_RAW}`}
                     className="flex items-center gap-3.5 rounded-2xl border border-stone-200 bg-white p-4 transition hover:border-[#8B1E24]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-                      <PhoneCall className="h-5 w-5" />
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white">
+                      <PhoneCall className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-600">
                         Hotline / Zalo hỗ trợ nhanh 24/7
                       </p>
                       <p className="font-mono text-xl font-extrabold text-[#8B1E24]">
@@ -987,18 +1009,18 @@ export default function BrandLandingPage() {
 
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5">
-                      <Mail className="h-4 w-4 shrink-0 text-[#8B1E24]" />
+                      <Mail className="h-4 w-4 shrink-0 text-[#8B1E24]" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-[10px] uppercase text-stone-400">Email</p>
+                        <p className="text-[11px] uppercase text-stone-600">Email</p>
                         <p className="truncate text-xs font-bold text-stone-800">
                           support@{BRAND_DOMAIN}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3.5">
-                      <Clock className="h-4 w-4 shrink-0 text-[#8B1E24]" />
+                      <Clock className="h-4 w-4 shrink-0 text-[#8B1E24]" aria-hidden="true" />
                       <div>
-                        <p className="text-[10px] uppercase text-stone-400">Giờ làm việc</p>
+                        <p className="text-[11px] uppercase text-stone-600">Giờ làm việc</p>
                         <p className="text-xs font-bold text-stone-800">08:00 – 23:00 mỗi ngày</p>
                       </div>
                     </div>
@@ -1010,10 +1032,10 @@ export default function BrandLandingPage() {
                 <a
                   href={`https://zalo.me/${OWNER_PHONE_RAW}`}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0068FF] px-6 py-3 text-xs font-bold text-white shadow-md hover:opacity-95 transition"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0057D9] px-6 py-3 text-xs font-bold text-white shadow-md hover:opacity-95 transition"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Chat Zalo ngay ({OWNER_PHONE_DISPLAY})
                 </a>
                 <Link
@@ -1021,7 +1043,7 @@ export default function BrandLandingPage() {
                   className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3 text-xs font-bold text-stone-800 hover:bg-stone-50 transition"
                 >
                   Xem kho 100 mẫu thiệp
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -1031,7 +1053,7 @@ export default function BrandLandingPage() {
               <h3 className="font-serif-luxury text-xl font-bold text-stone-950">
                 Đăng Ký Tư Vấn &amp; Nhận Mẫu Đề Xuất
               </h3>
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="mt-1 text-xs text-stone-600">
                 Để lại thông tin bên dưới — đội ngũ {BRAND_NAME} sẽ gửi link mẫu phù hợp nhất với
                 concept đám cưới của bạn.
               </p>
@@ -1080,11 +1102,12 @@ export default function BrandLandingPage() {
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#8B1E24] hover:underline"
             >
               Xem cẩm nang hướng dẫn tạo thiệp cưới online 2026 từ A–Z
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
+      </main>
 
       <Footer />
     </div>

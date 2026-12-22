@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { Sparkles, X } from 'lucide-react';
-import { TEMPLATE_BY_CODE } from '@/lib/templateCatalog100';
 
 export type AmbientEffectType =
   | 'auto'
@@ -25,42 +24,42 @@ export const AMBIENT_EFFECT_OPTIONS: Array<{
     key: 'hoa-dao',
     label: 'Hoa Đào',
     emoji: '🌸',
-    iconSrc: '/effects/hoa-dao.png',
+    iconSrc: '/effects/hoa-dao.webp',
     desc: 'Hoa đào hồng 3D sắc nét',
   },
   {
     key: 'hoa-mai',
     label: 'Hoa Mai',
     emoji: '🌼',
-    iconSrc: '/effects/hoa-mai.png',
+    iconSrc: '/effects/hoa-mai.webp',
     desc: 'Hoa mai vàng 5 cánh 3D',
   },
   {
     key: 'tuyet-roi',
     label: 'Tuyết Rơi',
     emoji: '❄️',
-    iconSrc: '/effects/tuyet-roi.png',
+    iconSrc: '/effects/tuyet-roi.webp',
     desc: 'Bông tuyết pha lê 3D',
   },
   {
     key: 'trai-tim',
     label: 'Trái Tim',
     emoji: '💗',
-    iconSrc: '/effects/trai-tim.png',
+    iconSrc: '/effects/trai-tim.webp',
     desc: 'Trái tim lấp lánh 3D',
   },
   {
     key: 'kim-tuyen',
     label: 'Kim Tuyến',
     emoji: '✨',
-    iconSrc: '/effects/kim-tuyen.png',
+    iconSrc: '/effects/kim-tuyen.webp',
     desc: 'Sao & ánh kim 3D rực rỡ',
   },
   {
     key: 'la-thu',
     label: 'Lá Thu',
     emoji: '🍁',
-    iconSrc: '/effects/la-thu.png',
+    iconSrc: '/effects/la-thu.webp',
     desc: 'Lá phong đỏ & lá vàng thu 3D',
   },
   {
@@ -71,83 +70,42 @@ export const AMBIENT_EFFECT_OPTIONS: Array<{
   },
 ];
 
-// Primary + secondary real 3D PNG artwork per effect for natural visual richness
+// Primary + secondary lightweight 64x64 3D WebP artwork per effect for 60fps & minimal payload
 const EFFECT_ICON_MAP: Record<
   Exclude<AmbientEffectType, 'auto' | 'none'>,
   { primary: string; secondary: string; shadow: string }
 > = {
   'hoa-dao': {
-    primary: '/effects/hoa-dao.png',
-    secondary: '/effects/hoa-dao.png',
+    primary: '/effects/hoa-dao.webp',
+    secondary: '/effects/hoa-dao.webp',
     shadow: 'drop-shadow(0 3px 5px rgba(244, 114, 182, 0.35))',
   },
   'hoa-mai': {
-    primary: '/effects/hoa-mai.png',
-    secondary: '/effects/hoa-mai.png',
+    primary: '/effects/hoa-mai.webp',
+    secondary: '/effects/hoa-mai.webp',
     shadow: 'drop-shadow(0 3px 5px rgba(245, 158, 11, 0.35))',
   },
   'tuyet-roi': {
-    primary: '/effects/tuyet-roi.png',
-    secondary: '/effects/tuyet-roi-frost.png',
+    primary: '/effects/tuyet-roi.webp',
+    secondary: '/effects/tuyet-roi-frost.webp',
     shadow: 'drop-shadow(0 2px 6px rgba(56, 189, 248, 0.45))',
   },
   'trai-tim': {
-    primary: '/effects/trai-tim.png',
-    secondary: '/effects/trai-tim-2.png',
+    primary: '/effects/trai-tim.webp',
+    secondary: '/effects/trai-tim-2.webp',
     shadow: 'drop-shadow(0 3px 5px rgba(225, 29, 72, 0.3))',
   },
   'kim-tuyen': {
-    primary: '/effects/kim-tuyen.png',
-    secondary: '/effects/kim-tuyen-2.png',
+    primary: '/effects/kim-tuyen.webp',
+    secondary: '/effects/kim-tuyen-2.webp',
     shadow: 'drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45))',
   },
   'la-thu': {
-    primary: '/effects/la-thu.png',
-    secondary: '/effects/la-thu-2.png',
+    primary: '/effects/la-thu.webp',
+    secondary: '/effects/la-thu-2.webp',
     shadow: 'drop-shadow(0 3px 5px rgba(234, 88, 12, 0.3))',
   },
 };
-
-export function resolveDefaultEffectForTemplate(
-  templateCode?: string
-): Exclude<AmbientEffectType, 'auto'> {
-  if (templateCode) {
-    const presetEffect = TEMPLATE_BY_CODE[templateCode]?.theme?.effect;
-    if (presetEffect) return presetEffect;
-  }
-  switch (templateCode) {
-    case 'jade-song-hy':
-    case 'golden-marble-luxury':
-      return 'hoa-mai';
-    case 'korean-minimalist':
-    case 'boarding-pass':
-    case 'love-passport':
-    case 'ocean-blue-elegance':
-    case 'bilingual-vi-en':
-      return 'tuyet-roi';
-    case 'concert-festival':
-    case 'spotify-playlist':
-    case 'vintage-cinema':
-      return 'kim-tuyen';
-    case 'greenery-watercolor':
-    case 'vietnam-newspaper':
-    case 'mocha-brown-editorial':
-      return 'la-thu';
-    case 'social-feed':
-    case 'it-git-merge':
-    case 'happy-prescription':
-    case 'lifetime-task':
-    case 'blush-pink-romance':
-      return 'trai-tim';
-    case 'wax-seal-red':
-    case 'crimson-envelope-luxury':
-    case 'song-hy-curtain':
-    case 'traditional-heritage':
-    case 'nhat-binh-royal':
-    default:
-      return 'hoa-dao';
-  }
-}
 
 interface ParticleSeed {
   left: string;
@@ -214,12 +172,12 @@ export function AmbientEffectsOverlay({
             alt=""
             width={p.size}
             height={p.size}
+            loading="lazy"
             decoding="async"
             draggable={false}
             style={{
               width: `${p.size}px`,
               height: `${p.size}px`,
-              filter: p.farLayer ? `${asset.shadow} blur(0.6px)` : asset.shadow,
             }}
             className="select-none object-contain"
           />
@@ -238,6 +196,7 @@ export function SiteAmbientControl({
 }) {
   const [effect, setEffect] = useState<Exclude<AmbientEffectType, 'auto'>>(defaultEffect);
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -248,10 +207,14 @@ export function SiteAmbientControl({
     } catch {
       // ignore storage access issues
     }
+    // Defer falling particles until after initial LCP/hydration settles for 95+ Performance
+    const timer = window.setTimeout(() => setReady(true), 2500);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const choose = (next: Exclude<AmbientEffectType, 'auto'>) => {
     setEffect(next);
+    setReady(true);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -263,7 +226,7 @@ export function SiteAmbientControl({
 
   return (
     <>
-      <AmbientEffectsOverlay effect={effect} />
+      {ready && <AmbientEffectsOverlay effect={effect} />}
 
       {/* Positioned bottom-left so it never overlaps bottom-right Zalo/Hotline CTA buttons */}
       <div className="fixed bottom-4 left-4 z-40">
@@ -271,16 +234,16 @@ export function SiteAmbientControl({
           <div className="mb-2 w-60 overflow-hidden rounded-2xl border border-stone-200 bg-white/95 p-2 shadow-2xl backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-stone-100 px-2.5 py-2">
               <span className="flex items-center gap-1.5 text-xs font-bold text-stone-900">
-                <Sparkles className="h-3.5 w-3.5 text-[#8B1E24]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#8B1E24]" aria-hidden="true" />
                 Hiệu Ứng Trang Web
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+                className="rounded-lg p-1 text-stone-600 hover:bg-stone-100 hover:text-stone-900"
                 aria-label="Đóng bảng hiệu ứng"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
             <div className="mt-1.5 grid grid-cols-2 gap-1">
@@ -291,6 +254,7 @@ export function SiteAmbientControl({
                     key={opt.key}
                     type="button"
                     onClick={() => choose(opt.key)}
+                    aria-pressed={active}
                     className={`flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-left text-xs font-semibold transition ${
                       active
                         ? 'bg-[#8B1E24] text-white shadow-xs'
@@ -298,9 +262,17 @@ export function SiteAmbientControl({
                     }`}
                   >
                     {opt.iconSrc ? (
-                      <img src={opt.iconSrc} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                      <img
+                        src={opt.iconSrc}
+                        alt=""
+                        width={16}
+                        height={16}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-4 w-4 shrink-0 object-contain"
+                      />
                     ) : (
-                      <span className="inline-flex h-4 w-4 items-center justify-center text-xs">
+                      <span className="inline-flex h-4 w-4 items-center justify-center text-xs" aria-hidden="true">
                         {opt.emoji}
                       </span>
                     )}
@@ -315,12 +287,22 @@ export function SiteAmbientControl({
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          title="Chọn hiệu ứng trang web"
           className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3.5 py-2 text-xs font-semibold text-stone-800 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-white"
         >
           {current.iconSrc ? (
-            <img src={current.iconSrc} alt="" className="h-4 w-4 object-contain" />
+            <img
+              src={current.iconSrc}
+              alt=""
+              width={16}
+              height={16}
+              loading="lazy"
+              decoding="async"
+              className="h-4 w-4 object-contain"
+            />
           ) : (
-            <span>{current.emoji}</span>
+            <span aria-hidden="true">{current.emoji}</span>
           )}
           <span>Hiệu ứng: {current.label}</span>
         </button>

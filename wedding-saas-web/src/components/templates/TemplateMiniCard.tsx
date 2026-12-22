@@ -84,29 +84,36 @@ export function TemplateMiniPreview({
 
   // === BESPOKE CONCEPT MINI-MOCKUPS (CUSTOM HAND-CRAFTED CONCEPTS) ===
 
-  // LIMITED EDITION: Sơn Lâm Kỳ Cảnh 3D (100% Real Photographic Forest, Trees, Morpho Butterfly & Flying Swift)
+  // LIMITED EDITION: Sơn Lâm Kỳ Cảnh 3D (100% Real Photographic Forest, Trees, Morpho Butterfly & White Dove)
   if (code === 'forest-wildlife-3d') {
     return (
       <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#0B2E22] p-3 text-center text-white">
         <img
-          src="/effects/forest/mountain-backdrop.jpg"
+          src="/effects/forest/thumb-mountain.webp"
           alt={name}
+          width={520}
+          height={300}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-emerald-950/60 via-emerald-950/15 to-emerald-950/85" />
         <img
-          src="/effects/forest/real/morpho-butterfly.webp"
+          src="/effects/forest/real/thumb-butterfly.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="butterfly-wing-3d absolute left-4 top-9 h-7 w-auto drop-shadow"
         />
         <img
-          src="/effects/forest/real/dove-white-flight.webp"
+          src="/effects/forest/real/thumb-dove.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="absolute right-4 top-8 h-9 w-auto drop-shadow"
         />
-        <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/60 bg-black/40 px-3.5 py-2 backdrop-blur-sm">
-          <span className="text-[7px] font-extrabold uppercase tracking-[0.28em] text-amber-300">
+        <div className="relative z-10 mt-3 rounded-2xl border border-amber-300/60 bg-black/70 px-3.5 py-2 backdrop-blur-sm">
+          <span className="text-[8px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
             ★ LIMITED 3D THỰC CẢNH
           </span>
           <p className="mt-0.5 font-script-wedding text-lg leading-none text-white">
@@ -115,13 +122,17 @@ export function TemplateMiniPreview({
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
           <img
-            src="/effects/forest/real/real-forest-tree-emerald.webp"
+            src="/effects/forest/real/thumb-tree-emerald.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
-            src="/effects/forest/real/real-forest-tree.webp"
+            src="/effects/forest/real/thumb-tree.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
@@ -134,34 +145,43 @@ export function TemplateMiniPreview({
     return (
       <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#3B080D] p-3 text-center text-white">
         <img
-          src="/effects/christmas/bg-xmas-winter-night.jpg"
+          src="/effects/christmas/thumb-winter.webp"
           alt={name}
+          width={520}
+          height={300}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-red-950/60 via-red-950/20 to-red-950/85" />
         <img
-          src="/effects/christmas/real-santa-sleigh.webp"
+          src="/effects/christmas/thumb-santa.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="relative z-10 mt-5 h-14 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)] transition duration-500 group-hover:scale-105"
         />
-        <div className="relative z-10 mt-1.5 rounded-2xl border border-amber-300/70 bg-[#4A0A10]/75 px-3.5 py-1.5 backdrop-blur-sm">
-          <span className="text-[7px] font-extrabold uppercase tracking-[0.28em] text-amber-300">
+        <div className="relative z-10 mt-1.5 rounded-2xl border border-amber-300/70 bg-[#4A0A10]/85 px-3.5 py-1.5 backdrop-blur-sm">
+          <span className="text-[8px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
             ★ LIMITED NOEL 3D
           </span>
-          <p className="mt-0.5 font-script-wedding text-base leading-none text-amber-200">
+          <p className="mt-0.5 font-script-wedding text-base leading-none text-amber-100">
             {coupleText}
           </p>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
           <img
-            src="/effects/christmas/real-xmas-tree.webp"
+            src="/effects/christmas/thumb-xmas-tree.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
-            src="/effects/christmas/real-xmas-tree.webp"
+            src="/effects/christmas/thumb-xmas-tree.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
@@ -174,34 +194,43 @@ export function TemplateMiniPreview({
     return (
       <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-[#3B080F] p-3 text-center text-white">
         <img
-          src="/effects/royal-wedding/bg-crimson-ballroom.jpg"
+          src="/effects/royal-wedding/thumb-ballroom.webp"
           alt={name}
+          width={520}
+          height={300}
           loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-rose-950/60 via-rose-950/20 to-rose-950/85" />
         <img
-          src="/effects/forest/real/dove-white-flight.webp"
+          src="/effects/forest/real/thumb-dove.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="relative z-10 mt-5 h-12 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)] transition duration-500 group-hover:scale-105"
         />
-        <div className="relative z-10 mt-1.5 rounded-2xl border border-amber-300/70 bg-[#4A0A12]/75 px-3.5 py-1.5 backdrop-blur-sm">
-          <span className="text-[7px] font-extrabold uppercase tracking-[0.26em] text-amber-300">
+        <div className="relative z-10 mt-1.5 rounded-2xl border border-amber-300/70 bg-[#4A0A12]/85 px-3.5 py-1.5 backdrop-blur-sm">
+          <span className="text-[8px] font-extrabold uppercase tracking-[0.26em] text-amber-200">
             ★ LIMITED LỄ ĐƯỜNG 3D
           </span>
-          <p className="mt-0.5 font-script-wedding text-base leading-none text-amber-200">
+          <p className="mt-0.5 font-script-wedding text-base leading-none text-amber-100">
             {coupleText}
           </p>
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between">
           <img
-            src="/effects/royal-wedding/floral-pillar.webp"
+            src="/effects/royal-wedding/thumb-pillar.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
-            src="/effects/royal-wedding/floral-pillar.webp"
+            src="/effects/royal-wedding/thumb-pillar.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
@@ -221,18 +250,18 @@ export function TemplateMiniPreview({
             className="h-20 w-20 shrink-0 rounded-lg object-cover shadow-lg transition duration-500 group-hover:scale-105"
           />
           <div className="min-w-0 text-left">
-            <span className="text-[8px] font-bold uppercase tracking-widest text-[#1DB954]">
+            <span className="text-[8px] font-bold uppercase tracking-widest text-[#1ED760]">
               SPOTIFY • FOREVER MIX
             </span>
             <p className="truncate font-serif-luxury text-sm font-bold text-white">{coupleText}</p>
-            <p className="text-[9px] text-zinc-400">Playlist Tình Yêu • {dateFull}</p>
+            <p className="text-[9px] text-zinc-300">Playlist Tình Yêu • {dateFull}</p>
           </div>
         </div>
         <div className="space-y-1.5">
           <div className="h-1 w-full overflow-hidden rounded-full bg-zinc-700">
-            <div className="h-full w-2/3 rounded-full bg-[#1DB954]" />
+            <div className="h-full w-2/3 rounded-full bg-[#1ED760]" />
           </div>
-          <div className="flex items-center justify-between text-[9px] text-zinc-400">
+          <div className="flex items-center justify-between text-[9px] text-zinc-300">
             <span>01:42</span>
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#1DB954] text-[10px] font-bold text-black">
               ▶

@@ -18,6 +18,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Accessible keyboard focus indicator (WCAG 2.1 AA) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #8B1E24;
+  outline-offset: 2px;
+}
+
 .font-serif-luxury {
   font-family: var(--wedding-heading-font, var(--font-playfair)), "Playfair Display", Georgia, serif;
 }
