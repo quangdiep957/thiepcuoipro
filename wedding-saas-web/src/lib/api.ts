@@ -12,7 +12,7 @@ const DEFAULT_API_URL =
 
 const DEFAULT_SITE_URL =
   process.env.NODE_ENV === 'production'
-    ? 'https://thiepcuoipro-web.onrender.com'
+    ? 'https://thiepcuoipro.vercel.app'
     : 'http://localhost:3000';
 
 export const API_URL = normalizeUrl(process.env.NEXT_PUBLIC_API_URL, DEFAULT_API_URL);

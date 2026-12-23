@@ -203,6 +203,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: {
+      canonical: `/${slug}`,
+    },
     robots: isDemo ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       title,

@@ -70,6 +70,13 @@ export function ScrollExperience({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [effectMenuOpen, setEffectMenuOpen] = useState(false);
+  const [ambientReady, setAmbientReady] = useState(previewMode);
+
+  useEffect(() => {
+    if (previewMode) return;
+    const t = window.setTimeout(() => setAmbientReady(true), 2200);
+    return () => window.clearTimeout(t);
+  }, [previewMode]);
 
   const initialResolved =
     effectType && effectType !== 'auto'
@@ -213,7 +220,7 @@ export function ScrollExperience({
       )}
 
       {/* Rich Falling Ambient Effect (skip duplicate layer on Limited 3D templates unless user explicitly chose one) */}
-      {shouldRenderAmbientOverlay && (
+      {ambientReady && shouldRenderAmbientOverlay && (
         <AmbientEffectsOverlay effect={activeEffect} contained={previewMode} />
       )}
 

@@ -295,11 +295,11 @@ export default function BrandLandingPage() {
       ================================================================== */}
       <section className="relative overflow-hidden border-b border-stone-200/80 bg-gradient-to-b from-[#fffaf6] via-[#faf7f5] to-[#f2e8e1] px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:py-20">
         <div
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#8B1E24]/8 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-amber-300/20 blur-3xl"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 92% 8%, rgba(139,30,36,0.08) 0%, transparent 42%), radial-gradient(circle at 6% 92%, rgba(252,211,77,0.18) 0%, transparent 38%)',
+          }}
           aria-hidden="true"
         />
 
@@ -370,7 +370,7 @@ export default function BrandLandingPage() {
                 <div className="mx-auto h-4 w-24 rounded-full bg-stone-900" />
                 <div className="mt-4 overflow-hidden rounded-t-[7rem] rounded-b-2xl border-2 border-[#D4AF37]/60">
                   <img
-                    src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&fm=webp&q=80"
+                    src="/effects/hero-couple.webp"
                     alt="Thiệp cưới online ThiepCuoiPro"
                     width={300}
                     height={375}
@@ -450,7 +450,7 @@ export default function BrandLandingPage() {
       {/* =================================================================
           3. BRAND STORY & FOUNDER SECTION (BÙI QUANG ĐIỆP)
       ================================================================== */}
-      <section id="ve-chung-toi" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="ve-chung-toi" className="cv-auto mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 rounded-[2.2rem] border border-stone-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:p-12">
           <div className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl bg-[#5A1116] p-6 text-white shadow-xl">
@@ -548,7 +548,7 @@ export default function BrandLandingPage() {
       {/* =================================================================
           4. 6 SIGNATURE STYLE COLLECTIONS TEASER (LINKS TO /templates)
       ================================================================== */}
-      <section className="border-y border-stone-200/80 bg-white px-4 py-16 sm:px-6 lg:px-8">
+      <section className="cv-auto border-y border-stone-200/80 bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
@@ -754,7 +754,7 @@ export default function BrandLandingPage() {
       {/* =================================================================
           5. 4-STEP JOURNEY & CORE FEATURES
       ================================================================== */}
-      <section id="tinh-nang" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="tinh-nang" className="cv-auto mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B1E24]">
             Quy Trình Siêu Đơn Giản
@@ -813,7 +813,7 @@ export default function BrandLandingPage() {
       ================================================================== */}
       <section
         id="feedback"
-        className="border-y border-stone-200/80 bg-gradient-to-b from-[#fffaf6] to-[#f4ebe4] px-4 py-16 sm:px-6 lg:px-8"
+        className="cv-auto border-y border-stone-200/80 bg-gradient-to-b from-[#fffaf6] to-[#f4ebe4] px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -890,7 +890,7 @@ export default function BrandLandingPage() {
       {/* =================================================================
           7. PRICING SECTION (#bang-gia)
       ================================================================== */}
-      <section id="bang-gia" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section id="bang-gia" className="cv-auto mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B1E24]">
             Bảng Giá Minh Bạch
@@ -956,7 +956,7 @@ export default function BrandLandingPage() {
       ================================================================== */}
       <section
         id="lien-he"
-        className="border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 lg:px-8"
+        className="cv-auto border-t border-stone-200/80 bg-white px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 rounded-[2.2rem] border border-stone-200 bg-gradient-to-br from-[#faf7f5] via-white to-rose-50/40 p-6 shadow-md sm:p-10 lg:grid-cols-12">
@@ -1068,7 +1068,7 @@ export default function BrandLandingPage() {
       {/* =================================================================
           9. FAQ SECTION (SEO RICH SNIPPETS)
       ================================================================== */}
-      <section id="faq" className="border-t border-stone-200/80 bg-[#faf7f5] px-4 py-16 sm:px-6 lg:px-8">
+      <section id="faq" className="cv-auto border-t border-stone-200/80 bg-[#faf7f5] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#8B1E24]">

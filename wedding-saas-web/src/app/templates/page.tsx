@@ -36,7 +36,7 @@ const TIERS = [
   { key: 'pro', label: 'Pro' },
 ];
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = 12;
 
 export default function TemplatesPage() {
   const router = useRouter();

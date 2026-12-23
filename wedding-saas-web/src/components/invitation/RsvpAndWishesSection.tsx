@@ -120,42 +120,54 @@ export function RsvpAndWishesSection({
           ) : (
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                <label
+                  htmlFor="rsvp-guest-name"
+                  className="block text-xs font-semibold uppercase tracking-wider text-stone-700"
+                >
                   Tên của bạn *
                 </label>
                 <input
+                  id="rsvp-guest-name"
                   type="text"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="Ví dụ: Anh Hoàng Nam"
-                  className="mt-1.5 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500"
                   required
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                  <label
+                    htmlFor="rsvp-phone"
+                    className="block text-xs font-semibold uppercase tracking-wider text-stone-700"
+                  >
                     Số điện thoại
                   </label>
                   <input
+                    id="rsvp-phone"
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="Không bắt buộc"
-                    className="mt-1.5 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500 focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                  <label
+                    htmlFor="rsvp-guest-count"
+                    className="block text-xs font-semibold uppercase tracking-wider text-stone-700"
+                  >
                     Số người đi cùng
                   </label>
                   <select
+                    id="rsvp-guest-count"
                     value={guestCount}
                     onChange={(e) => setGuestCount(Number(e.target.value))}
                     disabled={attendStatus === 'no'}
-                    className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500 focus:outline-none disabled:opacity-50"
+                    className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500 disabled:opacity-50"
                   >
                     {[1, 2, 3, 4, 5, 6].map((n) => (
                       <option key={n} value={n}>
@@ -166,10 +178,10 @@ export function RsvpAndWishesSection({
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+              <fieldset>
+                <legend className="block text-xs font-semibold uppercase tracking-wider text-stone-700">
                   Bạn sẽ tham dự chứ?
-                </label>
+                </legend>
                 <div className="mt-1.5 grid grid-cols-3 gap-2">
                   {[
                     { value: 'yes', label: 'Sẽ tham dự' },
@@ -179,6 +191,7 @@ export function RsvpAndWishesSection({
                     <button
                       key={opt.value}
                       type="button"
+                      aria-pressed={attendStatus === opt.value}
                       onClick={() => setAttendStatus(opt.value as 'yes' | 'maybe' | 'no')}
                       className={`rounded-xl border px-3 py-2 text-xs font-semibold transition ${
                         attendStatus === opt.value
@@ -191,18 +204,22 @@ export function RsvpAndWishesSection({
                     </button>
                   ))}
                 </div>
-              </div>
+              </fieldset>
 
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-stone-600">
+                <label
+                  htmlFor="rsvp-wish-message"
+                  className="block text-xs font-semibold uppercase tracking-wider text-stone-700"
+                >
                   Lời chúc phúc
                 </label>
                 <textarea
+                  id="rsvp-wish-message"
                   rows={3}
                   value={wishMessage}
                   onChange={(e) => setWishMessage(e.target.value)}
                   placeholder="Gửi lời chúc trăm năm hạnh phúc tới đôi uyên ương..."
-                  className="mt-1.5 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm text-stone-900 focus:border-stone-500"
                 />
               </div>
 

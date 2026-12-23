@@ -49,6 +49,16 @@ export const STYLE_FILTER_LABELS: Array<{ key: 'all' | VisualStyleGroup; label: 
   { key: 'concept-special', label: 'Concept Độc Lạ' },
 ];
 
+function optimizeCardThumb(url: string): string {
+  if (!url) return '';
+  if (url.includes('images.unsplash.com')) {
+    const cleaned = url.replace(/[?&]w=\d+/g, '').replace(/[?&]q=\d+/g, '');
+    const sep = cleaned.includes('?') ? '&' : '?';
+    return `${cleaned}${sep}w=420&fm=webp&q=75`;
+  }
+  return url;
+}
+
 /**
  * Renders 25+ visually distinct miniature wedding invitation banners so
  * every template card in /templates and Landing Page looks unmistakably
@@ -67,9 +77,9 @@ export function TemplateMiniPreview({
 }) {
   const master = TEMPLATE_BY_CODE[code];
   const resolvedTheme = theme || master?.theme;
-  const img = thumbnailUrl || master?.thumbnailUrl || '';
-  const img2 = master?.secondaryThumbUrl || img;
-  const img3 = master?.tertiaryThumbUrl || img;
+  const img = optimizeCardThumb(thumbnailUrl || master?.thumbnailUrl || '');
+  const img2 = optimizeCardThumb(master?.secondaryThumbUrl || img);
+  const img3 = optimizeCardThumb(master?.tertiaryThumbUrl || img);
   const coupleText = master
     ? `${master.demoPersona.groomShort} & ${master.demoPersona.brideShort}`
     : 'Minh Tuấn & Thu Hà';
@@ -101,13 +111,17 @@ export function TemplateMiniPreview({
         <img
           src="/effects/forest/real/thumb-butterfly.webp"
           alt=""
+          width={40}
+          height={28}
           loading="lazy"
           decoding="async"
-          className="butterfly-wing-3d absolute left-4 top-9 h-7 w-auto drop-shadow"
+          className="absolute left-4 top-9 h-7 w-auto drop-shadow"
         />
         <img
           src="/effects/forest/real/thumb-dove.webp"
           alt=""
+          width={48}
+          height={36}
           loading="lazy"
           decoding="async"
           className="absolute right-4 top-8 h-9 w-auto drop-shadow"
@@ -124,16 +138,20 @@ export function TemplateMiniPreview({
           <img
             src="/effects/forest/real/thumb-tree-emerald.webp"
             alt=""
+            width={80}
+            height={80}
             loading="lazy"
             decoding="async"
-            className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
+            className="-ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
             src="/effects/forest/real/thumb-tree.webp"
             alt=""
+            width={80}
+            height={80}
             loading="lazy"
             decoding="async"
-            className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
+            className="-mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
       </div>
@@ -157,6 +175,8 @@ export function TemplateMiniPreview({
         <img
           src="/effects/christmas/thumb-santa.webp"
           alt=""
+          width={140}
+          height={56}
           loading="lazy"
           decoding="async"
           className="relative z-10 mt-5 h-14 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)] transition duration-500 group-hover:scale-105"
@@ -173,16 +193,20 @@ export function TemplateMiniPreview({
           <img
             src="/effects/christmas/thumb-xmas-tree.webp"
             alt=""
+            width={64}
+            height={80}
             loading="lazy"
             decoding="async"
-            className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
+            className="-ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
             src="/effects/christmas/thumb-xmas-tree.webp"
             alt=""
+            width={64}
+            height={80}
             loading="lazy"
             decoding="async"
-            className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
+            className="-mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
       </div>
@@ -206,6 +230,8 @@ export function TemplateMiniPreview({
         <img
           src="/effects/forest/real/thumb-dove.webp"
           alt=""
+          width={64}
+          height={48}
           loading="lazy"
           decoding="async"
           className="relative z-10 mt-5 h-12 w-auto drop-shadow-[0_8px_14px_rgba(0,0,0,0.75)] transition duration-500 group-hover:scale-105"
@@ -222,16 +248,20 @@ export function TemplateMiniPreview({
           <img
             src="/effects/royal-wedding/thumb-pillar.webp"
             alt=""
+            width={64}
+            height={80}
             loading="lazy"
             decoding="async"
-            className="forest-tree-sway -ml-3 h-20 w-auto drop-shadow-lg"
+            className="-ml-3 h-20 w-auto drop-shadow-lg"
           />
           <img
             src="/effects/royal-wedding/thumb-pillar.webp"
             alt=""
+            width={64}
+            height={80}
             loading="lazy"
             decoding="async"
-            className="forest-tree-sway-alt -mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
+            className="-mr-3 h-20 w-auto -scale-x-100 drop-shadow-lg"
           />
         </div>
       </div>
@@ -246,7 +276,10 @@ export function TemplateMiniPreview({
           <img
             src={img}
             alt={name}
+            width={80}
+            height={80}
             loading="lazy"
+            decoding="async"
             className="h-20 w-20 shrink-0 rounded-lg object-cover shadow-lg transition duration-500 group-hover:scale-105"
           />
           <div className="min-w-0 text-left">
@@ -285,12 +318,12 @@ export function TemplateMiniPreview({
           <div className="flex items-center justify-between px-3.5 py-3">
             <div className="text-left">
               <p className="font-mono text-lg font-black text-[#0F3D66]">SGL</p>
-              <p className="text-[8px] text-stone-400">SINGLE</p>
+              <p className="text-[8px] font-semibold text-stone-600">SINGLE</p>
             </div>
-            <span className="text-sm text-sky-600">── ✈ ──</span>
+            <span className="text-sm text-sky-700">── ✈ ──</span>
             <div className="text-right">
               <p className="font-mono text-lg font-black text-[#0F3D66]">MRD</p>
-              <p className="text-[8px] text-stone-400">MARRIED</p>
+              <p className="text-[8px] font-semibold text-stone-600">MARRIED</p>
             </div>
           </div>
           <div className="flex items-center justify-between border-t border-dashed border-stone-200 bg-stone-50 px-3 py-1.5 text-[9px] font-bold text-stone-700">
@@ -356,7 +389,7 @@ export function TemplateMiniPreview({
           <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-          <span className="ml-1 text-[8px] text-zinc-500">wedding.ts — bash</span>
+          <span className="ml-1 text-[8px] text-zinc-300">wedding.ts — bash</span>
         </div>
         <div className="space-y-1 text-[10px]">
           <p className="text-sky-400">$ git merge --forever</p>
@@ -382,7 +415,7 @@ export function TemplateMiniPreview({
           </div>
           <p className="mt-2 font-serif-luxury text-xs font-bold text-stone-900">{coupleText}</p>
           <p className="mt-0.5 text-[9px] text-teal-700">Liều dùng: Yêu thương 1000mg / trọn đời</p>
-          <p className="mt-1 font-mono text-[8px] text-stone-400">Tái khám: {dateFull}</p>
+          <p className="mt-1 font-mono text-[8px] text-stone-600">Tái khám: {dateFull}</p>
         </div>
       </div>
     );
@@ -404,8 +437,8 @@ export function TemplateMiniPreview({
           <p className="mt-2 text-xs font-bold text-slate-900">
             Task: Về Chung Một Nhà
           </p>
-          <p className="mt-0.5 text-[9px] text-slate-500">Assignee: {coupleText}</p>
-          <p className="mt-1 font-mono text-[8px] text-slate-400">Deadline: {dateFull}</p>
+          <p className="mt-0.5 text-[9px] text-slate-600">Assignee: {coupleText}</p>
+          <p className="mt-1 font-mono text-[8px] text-slate-600">Deadline: {dateFull}</p>
         </div>
       </div>
     );
@@ -423,7 +456,7 @@ export function TemplateMiniPreview({
             <span className="truncate text-[8px] font-bold text-stone-800">wedstagram ✓</span>
           </div>
           <div className="h-24 w-full overflow-hidden">
-            <img src={img} alt={name} loading="lazy" className="h-full w-full object-cover" />
+            <img src={img} alt={name} width={160} height={96} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
           <div className="flex items-center justify-between px-2.5 py-1 text-[9px]">
             <span>❤️ 💬 ✈️</span>
@@ -446,7 +479,7 @@ export function TemplateMiniPreview({
           <span className="flex-1 bg-[#F5F5F4]" />
         </div>
         <div className="relative mt-2 h-24 w-24 overflow-hidden rounded-full border-2 border-[#EAB308] shadow-lg transition duration-500 group-hover:scale-105">
-          <img src={img} alt={name} loading="lazy" className="h-full w-full object-cover" />
+          <img src={img} alt={name} width={96} height={96} loading="lazy" decoding="async" className="h-full w-full object-cover" />
         </div>
         <p className="mt-2 font-script-wedding text-base text-[#FEF08A]">{coupleText}</p>
         <p className="text-[8px] uppercase tracking-[0.28em] text-amber-200/80">NHẬT BÌNH HOÀNG CUNG</p>
@@ -527,7 +560,10 @@ export function TemplateMiniPreview({
               <img
                 src={src}
                 alt={name}
+                width={120}
+                height={180}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
               />
             </div>
@@ -562,7 +598,7 @@ export function TemplateMiniPreview({
               </span>
             </div>
             <div className="h-24 flex-1 overflow-hidden rounded border" style={{ borderColor: secondary }}>
-              <img src={img} alt={name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <img src={img} alt={name} width={140} height={96} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             </div>
           </div>
           <div className="h-2.5 w-full rounded-full shadow" style={{ backgroundColor: heroBg }} />
@@ -694,7 +730,7 @@ export function TemplateMiniPreview({
       >
         <div className="relative z-10 -mb-6 w-36 rounded-t-2xl border border-stone-200 bg-white p-1.5 pb-7 shadow-md transition duration-500 group-hover:-translate-y-1.5">
           <div className="h-24 w-full overflow-hidden rounded-t-xl">
-            <img src={img} alt={name} loading="lazy" className="h-full w-full object-cover" />
+            <img src={img} alt={name} width={144} height={96} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
         </div>
         <div
@@ -764,13 +800,13 @@ export function TemplateMiniPreview({
       >
         <div className="mt-3 flex items-end gap-1.5">
           <div className="h-20 w-12 -rotate-3 overflow-hidden rounded-full border-2 border-white shadow">
-            <img src={img2} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={img2} alt="" width={48} height={80} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
           <div className="h-32 w-24 overflow-hidden rounded-t-full rounded-b-2xl border-[3px] border-white bg-white shadow-xl transition duration-500 group-hover:scale-105">
-            <img src={img} alt={name} loading="lazy" className="h-full w-full object-cover" />
+            <img src={img} alt={name} width={96} height={128} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
           <div className="h-20 w-12 rotate-3 overflow-hidden rounded-full border-2 border-white shadow">
-            <img src={img3} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <img src={img3} alt="" width={48} height={80} loading="lazy" decoding="async" className="h-full w-full object-cover" />
           </div>
         </div>
         <span
@@ -831,7 +867,10 @@ export function TemplateMiniPreview({
           <img
             src={img}
             alt={name}
+            width={200}
+            height={200}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
           />
         </div>

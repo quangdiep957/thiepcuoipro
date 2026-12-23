@@ -32,6 +32,7 @@ interface YTGlobal {
   Player: new (
     el: HTMLElement | string,
     options: {
+      host?: string;
       height?: string | number;
       width?: string | number;
       videoId?: string;
@@ -108,6 +109,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
   const [currentUrl, setCurrentUrl] = useState(() => resolveMusicUrl(musicUrl));
   const [playing, setPlaying] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [ytActivated, setYtActivated] = useState(false);
 
   const ytVideoId = extractYouTubeVideoId(currentUrl);
   currentYtIdRef.current = ytVideoId;
@@ -116,10 +118,11 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
     setCurrentUrl(resolveMusicUrl(musicUrl));
   }, [musicUrl]);
 
-  // Initialize / update YouTube IFrame Player when currentUrl is a YouTube link
+  // Lazy-load YouTube IFrame Player ONLY after user explicitly triggers playback/track selection
+  // (avoids 3rd-party cookies & ~700KB script execution during initial page load)
   useEffect(() => {
-    if (!ytVideoId) {
-      if (ytPlayerRef.current && ytReadyRef.current) {
+    if (!ytActivated || !ytVideoId) {
+      if (ytPlayerRef.current && ytReadyRef.current && !ytVideoId) {
         try {
           ytPlayerRef.current.pauseVideo();
         } catch {
@@ -150,6 +153,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
         if (ytPlayerRef.current) return;
 
         ytPlayerRef.current = new YT.Player(ytHostRef.current, {
+          host: 'https://www.youtube-nocookie.com',
           height: '1',
           width: '1',
           videoId: ytVideoId,
@@ -201,7 +205,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
     return () => {
       cancelled = true;
     };
-  }, [ytVideoId]);
+  }, [ytActivated, ytVideoId]);
 
   useEffect(() => {
     return () => {
@@ -227,6 +231,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
         setPlaying(true);
       } else {
         pendingYtPlayRef.current = true;
+        setYtActivated(true);
         setPlaying(true);
       }
       return;
@@ -278,6 +283,7 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
         setPlaying(true);
       } else {
         pendingYtPlayRef.current = true;
+        setYtActivated(true);
         setPlaying(true);
       }
       return;

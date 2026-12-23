@@ -17,17 +17,19 @@ export function WeddingMonthCalendar({
   textClass = 'text-stone-800',
   lang = 'vi',
 }: Props) {
-  const date = new Date(dateTime);
-  if (Number.isNaN(date.getTime())) return null;
+  const rawDate = new Date(dateTime);
+  if (Number.isNaN(rawDate.getTime())) return null;
 
-  const year = date.getFullYear();
-  const month = date.getMonth(); // 0-11
-  const weddingDay = date.getDate();
+  // Deterministic Vietnam time (UTC+7) so SSR (UTC) & browser render identical calendar dates
+  const vnDate = new Date(rawDate.getTime() + 7 * 60 * 60 * 1000);
+  const year = vnDate.getUTCFullYear();
+  const month = vnDate.getUTCMonth(); // 0-11
+  const weddingDay = vnDate.getUTCDate();
 
-  const firstDay = new Date(year, month, 1);
+  const firstDay = new Date(Date.UTC(year, month, 1));
   // Monday = 0 ... Sunday = 6
-  const startOffset = (firstDay.getDay() + 6) % 7;
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const startOffset = (firstDay.getUTCDay() + 6) % 7;
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 
   const cells: Array<number | null> = [];
   for (let i = 0; i < startOffset; i++) cells.push(null);

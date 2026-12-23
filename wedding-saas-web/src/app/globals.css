@@ -29,6 +29,12 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* Skip offscreen Style & Layout work for instant FCP/TBT */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
 .font-serif-luxury {
   font-family: var(--wedding-heading-font, var(--font-playfair)), "Playfair Display", Georgia, serif;
 }
