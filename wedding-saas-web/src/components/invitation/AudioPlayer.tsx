@@ -88,8 +88,26 @@ function loadYouTubeIframeApi(): Promise<YTGlobal> {
   return ytApiPromise;
 }
 
+// Replace broken third-party or legacy default YouTube URLs with instant local MP3
+const LEGACY_YOUTUBE_DEFAULTS = new Set([
+  'https://www.youtube.com/watch?v=rIXhXaQ8tiM',
+  'https://www.youtube.com/watch?v=IOe0tNoUGv8',
+  'https://www.youtube.com/watch?v=__kGJZ-kPno',
+  'https://www.youtube.com/watch?v=o_lN37OAJ9U',
+  'https://www.youtube.com/watch?v=XqgyD0yadH0',
+  'https://www.youtube.com/watch?v=ds_U7Ifvsx4',
+  'https://www.youtube.com/watch?v=TKlXc3iywoM',
+  'https://www.youtube.com/watch?v=XO9Gqz32ceE',
+  'https://www.youtube.com/watch?v=FN7ALfpGxiI',
+]);
+
 function resolveMusicUrl(raw?: string) {
-  if (!raw || raw.includes('cdn.pixabay.com') || raw.includes('incompetech.com')) {
+  if (
+    !raw ||
+    raw.includes('cdn.pixabay.com') ||
+    raw.includes('incompetech.com') ||
+    LEGACY_YOUTUBE_DEFAULTS.has(raw.trim())
+  ) {
     return DEFAULT_WEDDING_MUSIC_URL;
   }
   return raw;
@@ -330,16 +348,16 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
         <div className="fixed bottom-20 right-4 z-50 w-72 overflow-hidden rounded-2xl border border-stone-200 bg-white/95 text-stone-900 shadow-2xl backdrop-blur-md">
           <div className="flex items-center justify-between border-b border-stone-100 px-4 py-3">
             <span className="flex items-center gap-1.5 text-xs font-bold text-stone-900">
-              <ListMusic className="h-4 w-4" style={{ color: accentColor }} />
-              Nhạc Cưới Việt Nam
+              <ListMusic className="h-4 w-4" style={{ color: accentColor }} aria-hidden="true" />
+              Nhạc Cưới MP3 Bản Quyền
             </span>
             <button
               type="button"
               onClick={() => setPickerOpen(false)}
-              className="rounded-lg p-1 text-stone-400 hover:bg-stone-100 hover:text-stone-700"
+              className="rounded-lg p-1 text-stone-600 hover:bg-stone-100 hover:text-stone-900"
               aria-label="Đóng danh sách nhạc"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -357,8 +375,8 @@ export const AudioPlayer = forwardRef<AudioPlayerHandle, Props>(function AudioPl
                 >
                   <div className="min-w-0">
                     <p className="truncate text-xs font-bold text-stone-900">{track.title}</p>
-                    <p className="truncate text-[11px] text-stone-500">
-                      {track.artist} • {track.mood}
+                    <p className="truncate text-[11px] text-stone-600">
+                      {track.mood} • {track.license}
                     </p>
                   </div>
                   <span

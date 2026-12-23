@@ -62,6 +62,8 @@ export const metadata: Metadata = {
   description:
     'Nền tảng tạo thiệp cưới online chuẩn xu hướng 2026 với 100 mẫu thiệp & concept độc lạ: phong bì đỏ trầm lịch trái tim, cổ phục Nhật Bình, song ngữ Việt-Anh, Spotify, Báo Hỷ, cá nhân hóa Zalo, RSVP xuất Excel & VietQR.',
   keywords: [
+    'thiệp hỷ',
+    'thiệp hỷ online',
     'tạo thiệp cưới online',
     'thiệp cưới online',
     'thiệp cưới điện tử',
@@ -70,7 +72,7 @@ export const metadata: Metadata = {
     'thiệp cưới dấu sáp online',
     'thiệp cưới gửi zalo hiện tên khách',
     'thiệp cưới có mã qr mừng cưới',
-    'thiepcuoipro',
+    'thiephy',
   ],
   authors: [{ name: BRAND_NAME, url: SITE_URL }],
   creator: BRAND_NAME,

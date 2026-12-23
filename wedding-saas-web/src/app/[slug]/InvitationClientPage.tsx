@@ -14,7 +14,7 @@ export function InvitationClientPage({ payload }: { payload: PublicWeddingRespon
             Thiệp cưới đã hết hạn lưu trữ
           </h1>
           <p className="mt-2 text-sm text-stone-600">
-            Chủ thiệp có thể đăng nhập vào ThiepCuoiPro để gia hạn gói lưu trữ bất cứ lúc nào.
+            Chủ thiệp có thể đăng nhập vào Thiệp Hỷ để gia hạn gói lưu trữ bất cứ lúc nào.
           </p>
         </div>
       </div>

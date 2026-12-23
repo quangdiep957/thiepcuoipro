@@ -529,7 +529,7 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                     Đường dẫn thiệp cưới (Slug)
                   </label>
                   <div className="mt-1.5 flex items-center rounded-xl border border-stone-300 bg-stone-50 px-3">
-                    <span className="text-xs text-stone-400">thiepcuoipro.vn/</span>
+                    <span className="text-xs text-stone-500">thiephy.vn/</span>
                     <input
                       type="text"
                       value={slug}
@@ -1446,12 +1446,12 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
                 <div className="space-y-3">
                   <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-stone-600">
                     <Music2 className="h-4 w-4 text-[#8B1E24]" />
-                    Thư viện nhạc đám cưới Việt Nam (bấm nghe thử &amp; chọn 1 chạm)
+                    Thư viện nhạc cưới MP3 bản quyền (phát tức thì 1 chạm)
                   </label>
                   {previewAudioUrl && extractYouTubeVideoId(previewAudioUrl) && (
                     <iframe
                       key={previewAudioUrl}
-                      src={`https://www.youtube.com/embed/${extractYouTubeVideoId(
+                      src={`https://www.youtube-nocookie.com/embed/${extractYouTubeVideoId(
                         previewAudioUrl
                       )}?autoplay=1&loop=1&playlist=${extractYouTubeVideoId(
                         previewAudioUrl

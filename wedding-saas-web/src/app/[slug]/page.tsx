@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { API_URL, BRAND_NAME } from '@/lib/api';
-import { DEFAULT_WEDDING_MUSIC_URL } from '@/lib/musicLibrary';
+import { resolveDefaultMusicForTemplate } from '@/lib/musicLibrary';
 import {
   TEMPLATE_BY_PREVIEW_SLUG,
   VERIFIED_WEDDING_PHOTOS,
@@ -83,7 +83,7 @@ function buildDemoFallback(slug: string, guestCode?: string): PublicWeddingRespo
         media: {
           coverImage: tpl.thumbnailUrl,
           gallery: demoGallery,
-          musicUrl: DEFAULT_WEDDING_MUSIC_URL,
+          musicUrl: resolveDefaultMusicForTemplate(tpl.code),
         },
         content: {
           greetingTitle: 'Trân trọng kính mời',
@@ -159,6 +159,10 @@ async function fetchPublicWedding(slug: string, guestCode?: string): Promise<Pub
                   ...liveData.media,
                   coverImage: liveData.media.coverImage || demoOverride.wedding.weddingData.media.coverImage,
                   gallery: isSeedGallery ? demoOverride.wedding.weddingData.media.gallery : liveData.media.gallery,
+                  musicUrl:
+                    !liveData.media.musicUrl || liveData.media.musicUrl.includes('youtube.com/watch?v=rIXhXaQ8tiM')
+                      ? demoOverride.wedding.weddingData.media.musicUrl
+                      : liveData.media.musicUrl,
                 },
               },
             },

@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Heart, MessageCircle, PhoneCall } from 'lucide-react';
+import { MessageCircle, PhoneCall } from 'lucide-react';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_DOMAIN, BRAND_NAME } from '@/lib/api';
 import { SiteAmbientControl } from '@/components/effects/AmbientEffectsOverlay';
 
@@ -13,12 +14,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#8B1E24] text-white">
-                <Heart className="h-4 w-4 fill-current" aria-hidden="true" />
-              </span>
-              <span className="font-serif-luxury text-lg font-bold text-white">{BRAND_NAME}</span>
-            </div>
+            <BrandLogo variant="dark" size="md" />
             <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-300">
               Thương hiệu thiệp cưới online hàng đầu 2026 với 100 mẫu thiết kế độc bản, 8 hiệu ứng
               Album 3D/Lật sách, cá nhân hóa tên khách mời Zalo, RSVP xuất Excel và hộp mừng cưới

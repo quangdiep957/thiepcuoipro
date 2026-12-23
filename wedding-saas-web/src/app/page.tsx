@@ -123,7 +123,7 @@ const FEEDBACKS = [
     rating: 5,
     templateUsed: 'Cổ Phục Nhật Bình',
     comment:
-      'Tụi mình chụp ảnh cưới áo Nhật Bình nên tìm mãi mới thấy bên ThiepCuoiPro có mẫu chuẩn dải Ngũ Sắc Huế. Bố mẹ hai bên xem trên điện thoại chữ to rõ, có đủ ngày âm lịch nên rất hài lòng.',
+      'Tụi mình chụp ảnh cưới áo Nhật Bình nên tìm mãi mới thấy bên Thiệp Hỷ có mẫu chuẩn dải Ngũ Sắc Huế. Bố mẹ hai bên xem trên điện thoại chữ to rõ, có đủ ngày âm lịch nên rất hài lòng.',
     avatar:
       'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=120&fm=webp&q=75',
   },
@@ -371,7 +371,7 @@ export default function BrandLandingPage() {
                 <div className="mt-4 overflow-hidden rounded-t-[7rem] rounded-b-2xl border-2 border-[#D4AF37]/60">
                   <img
                     src="/effects/hero-couple.webp"
-                    alt="Thiệp cưới online ThiepCuoiPro"
+                    alt="Thiệp cưới online Thiệp Hỷ"
                     width={300}
                     height={375}
                     fetchPriority="high"

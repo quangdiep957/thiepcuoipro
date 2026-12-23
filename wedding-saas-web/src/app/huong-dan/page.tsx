@@ -36,7 +36,7 @@ const STEPS = [
     step: 'Bước 3',
     title: 'Thêm danh sách khách mời & copy lời mời Zalo cá nhân hóa (?g=)',
     content:
-      'Dán danh sách khách mời để hệ thống tự sinh link riêng (ví dụ: thiepcuoipro.vn/minh-tuan-thu-ha?g=anh-hoang-nam). Khi gửi qua Zalo hoặc Messenger, ảnh bìa cùng tiêu đề sẽ hiện sắc nét và trang thiệp chào đích danh từng vị khách.',
+      'Dán danh sách khách mời để hệ thống tự sinh link riêng (ví dụ: thiephy.vn/minh-tuan-thu-ha?g=anh-hoang-nam). Khi gửi qua Zalo hoặc Messenger, ảnh bìa cùng tiêu đề sẽ hiện sắc nét và trang thiệp chào đích danh từng vị khách.',
   },
   {
     step: 'Bước 4',
@@ -52,7 +52,7 @@ export default function GuidePage() {
     '@type': 'HowTo',
     name: 'Cách tạo thiệp cưới online đẹp & gửi Zalo cá nhân hóa năm 2026',
     description:
-      '4 bước đơn giản tạo website thiệp cưới online có nhạc nền, VietQR mừng cưới và quản lý RSVP xuất Excel tại ThiepCuoiPro.',
+      '4 bước đơn giản tạo website thiệp cưới online có nhạc nền MP3 bản quyền, VietQR mừng cưới và quản lý RSVP xuất Excel tại Thiệp Hỷ.',
     totalTime: 'PT3M',
     step: STEPS.map((s, idx) => ({
       '@type': 'HowToStep',

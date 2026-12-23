@@ -35,7 +35,7 @@ const PLANS = [
     price: 199000,
     duration: 'Lưu trữ 6 tháng',
     features: [
-      'Gỡ hoàn toàn watermark ThiepCuoiPro',
+      'Gỡ hoàn toàn watermark Thiệp Hỷ',
       'Mở khóa mẫu phổ thông & cổ điển',
       'Form RSVP, Sổ lời chúc & xuất file Excel',
       'Hộp mừng cưới VietQR cho Cô Dâu & Chú Rể',

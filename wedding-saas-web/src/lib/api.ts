@@ -20,10 +20,10 @@ export const API_URL = normalizeUrl(process.env.NEXT_PUBLIC_API_URL, DEFAULT_API
 export const SITE_URL = normalizeUrl(process.env.NEXT_PUBLIC_SITE_URL, DEFAULT_SITE_URL);
 
 export const BRAND_NAME =
-  process.env.NEXT_PUBLIC_BRAND_NAME || 'ThiepCuoiPro';
+  process.env.NEXT_PUBLIC_BRAND_NAME || 'Thiệp Hỷ';
 
 export const BRAND_DOMAIN =
-  process.env.NEXT_PUBLIC_BRAND_DOMAIN || 'thiepcuoipro.vn';
+  process.env.NEXT_PUBLIC_BRAND_DOMAIN || 'thiephy.vn';
 
 const TOKEN_KEY = 'thiepcuoipro_token';
 

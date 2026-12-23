@@ -506,12 +506,12 @@ export const TEMPLATE_SEO_CATALOG: TemplateSeoMeta[] = [
 
 export const HOME_FAQS = [
   {
-    q: 'Tạo thiệp cưới online tại ThiepCuoiPro có miễn phí không?',
-    a: 'Có. Bạn hoàn toàn được tạo tài khoản miễn phí, dùng thử toàn bộ 100 mẫu thiệp cưới & concept độc lạ 2026, xem trước live trên khung điện thoại và chia sẻ link nháp. Khi ưng ý mới cần thanh toán 1 lần (từ 199.000đ) để gỡ watermark và mở khóa đầy đủ tính năng.',
+    q: 'Tạo thiệp cưới online tại Thiệp Hỷ có miễn phí không?',
+    a: 'Có. Bạn hoàn toàn được tạo tài khoản miễn phí, dùng thử toàn bộ 100+ mẫu thiệp cưới & concept độc lạ 2026, xem trước live trên khung điện thoại và chia sẻ link nháp. Khi ưng ý mới cần thanh toán 1 lần (từ 199.000đ) để gỡ watermark và mở khóa đầy đủ tính năng.',
   },
   {
     q: 'Gửi link thiệp cưới online qua Zalo, Messenger có hiện tên từng khách mời không?',
-    a: 'Có! ThiepCuoiPro hỗ trợ tạo danh sách khách mời cá nhân hóa theo mã ?g=ten-khach và nút copy sẵn lời mời gửi Zalo. Khi mỗi vị khách bấm vào link của riêng mình, tên của họ sẽ hiện trang trọng ngay trên bìa thiệp và cả ảnh preview chia sẻ.',
+    a: 'Có! Thiệp Hỷ hỗ trợ tạo danh sách khách mời cá nhân hóa theo mã ?g=ten-khach và nút copy sẵn lời mời gửi Zalo. Khi mỗi vị khách bấm vào link của riêng mình, tên của họ sẽ hiện trang trọng ngay trên bìa thiệp và cả ảnh preview chia sẻ.',
   },
   {
     q: 'Thiệp cưới online có phát nhạc nền trên iPhone và Zalo WebView không?',

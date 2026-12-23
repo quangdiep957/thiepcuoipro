@@ -14,15 +14,58 @@ export default function AppleIcon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          borderRadius: '40px',
-          background: 'linear-gradient(135deg, #A6212A 0%, #6B1117 100%)',
-          border: '6px solid #E5C484',
-          color: '#F7DF9C',
-          fontSize: '96px',
-          fontWeight: 700,
+          borderRadius: '42px',
+          background: 'radial-gradient(circle at 35% 28%, #C82834 0%, #8F1620 55%, #4F0910 100%)',
+          border: '6px solid #EBC66E',
+          position: 'relative',
         }}
       >
-        ♥
+        <div
+          style={{
+            width: '142px',
+            height: '142px',
+            borderRadius: '999px',
+            border: '2.5px solid rgba(244,211,125,0.85)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            background: 'rgba(79,9,16,0.45)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div
+              style={{
+                width: '58px',
+                height: '58px',
+                borderRadius: '999px',
+                border: '8px solid #F4D37D',
+                marginRight: '-18px',
+              }}
+            />
+            <div
+              style={{
+                width: '58px',
+                height: '58px',
+                borderRadius: '999px',
+                border: '8px solid #FFF2BE',
+                marginLeft: '-18px',
+              }}
+            />
+          </div>
+          <div
+            style={{
+              marginTop: '6px',
+              fontSize: '18px',
+              fontWeight: 800,
+              letterSpacing: '0.18em',
+              color: '#FCE3A1',
+              fontFamily: 'serif',
+            }}
+          >
+            THIỆP HỶ
+          </div>
+        </div>
       </div>
     ),
     { ...size }
