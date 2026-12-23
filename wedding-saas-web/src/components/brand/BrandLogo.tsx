@@ -176,19 +176,26 @@ interface BrandLogoProps {
   variant?: 'light' | 'dark';
   size?: 'sm' | 'md' | 'lg';
   showDomain?: boolean;
+  compact?: boolean;
 }
 
 export function BrandLogo({
   variant = 'light',
   size = 'md',
   showDomain = true,
+  compact = false,
 }: BrandLogoProps) {
-  const iconSize = size === 'sm' ? 36 : size === 'lg' ? 50 : 42;
-  const titleSize =
-    size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-[22px]';
+  const iconSize = compact ? 38 : size === 'sm' ? 36 : size === 'lg' ? 50 : 42;
+  const titleSize = compact
+    ? 'text-lg sm:text-xl'
+    : size === 'sm'
+    ? 'text-lg'
+    : size === 'lg'
+    ? 'text-2xl'
+    : 'text-[22px]';
 
   return (
-    <span className="inline-flex items-center gap-2.5 group">
+    <span className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap group">
       <BrandLogoMark
         size={iconSize}
         className="shrink-0 drop-shadow-[0_3px_8px_rgba(125,18,26,0.32)] transition duration-300 group-hover:scale-105"
@@ -203,7 +210,7 @@ export function BrandLogo({
             {BRAND_NAME}
           </span>
           <span
-            className={`rounded-full px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest ${
+            className={`rounded-full px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${
               variant === 'dark'
                 ? 'border border-amber-300/40 bg-amber-400/15 text-amber-200'
                 : 'border border-amber-500/35 bg-amber-50 text-[#8B1E24]'
@@ -214,11 +221,11 @@ export function BrandLogo({
         </span>
         {showDomain && (
           <span
-            className={`mt-1 block text-[10px] font-semibold uppercase tracking-[0.22em] ${
+            className={`mt-1 block text-[9px] font-semibold uppercase tracking-[0.16em] ${
               variant === 'dark' ? 'text-amber-200/85' : 'text-stone-600'
             }`}
           >
-            Thiệp Cưới Online • {BRAND_DOMAIN}
+            {compact ? 'Thiệp Cưới Online' : `Thiệp Cưới Online • ${BRAND_DOMAIN}`}
           </span>
         )}
       </span>

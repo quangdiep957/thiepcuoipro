@@ -14,7 +14,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   const navLinks = [
-    { href: '/templates', label: 'Kho 100 Mẫu' },
+    { href: '/templates', label: 'Kho Mẫu' },
     { href: '/#ve-chung-toi', label: 'Thương Hiệu' },
     { href: '/#feedback', label: 'Feedback' },
     { href: '/#bang-gia', label: 'Bảng Giá' },
@@ -28,20 +28,20 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#faf7f5]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Thiệp Hỷ — Trang chủ">
-          <BrandLogo variant="light" size="md" />
+    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#faf7f5]/95 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" aria-label="Thiệp Hỷ — Trang chủ" className="shrink-0">
+          <BrandLogo variant="light" compact />
         </Link>
 
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Điều hướng chính" className="hidden items-center gap-5 xl:gap-6 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium transition ${
+              className={`whitespace-nowrap text-[13px] xl:text-sm font-medium transition ${
                 pathname === link.href
-                  ? 'text-[#8B1E24]'
+                  ? 'font-semibold text-[#8B1E24]'
                   : 'text-stone-700 hover:text-stone-950'
               }`}
             >
@@ -50,12 +50,12 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           <a
             href="tel:0911067145"
-            className="hidden items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-[#8B1E24] shadow-2xs hover:bg-rose-50 transition xl:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-[#8B1E24] shadow-2xs hover:bg-rose-50 transition xl:inline-flex"
           >
-            <PhoneCall className="h-3.5 w-3.5" />
+            <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             0911 067 145
           </a>
           {user ? (
@@ -63,17 +63,17 @@ export function Navbar() {
               {user.role === 'admin' && (
                 <Link
                   href="/admin"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition"
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition"
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Admin
                 </Link>
               )}
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-800 transition"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-stone-900 px-4 py-2 text-xs xl:text-sm font-medium text-white hover:bg-stone-800 transition"
               >
-                <LayoutDashboard className="h-4 w-4" />
+                <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Thiệp của tôi
               </Link>
               <button
@@ -90,15 +90,15 @@ export function Navbar() {
             <>
               <Link
                 href="/login"
-                className="rounded-full px-4 py-2 text-sm font-medium text-stone-700 hover:text-stone-950 transition"
+                className="whitespace-nowrap rounded-full px-3 py-2 text-[13px] xl:text-sm font-medium text-stone-700 hover:text-stone-950 transition"
               >
                 Đăng nhập
               </Link>
               <Link
                 href="/login?mode=register"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#8B1E24] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#70161b] transition"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#8B1E24] px-4 py-2 text-[13px] xl:px-5 xl:py-2.5 xl:text-sm font-semibold text-white shadow-sm hover:bg-[#70161b] transition"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 Tạo thiệp miễn phí
               </Link>
             </>
@@ -108,7 +108,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-stone-800 md:hidden"
+          className="rounded-lg p-2 text-stone-800 lg:hidden"
           aria-label={open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
           aria-expanded={open}
         >
@@ -117,8 +117,8 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="border-t border-stone-200 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
+        <div className="border-t border-stone-200 bg-white px-4 py-4 lg:hidden">
+          <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -129,7 +129,14 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <hr className="border-stone-100" />
+            <a
+              href="tel:0911067145"
+              className="mt-1 inline-flex items-center gap-2 rounded-lg bg-rose-50 px-3 py-2 text-sm font-bold text-[#8B1E24]"
+            >
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              Hotline / Zalo: 0911 067 145
+            </a>
+            <hr className="my-1 border-stone-100" />
             {user ? (
               <>
                 <Link
