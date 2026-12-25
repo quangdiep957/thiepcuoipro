@@ -4,8 +4,11 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
+  AlertCircle,
   CalendarPlus,
+  Check,
   CheckCircle2,
+  Clock,
   CreditCard,
   ExternalLink,
   Heart,
@@ -18,6 +21,7 @@ import {
   Unlock,
   Upload,
   Users,
+  X,
   XCircle,
 } from 'lucide-react';
 import { Navbar } from '@/components/layout/Navbar';
@@ -62,6 +66,9 @@ export default function AdminPage() {
   const [templateSearch, setTemplateSearch] = useState('');
   const [uploadingTplId, setUploadingTplId] = useState<number | null>(null);
   const [busyWeddingId, setBusyWeddingId] = useState<number | null>(null);
+  const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(
+    null
+  );
 
   const loadAll = async () => {
     const [sRes, oRes, wRes, tRes] = await Promise.all([
@@ -83,29 +90,59 @@ export default function AdminPage() {
     }
     if (!user || user.role !== 'admin') return;
 
-    loadAll().finally(() => setLoading(false));
+    loadAll()
+      .catch((err) =>
+        setFeedback({
+          type: 'error',
+          text: err instanceof Error ? err.message : 'Không tải được dữ liệu quản trị.',
+        })
+      )
+      .finally(() => setLoading(false));
   }, [authLoading, user, router]);
 
   const approveOrder = async (id: number) => {
-    await apiFetch(`/api/admin/orders/${id}/approve`, { method: 'POST' });
-    await loadAll();
+    setFeedback(null);
+    try {
+      await apiFetch(`/api/admin/orders/${id}/approve`, { method: 'POST' });
+      await loadAll();
+      setFeedback({ type: 'success', text: 'Đã duyệt đơn thanh toán thành công.' });
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Duyệt đơn thất bại.',
+      });
+    }
   };
 
   const cancelOrder = async (id: number) => {
-    await apiFetch(`/api/admin/orders/${id}/cancel`, { method: 'POST' });
-    await loadAll();
+    setFeedback(null);
+    try {
+      await apiFetch(`/api/admin/orders/${id}/cancel`, { method: 'POST' });
+      await loadAll();
+      setFeedback({ type: 'success', text: 'Đã hủy đơn thanh toán.' });
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Hủy đơn thất bại.',
+      });
+    }
   };
 
   const updateWeddingAdmin = async (id: number, payload: Record<string, unknown>) => {
     setBusyWeddingId(id);
+    setFeedback(null);
     try {
       await apiFetch(`/api/admin/weddings/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(payload),
       });
       await loadAll();
+      setFeedback({ type: 'success', text: 'Đã cập nhật thông tin thiệp.' });
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Cập nhật thiệp thất bại');
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Cập nhật thiệp thất bại.',
+      });
     } finally {
       setBusyWeddingId(null);
     }
@@ -120,24 +157,41 @@ export default function AdminPage() {
   };
 
   const toggleTemplate = async (tpl: TemplateItem) => {
-    await apiFetch(`/api/admin/templates/${tpl.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ isActive: !tpl.isActive }),
-    });
-    await loadAll();
+    setFeedback(null);
+    try {
+      await apiFetch(`/api/admin/templates/${tpl.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ isActive: !tpl.isActive }),
+      });
+      await loadAll();
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Cập nhật trạng thái mẫu thất bại.',
+      });
+    }
   };
 
   const changeTemplateTier = async (tpl: TemplateItem, tier: string) => {
-    await apiFetch(`/api/admin/templates/${tpl.id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ tier }),
-    });
-    await loadAll();
+    setFeedback(null);
+    try {
+      await apiFetch(`/api/admin/templates/${tpl.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ tier }),
+      });
+      await loadAll();
+    } catch (err) {
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Đổi gói mẫu thất bại.',
+      });
+    }
   };
 
   const handleReplaceTemplateThumbnail = async (tpl: TemplateItem, file: File | undefined) => {
     if (!file) return;
     setUploadingTplId(tpl.id);
+    setFeedback(null);
     try {
       const url = await uploadTemplateThumbnail(file, tpl.id);
       await apiFetch(`/api/admin/templates/${tpl.id}`, {
@@ -145,8 +199,12 @@ export default function AdminPage() {
         body: JSON.stringify({ thumbnailUrl: url }),
       });
       await loadAll();
+      setFeedback({ type: 'success', text: `Đã cập nhật ảnh đại diện mẫu ${tpl.name}.` });
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Upload ảnh thay thế thất bại');
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error ? err.message : 'Upload ảnh thay thế thất bại.',
+      });
     } finally {
       setUploadingTplId(null);
     }
@@ -168,166 +226,226 @@ export default function AdminPage() {
 
   const weddingBySlug = new Map(weddings.map((w) => [w.slug, w]));
 
-  return (
-    <div className="min-h-dvh-safe bg-[#faf7f5]">
-      <Navbar />
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-900">
-            <ShieldCheck className="h-5 w-5" />
-          </span>
-          <div>
-            <h1 className="font-serif-luxury text-2xl font-bold text-stone-900">
-              Bảng Điều Khiển Quản Trị (Admin SaaS)
-            </h1>
-            <p className="text-xs text-stone-500">
-              Duyệt đơn thanh toán VietQR, gia hạn thiệp cưới và bật/tắt kho mẫu.
-            </p>
-          </div>
-        </div>
+  const orderStatusBadge = (status: string) => {
+    if (status === 'paid') {
+      return (
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900">
+          <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+          Đã thanh toán
+        </span>
+      );
+    }
+    if (status === 'cancelled') {
+      return (
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#EFE8E0] px-2.5 py-0.5 text-xs font-bold text-[#57534E]">
+          <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
+          Đã hủy
+        </span>
+      );
+    }
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">
+        <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
+        Chờ thanh toán
+      </span>
+    );
+  };
 
-        {/* KPI Grid */}
+  return (
+    <div className="min-h-dvh-safe bg-[#FAF7F3] text-[#141110]">
+      <Navbar />
+      <main id="main-content" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        {/* Console Header */}
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DDD4] pb-6">
+          <div className="flex items-center gap-3.5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-amber-300 bg-amber-100 text-amber-950">
+              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div>
+              <h1 className="font-serif-luxury text-2xl font-bold text-[#141110]">
+                Bảng Điều Khiển Quản Trị (Admin SaaS)
+              </h1>
+              <p className="mt-0.5 text-xs text-[#57534E]">
+                Duyệt đơn thanh toán VietQR, gia hạn thiệp cưới và quản lý kho 100 mẫu.
+              </p>
+            </div>
+          </div>
+        </header>
+
+        {/* Feedback Banner */}
+        {feedback && (
+          <div
+            role={feedback.type === 'error' ? 'alert' : 'status'}
+            className={`mt-5 flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs font-medium ${
+              feedback.type === 'error'
+                ? 'border-red-200 bg-red-50 text-red-900'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            }`}
+          >
+            <span className="flex items-center gap-2">
+              {feedback.type === 'error' ? (
+                <AlertCircle className="h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+              ) : (
+                <Check className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              )}
+              {feedback.text}
+            </span>
+            <button
+              type="button"
+              onClick={() => setFeedback(null)}
+              aria-label="Đóng thông báo"
+              className="rounded-lg p-1 hover:bg-black/5"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        {/* KPI Grid (Data-Dense Ops Dashboard) */}
         {stats && (
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <div className="flex items-center justify-between text-emerald-700">
+          <section aria-label="Chỉ số hệ thống" className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div className="atelier-card rounded-2xl p-5">
+              <div className="flex items-center justify-between text-[#047857]">
                 <span className="text-xs font-semibold">Tổng Doanh Thu</span>
-                <CreditCard className="h-4 w-4" />
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
               </div>
-              <p className="mt-2 font-serif-luxury text-2xl font-bold text-stone-900">
+              <p className="tabular-nums mt-2 font-serif-luxury text-2xl font-bold text-[#141110]">
                 {formatVnd(stats.totalRevenue)}
               </p>
-              <p className="text-[11px] text-stone-500">
+              <p className="tabular-nums mt-0.5 text-[11px] text-[#57534E]">
                 {stats.paidOrdersCount} đơn thành công • {stats.pendingOrders} đơn chờ
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
+            <div className="atelier-card rounded-2xl p-5">
               <div className="flex items-center justify-between text-[#8B1E24]">
                 <span className="text-xs font-semibold">Thiệp Đã Tạo</span>
-                <Heart className="h-4 w-4" />
+                <Heart className="h-4 w-4" aria-hidden="true" />
               </div>
-              <p className="mt-2 font-serif-luxury text-2xl font-bold text-stone-900">
+              <p className="tabular-nums mt-2 font-serif-luxury text-2xl font-bold text-[#141110]">
                 {stats.totalWeddings}
               </p>
-              <p className="text-[11px] text-stone-500">
+              <p className="tabular-nums mt-0.5 text-[11px] text-[#57534E]">
                 {stats.paidWeddings} thiệp trả phí (Basic/Pro)
               </p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <div className="flex items-center justify-between text-sky-700">
+            <div className="atelier-card rounded-2xl p-5">
+              <div className="flex items-center justify-between text-sky-800">
                 <span className="text-xs font-semibold">Khách Hàng / Studio</span>
-                <Users className="h-4 w-4" />
+                <Users className="h-4 w-4" aria-hidden="true" />
               </div>
-              <p className="mt-2 font-serif-luxury text-2xl font-bold text-stone-900">
+              <p className="tabular-nums mt-2 font-serif-luxury text-2xl font-bold text-[#141110]">
                 {stats.totalUsers}
               </p>
-              <p className="text-[11px] text-stone-500">Tài khoản đăng ký</p>
+              <p className="mt-0.5 text-[11px] text-[#57534E]">Tài khoản đăng ký</p>
             </div>
 
-            <div className="rounded-2xl border border-stone-200 bg-white p-5">
-              <div className="flex items-center justify-between text-amber-700">
+            <div className="atelier-card rounded-2xl p-5">
+              <div className="flex items-center justify-between text-amber-800">
                 <span className="text-xs font-semibold">Lượt RSVP Toàn Sàn</span>
-                <Layers className="h-4 w-4" />
+                <Layers className="h-4 w-4" aria-hidden="true" />
               </div>
-              <p className="mt-2 font-serif-luxury text-2xl font-bold text-stone-900">
+              <p className="tabular-nums mt-2 font-serif-luxury text-2xl font-bold text-[#141110]">
                 {stats.totalRsvps}
               </p>
-              <p className="text-[11px] text-stone-500">Phản hồi & lời chúc cưới</p>
+              <p className="mt-0.5 text-[11px] text-[#57534E]">Phản hồi &amp; lời chúc cưới</p>
             </div>
-          </div>
+          </section>
         )}
 
         {/* Section Tabs */}
-        <div className="mt-8 flex gap-2 border-b border-stone-200 pb-3">
+        <div
+          role="tablist"
+          aria-label="Khu vực quản trị"
+          className="mt-8 flex flex-wrap gap-2 border-b border-[#E5DDD4] pb-3.5"
+        >
           {[
             { key: 'orders', label: `Đơn hàng (${orders.length})` },
             { key: 'weddings', label: `Thiệp cưới (${weddings.length})` },
             { key: 'templates', label: `Kho mẫu (${templates.length})` },
-          ].map((t) => (
-            <button
-              key={t.key}
-              type="button"
-              onClick={() => setTab(t.key as 'orders' | 'weddings' | 'templates')}
-              className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
-                tab === t.key
-                  ? 'bg-stone-900 text-white'
-                  : 'bg-white text-stone-600 hover:bg-stone-100'
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
+          ].map((t) => {
+            const active = tab === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(t.key as 'orders' | 'weddings' | 'templates')}
+                className={`min-h-[40px] rounded-xl px-4 py-2 text-xs font-bold transition-colors ${
+                  active
+                    ? 'bg-[#1C1917] text-white shadow-xs'
+                    : 'border border-[#E5DDD4] bg-white text-[#44403C] hover:bg-[#F4EFE9]'
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
         {loading ? (
-          <p className="py-12 text-center text-sm text-stone-500">Đang tải dữ liệu quản trị...</p>
+          <div className="atelier-card mt-5 space-y-3 rounded-3xl p-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-12 animate-pulse rounded-xl bg-[#F4EFE9]" />
+            ))}
+          </div>
         ) : (
-          <div className="mt-5 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
+          <div className="atelier-card mt-5 overflow-hidden rounded-3xl">
             {/* ORDERS TAB */}
             {tab === 'orders' && (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-stone-100 bg-stone-50 text-xs uppercase text-stone-500">
+                  <thead className="border-b border-[#EFE8E0] bg-[#FAF7F3] text-xs uppercase tracking-wider text-[#57534E]">
                     <tr>
-                      <th className="px-5 py-3.5">Mã đơn (VietQR)</th>
-                      <th className="px-5 py-3.5">Khách hàng</th>
-                      <th className="px-5 py-3.5">Thiệp</th>
-                      <th className="px-5 py-3.5">Gói & Số tiền</th>
-                      <th className="px-5 py-3.5">Trạng thái</th>
-                      <th className="px-5 py-3.5 text-right">Hành động</th>
+                      <th className="px-5 py-3.5 font-semibold">Mã đơn (VietQR)</th>
+                      <th className="px-5 py-3.5 font-semibold">Khách hàng</th>
+                      <th className="px-5 py-3.5 font-semibold">Thiệp</th>
+                      <th className="px-5 py-3.5 font-semibold">Gói &amp; Số tiền</th>
+                      <th className="px-5 py-3.5 font-semibold">Trạng thái</th>
+                      <th className="px-5 py-3.5 text-right font-semibold">Hành động</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-100">
+                  <tbody className="divide-y divide-[#EFE8E0]">
                     {orders.map((o) => (
-                      <tr key={o.id} className="hover:bg-stone-50/70">
-                        <td className="px-5 py-4 font-mono font-bold text-stone-900">
+                      <tr key={o.id} className="transition-colors hover:bg-[#FAF7F3]/70">
+                        <td className="tabular-nums px-5 py-4 font-mono font-bold text-[#141110]">
                           {o.orderCode}
                         </td>
                         <td className="px-5 py-4">
-                          <p className="font-semibold text-stone-900">{o.user?.fullName || '—'}</p>
-                          <p className="text-xs text-stone-400">{o.user?.email}</p>
+                          <p className="font-semibold text-[#141110]">{o.user?.fullName || '—'}</p>
+                          <p className="text-xs text-[#57534E]">{o.user?.email}</p>
                         </td>
-                        <td className="px-5 py-4 font-mono text-xs text-stone-600">
+                        <td className="px-5 py-4 font-mono text-xs text-[#44403C]">
                           /{o.wedding?.slug}
                         </td>
                         <td className="px-5 py-4">
-                          <span className="rounded bg-stone-100 px-2 py-0.5 text-[11px] font-bold uppercase">
+                          <span className="rounded bg-[#F4EFE9] px-2 py-0.5 text-[11px] font-bold uppercase text-[#44403C]">
                             {o.planType}
                           </span>
-                          <p className="mt-0.5 font-semibold text-[#8B1E24]">{formatVnd(o.amount)}</p>
+                          <p className="tabular-nums mt-0.5 font-semibold text-[#8B1E24]">
+                            {formatVnd(o.amount)}
+                          </p>
                         </td>
-                        <td className="px-5 py-4">
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
-                              o.status === 'paid'
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : o.status === 'cancelled'
-                                ? 'bg-stone-200 text-stone-600'
-                                : 'bg-amber-100 text-amber-800'
-                            }`}
-                          >
-                            {o.status}
-                          </span>
-                        </td>
+                        <td className="px-5 py-4">{orderStatusBadge(o.status)}</td>
                         <td className="px-5 py-4 text-right">
                           {o.status === 'pending' && (
                             <div className="inline-flex gap-2">
                               <button
                                 type="button"
                                 onClick={() => approveOrder(o.id)}
-                                className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg bg-[#047857] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
                               >
-                                <CheckCircle2 className="h-3.5 w-3.5" />
+                                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 Duyệt Paid
                               </button>
                               <button
                                 type="button"
                                 onClick={() => cancelOrder(o.id)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-100"
+                                className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-[#D4C8BC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#44403C] transition-colors hover:bg-[#F4EFE9]"
                               >
-                                <XCircle className="h-3.5 w-3.5" />
+                                <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                                 Hủy
                               </button>
                             </div>
@@ -343,73 +461,81 @@ export default function AdminPage() {
             {/* WEDDINGS TAB */}
             {tab === 'weddings' && (
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 bg-stone-50/50 px-5 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFE8E0] bg-[#FAF7F3]/70 px-5 py-3.5">
                   <div className="relative w-full sm:w-80">
-                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#57534E]"
+                      aria-hidden="true"
+                    />
                     <input
-                      type="text"
+                      type="search"
+                      aria-label="Tìm thiệp cưới trong hệ thống"
                       value={weddingSearch}
                       onChange={(e) => setWeddingSearch(e.target.value)}
                       placeholder="Tìm theo đường dẫn, email, mẫu..."
-                      className="w-full rounded-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-xs focus:border-[#8B1E24] focus:outline-none"
+                      className="atelier-input min-h-[38px] py-1.5 pl-9 pr-3 text-xs"
                     />
                   </div>
-                  <span className="text-xs text-stone-500">
-                    Hiển thị <strong>{filteredWeddings.length}</strong> / {weddings.length} thiệp
+                  <span className="tabular-nums text-xs text-[#57534E]">
+                    Hiển thị <strong className="text-[#141110]">{filteredWeddings.length}</strong> /{' '}
+                    {weddings.length} thiệp
                   </span>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="border-b border-stone-100 bg-stone-50 text-xs uppercase text-stone-500">
+                    <thead className="border-b border-[#EFE8E0] bg-[#FAF7F3] text-xs uppercase tracking-wider text-[#57534E]">
                       <tr>
-                        <th className="px-5 py-3.5">Đường dẫn</th>
-                        <th className="px-5 py-3.5">Chủ sở hữu</th>
-                        <th className="px-5 py-3.5">Gói &amp; Trạng thái</th>
-                        <th className="px-5 py-3.5">Thời hạn</th>
-                        <th className="px-5 py-3.5">Lượt xem / RSVP</th>
-                        <th className="px-5 py-3.5 text-right">Quyền Admin &amp; Thao tác</th>
+                        <th className="px-5 py-3.5 font-semibold">Đường dẫn</th>
+                        <th className="px-5 py-3.5 font-semibold">Chủ sở hữu</th>
+                        <th className="px-5 py-3.5 font-semibold">Gói &amp; Trạng thái</th>
+                        <th className="px-5 py-3.5 font-semibold">Thời hạn</th>
+                        <th className="px-5 py-3.5 font-semibold">Lượt xem / RSVP</th>
+                        <th className="px-5 py-3.5 text-right font-semibold">Thao tác</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-stone-100">
+                    <tbody className="divide-y divide-[#EFE8E0]">
                       {filteredWeddings.map((w) => {
                         const isBusy = busyWeddingId === w.id;
                         const isFullUnlocked =
                           w.planType === 'pro' && w.status === 'published' && !w.expiresAt;
                         return (
-                          <tr key={w.id} className="hover:bg-stone-50/70">
+                          <tr key={w.id} className="transition-colors hover:bg-[#FAF7F3]/70">
                             <td className="px-5 py-4">
                               <Link
                                 href={`/${w.slug}`}
                                 target="_blank"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#8B1E24] hover:underline"
                               >
                                 /{w.slug}
-                                <ExternalLink className="h-3 w-3" />
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
                               </Link>
-                              <p className="text-[11px] text-stone-400">{w.template.name}</p>
+                              <p className="text-[11px] text-[#57534E]">{w.template.name}</p>
                             </td>
-                            <td className="px-5 py-4 text-xs text-stone-600">{w.user.email}</td>
+                            <td className="px-5 py-4 text-xs text-[#44403C]">{w.user.email}</td>
                             <td className="px-5 py-4">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <select
+                                  aria-label={`Chọn gói cho thiệp ${w.slug}`}
                                   disabled={isBusy}
                                   value={w.planType}
                                   onChange={(e) =>
                                     updateWeddingAdmin(w.id, { planType: e.target.value })
                                   }
-                                  className="rounded-lg border border-stone-300 bg-white px-2 py-1 text-[11px] font-bold uppercase text-stone-800"
+                                  className="min-h-[34px] rounded-lg border border-[#D4C8BC] bg-white px-2 py-1 text-[11px] font-bold uppercase text-[#141110]"
                                 >
                                   <option value="trial">TRIAL (Watermark)</option>
                                   <option value="basic">BASIC</option>
                                   <option value="pro">PRO (Full)</option>
                                 </select>
                                 <select
+                                  aria-label={`Chọn trạng thái cho thiệp ${w.slug}`}
                                   disabled={isBusy}
                                   value={w.status}
                                   onChange={(e) =>
                                     updateWeddingAdmin(w.id, { status: e.target.value })
                                   }
-                                  className="rounded-lg border border-stone-200 bg-stone-50 px-2 py-1 text-[11px] font-semibold text-stone-700"
+                                  className="min-h-[34px] rounded-lg border border-[#E5DDD4] bg-[#FAF7F3] px-2 py-1 text-[11px] font-semibold text-[#44403C]"
                                 >
                                   <option value="published">Published</option>
                                   <option value="draft">Draft</option>
@@ -417,28 +543,28 @@ export default function AdminPage() {
                                 </select>
                               </div>
                             </td>
-                            <td className="px-5 py-4 text-xs text-stone-600">
+                            <td className="tabular-nums px-5 py-4 text-xs text-[#44403C]">
                               {w.expiresAt ? (
                                 new Date(w.expiresAt).toLocaleDateString('vi-VN')
                               ) : w.planType === 'trial' ? (
-                                <span className="text-stone-400">Chưa kích hoạt</span>
+                                <span className="text-[#57534E]">Chưa kích hoạt</span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-                                  <InfinityIcon className="h-3 w-3" />
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900">
+                                  <InfinityIcon className="h-3 w-3" aria-hidden="true" />
                                   Vĩnh viễn
                                 </span>
                               )}
                             </td>
-                            <td className="px-5 py-4 text-xs text-stone-600">
+                            <td className="tabular-nums px-5 py-4 text-xs text-[#44403C]">
                               {w.viewCount} views • {w._count.rsvps} RSVP
                             </td>
                             <td className="px-5 py-4 text-right">
                               <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
                                 <Link
                                   href={`/builder/${w.id}`}
-                                  className="inline-flex items-center gap-1 rounded-lg bg-stone-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-stone-800"
+                                  className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-[#1C1917] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#2E2926]"
                                 >
-                                  <Pencil className="h-3.5 w-3.5" />
+                                  <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                                   Sửa thiệp
                                 </Link>
                                 {!isFullUnlocked && (
@@ -447,9 +573,9 @@ export default function AdminPage() {
                                     disabled={isBusy}
                                     onClick={() => unlockWeddingFull(w.id)}
                                     title="Nâng lên Pro, gỡ Watermark và bỏ giới hạn thời gian"
-                                    className="inline-flex items-center gap-1 rounded-lg bg-amber-500 px-2.5 py-1.5 text-xs font-bold text-stone-950 hover:bg-amber-400 disabled:opacity-50"
+                                    className="inline-flex min-h-[34px] items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1.5 text-xs font-bold text-[#1C1917] transition-colors hover:bg-amber-300 disabled:opacity-50"
                                   >
-                                    <Unlock className="h-3.5 w-3.5" />
+                                    <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
                                     Bỏ giới hạn
                                   </button>
                                 )}
@@ -459,9 +585,9 @@ export default function AdminPage() {
                                     disabled={isBusy}
                                     onClick={() => updateWeddingAdmin(w.id, { removeExpiry: true })}
                                     title="Bỏ ngày hết hạn (lưu trữ vĩnh viễn)"
-                                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 disabled:opacity-50"
+                                    className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 disabled:opacity-50"
                                   >
-                                    <InfinityIcon className="h-3.5 w-3.5" />
+                                    <InfinityIcon className="h-3.5 w-3.5" aria-hidden="true" />
                                     Vĩnh viễn
                                   </button>
                                 )}
@@ -469,9 +595,9 @@ export default function AdminPage() {
                                   type="button"
                                   disabled={isBusy}
                                   onClick={() => extendWedding(w.id, 6)}
-                                  className="inline-flex items-center gap-1 rounded-lg border border-stone-200 px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-100 disabled:opacity-50"
+                                  className="inline-flex min-h-[34px] items-center gap-1 rounded-lg border border-[#D4C8BC] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#44403C] transition-colors hover:bg-[#F4EFE9] disabled:opacity-50"
                                 >
-                                  <CalendarPlus className="h-3.5 w-3.5" />
+                                  <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                                   +6T
                                 </button>
                               </div>
@@ -488,32 +614,39 @@ export default function AdminPage() {
             {/* TEMPLATES TAB */}
             {tab === 'templates' && (
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 bg-stone-50/50 px-5 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFE8E0] bg-[#FAF7F3]/70 px-5 py-3.5">
                   <div className="relative w-full sm:w-80">
-                    <Search className="absolute left-3 top-2.5 h-4 w-4 text-stone-400" />
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#57534E]"
+                      aria-hidden="true"
+                    />
                     <input
-                      type="text"
+                      type="search"
+                      aria-label="Tìm mẫu thiệp theo tên hoặc mã"
                       value={templateSearch}
                       onChange={(e) => setTemplateSearch(e.target.value)}
                       placeholder="Tìm mẫu thiệp theo tên, mã code..."
-                      className="w-full rounded-xl border border-stone-300 bg-white py-2 pl-9 pr-3 text-xs focus:border-[#8B1E24] focus:outline-none"
+                      className="atelier-input min-h-[38px] py-1.5 pl-9 pr-3 text-xs"
                     />
                   </div>
-                  <span className="text-xs text-stone-500">
-                    Hiển thị <strong>{filteredTemplates.length}</strong> / {templates.length} mẫu
+                  <span className="tabular-nums text-xs text-[#57534E]">
+                    Hiển thị <strong className="text-[#141110]">{filteredTemplates.length}</strong> /{' '}
+                    {templates.length} mẫu
                   </span>
                 </div>
-                <div className="divide-y divide-stone-100">
+                <div className="divide-y divide-[#EFE8E0]">
                   {filteredTemplates.map((tpl) => {
-                    const demoWedding = tpl.previewSlug ? weddingBySlug.get(tpl.previewSlug) : undefined;
+                    const demoWedding = tpl.previewSlug
+                      ? weddingBySlug.get(tpl.previewSlug)
+                      : undefined;
                     const isUploading = uploadingTplId === tpl.id;
                     return (
                       <div
                         key={tpl.id}
-                        className="flex flex-wrap items-center justify-between gap-4 px-5 py-4"
+                        className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#FAF7F3]/70"
                       >
                         <div className="flex items-center gap-3.5">
-                          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-100">
+                          <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-[#E5DDD4] bg-[#EFE8E0]">
                             {tpl.thumbnailUrl && (
                               <img
                                 src={tpl.thumbnailUrl}
@@ -523,21 +656,21 @@ export default function AdminPage() {
                             )}
                             {isUploading && (
                               <div className="absolute inset-0 flex items-center justify-center bg-black/55 text-white">
-                                <Loader2 className="h-4 w-4 animate-spin" />
+                                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                               </div>
                             )}
                           </div>
                           <div>
-                            <p className="font-semibold text-stone-900">{tpl.name}</p>
-                            <p className="font-mono text-xs text-stone-400">
+                            <p className="font-semibold text-[#141110]">{tpl.name}</p>
+                            <p className="tabular-nums font-mono text-xs text-[#57534E]">
                               {tpl.code} • {tpl._count?.weddings ?? 0} thiệp đang dùng
                             </p>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#8B1E24] transition">
-                            <Upload className="h-3.5 w-3.5" />
+                        <div className="flex flex-wrap items-center gap-2">
+                          <label className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#1C1917] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#8B1E24]">
+                            <Upload className="h-3.5 w-3.5" aria-hidden="true" />
                             {isUploading ? 'Đang tải...' : 'Upload ảnh thay thế'}
                             <input
                               type="file"
@@ -554,17 +687,18 @@ export default function AdminPage() {
                           {demoWedding && (
                             <Link
                               href={`/builder/${demoWedding.id}`}
-                              className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+                              className="inline-flex min-h-[36px] items-center gap-1 rounded-xl border border-[#D4C8BC] bg-white px-3 py-1.5 text-xs font-semibold text-[#141110] transition-colors hover:bg-[#F4EFE9]"
                             >
-                              <Pencil className="h-3.5 w-3.5" />
+                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                               Sửa Demo
                             </Link>
                           )}
 
                           <select
+                            aria-label={`Chọn gói của mẫu ${tpl.name}`}
                             value={tpl.tier}
                             onChange={(e) => changeTemplateTier(tpl, e.target.value)}
-                            className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold uppercase"
+                            className="min-h-[36px] rounded-xl border border-[#D4C8BC] bg-white px-3 py-1.5 text-xs font-semibold uppercase text-[#141110]"
                           >
                             <option value="free">FREE</option>
                             <option value="basic">BASIC</option>
@@ -574,10 +708,10 @@ export default function AdminPage() {
                           <button
                             type="button"
                             onClick={() => toggleTemplate(tpl)}
-                            className={`rounded-xl px-4 py-1.5 text-xs font-bold transition ${
+                            className={`min-h-[36px] rounded-xl px-4 py-1.5 text-xs font-bold transition-colors ${
                               tpl.isActive
-                                ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                                : 'bg-stone-200 text-stone-600 hover:bg-stone-300'
+                                ? 'bg-emerald-100 text-emerald-900 hover:bg-emerald-200'
+                                : 'bg-[#EFE8E0] text-[#57534E] hover:bg-[#E5DDD4]'
                             }`}
                           >
                             {tpl.isActive ? 'Đang bật' : 'Đang ẩn'}

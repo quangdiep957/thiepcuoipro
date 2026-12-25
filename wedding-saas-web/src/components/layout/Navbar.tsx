@@ -2,10 +2,27 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, LogOut, Menu, PhoneCall, ShieldCheck, Sparkles, X } from 'lucide-react';
-import { useState } from 'react';
+import {
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { useAuth } from '@/lib/auth';
+
+const NAV_LINKS = [
+  { href: '/templates', label: 'Kho Mẫu' },
+  { href: '/#ve-chung-toi', label: 'Thương Hiệu' },
+  { href: '/#feedback', label: 'Đánh Giá' },
+  { href: '/#bang-gia', label: 'Bảng Giá' },
+  { href: '/#lien-he', label: 'Liên Hệ' },
+  { href: '/huong-dan', label: 'Hướng Dẫn' },
+];
 
 export function Navbar() {
   const { user, logout } = useAuth();
@@ -13,14 +30,19 @@ export function Navbar() {
   const router = useRouter();
   const [open, setOpen] = useState(false);
 
-  const navLinks = [
-    { href: '/templates', label: 'Kho Mẫu' },
-    { href: '/#ve-chung-toi', label: 'Thương Hiệu' },
-    { href: '/#feedback', label: 'Feedback' },
-    { href: '/#bang-gia', label: 'Bảng Giá' },
-    { href: '/#lien-he', label: 'Liên Hệ' },
-    { href: '/huong-dan', label: 'Hướng Dẫn' },
-  ];
+  // Close mobile drawer on route change or Escape key
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open]);
 
   const handleLogout = () => {
     logout();
@@ -28,164 +50,214 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#faf7f5]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Thiệp Hỷ — Trang chủ" className="shrink-0">
-          <BrandLogo variant="light" compact />
-        </Link>
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[#8B1E24] focus:px-5 focus:py-2.5 focus:text-xs focus:font-bold focus:text-white focus:shadow-xl"
+      >
+        Chuyển tới nội dung chính
+      </a>
 
-        <nav aria-label="Điều hướng chính" className="hidden items-center gap-5 xl:gap-6 lg:flex">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`whitespace-nowrap text-[13px] xl:text-sm font-medium transition ${
-                pathname === link.href
-                  ? 'font-semibold text-[#8B1E24]'
-                  : 'text-stone-700 hover:text-stone-950'
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
-          <a
-            href="tel:0911067145"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-stone-200 bg-white px-3 py-2 text-xs font-bold text-[#8B1E24] shadow-2xs hover:bg-rose-50 transition xl:inline-flex"
+      <header className="atelier-glass sticky top-0 z-40 border-b border-[#E5DDD4]">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <Link
+            href="/"
+            aria-label="Thiệp Hỷ — Trang chủ"
+            className="shrink-0 rounded-xl focus-visible:outline-offset-4"
           >
-            <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            0911 067 145
-          </a>
-          {user ? (
-            <>
-              {user.role === 'admin' && (
+            <BrandLogo variant="light" compact />
+          </Link>
+
+          <nav
+            aria-label="Điều hướng chính"
+            className="hidden items-center gap-1 rounded-full border border-[#E5DDD4]/80 bg-white/75 px-2 py-1 shadow-[0_1px_2px_rgba(20,17,16,0.03)] lg:flex"
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive = pathname === link.href;
+              return (
                 <Link
-                  href="/admin"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition"
+                  key={link.href}
+                  href={link.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-[#8B1E24]/10 font-semibold text-[#8B1E24]'
+                      : 'text-[#44403C] hover:bg-[#F4EFE9] hover:text-[#141110]'
+                  }`}
                 >
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  Admin
+                  {link.label}
                 </Link>
-              )}
-              <Link
-                href="/dashboard"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-stone-900 px-4 py-2 text-xs xl:text-sm font-medium text-white hover:bg-stone-800 transition"
-              >
-                <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Thiệp của tôi
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                title="Đăng xuất"
-                aria-label="Đăng xuất"
-                className="rounded-full p-2 text-stone-600 hover:bg-stone-200/70 hover:text-stone-900 transition"
-              >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="whitespace-nowrap rounded-full px-3 py-2 text-[13px] xl:text-sm font-medium text-stone-700 hover:text-stone-950 transition"
-              >
-                Đăng nhập
-              </Link>
-              <Link
-                href="/login?mode=register"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#8B1E24] px-4 py-2 text-[13px] xl:px-5 xl:py-2.5 xl:text-sm font-semibold text-white shadow-sm hover:bg-[#70161b] transition"
-              >
-                <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                Tạo thiệp miễn phí
-              </Link>
-            </>
-          )}
-        </div>
+              );
+            })}
+          </nav>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-stone-800 lg:hidden"
-          aria-label={open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
-          aria-expanded={open}
-        >
-          {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-stone-200 bg-white px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <a
               href="tel:0911067145"
-              className="mt-1 inline-flex items-center gap-2 rounded-lg bg-rose-50 px-3 py-2 text-sm font-bold text-[#8B1E24]"
+              className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E5DDD4] bg-white px-3.5 py-2 text-xs font-semibold text-[#44403C] transition-colors duration-200 hover:border-[#8B1E24]/40 hover:text-[#8B1E24] xl:inline-flex"
             >
-              <PhoneCall className="h-4 w-4" aria-hidden="true" />
-              Hotline / Zalo: 0911 067 145
+              <PhoneCall className="h-3.5 w-3.5 shrink-0 text-[#8B1E24]" aria-hidden="true" />
+              <span className="tabular-nums">0911 067 145</span>
             </a>
-            <hr className="my-1 border-stone-100" />
+
             {user ? (
               <>
-                <Link
-                  href="/dashboard"
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl bg-stone-900 px-4 py-2.5 text-center text-sm font-semibold text-white"
-                >
-                  Thiệp của tôi ({user.fullName || user.email})
-                </Link>
                 {user.role === 'admin' && (
                   <Link
                     href="/admin"
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl bg-amber-100 px-4 py-2.5 text-center text-sm font-semibold text-amber-900"
+                    aria-current={pathname === '/admin' ? 'page' : undefined}
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-200 ${
+                      pathname === '/admin'
+                        ? 'border-amber-500 bg-amber-100 text-amber-950'
+                        : 'border-amber-300/80 bg-amber-50 text-amber-950 hover:bg-amber-100'
+                    }`}
                   >
-                    Trang Quản Trị Admin
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    Admin
                   </Link>
                 )}
-                <button
-                  onClick={() => {
-                    setOpen(false);
-                    handleLogout();
-                  }}
-                  className="rounded-xl border border-stone-200 px-4 py-2 text-sm text-stone-600"
+                <Link
+                  href="/dashboard"
+                  aria-current={pathname === '/dashboard' ? 'page' : undefined}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#1C1917] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-[#2E2926]"
                 >
-                  Đăng xuất
+                  <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Thiệp của tôi
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  title="Đăng xuất"
+                  aria-label="Đăng xuất"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-transparent text-[#57534E] transition-colors duration-200 hover:border-[#E5DDD4] hover:bg-white hover:text-[#141110]"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
                 </button>
               </>
             ) : (
-              <div className="flex flex-col gap-2">
+              <>
                 <Link
                   href="/login"
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl border border-stone-300 px-4 py-2.5 text-center text-sm font-medium text-stone-800"
+                  className="inline-flex min-h-[40px] items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-medium text-[#44403C] transition-colors duration-200 hover:bg-[#F4EFE9] hover:text-[#141110]"
                 >
                   Đăng nhập
                 </Link>
                 <Link
                   href="/login?mode=register"
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl bg-[#8B1E24] px-4 py-2.5 text-center text-sm font-semibold text-white"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#8B1E24] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_6px_18px_-6px_rgba(139,30,36,0.55)] transition-colors duration-200 hover:bg-[#6E151B]"
                 >
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   Tạo thiệp miễn phí
                 </Link>
-              </div>
+              </>
             )}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5DDD4] bg-white text-[#141110] transition-colors duration-200 hover:bg-[#F4EFE9] lg:hidden"
+            aria-label={open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+            aria-expanded={open}
+            aria-controls="mobile-nav-drawer"
+          >
+            {open ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
-      )}
-    </header>
+
+        {open && (
+          <div
+            id="mobile-nav-drawer"
+            className="border-t border-[#E5DDD4] bg-white px-4 pb-5 pt-3 shadow-lg lg:hidden"
+          >
+            <nav aria-label="Điều hướng di động" className="flex flex-col gap-1">
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center rounded-xl px-3.5 text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#8B1E24]/10 font-semibold text-[#8B1E24]'
+                        : 'text-[#44403C] hover:bg-[#F4EFE9] hover:text-[#141110]'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+
+              <a
+                href="tel:0911067145"
+                className="mt-1 flex min-h-[44px] items-center gap-2.5 rounded-xl border border-[#8B1E24]/15 bg-[#FDF6F6] px-3.5 text-sm font-semibold text-[#8B1E24]"
+              >
+                <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="tabular-nums">Hotline / Zalo: 0911 067 145</span>
+              </a>
+
+              <div className="my-2 border-t border-[#E5DDD4]" />
+
+              {user ? (
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href="/dashboard"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#1C1917] px-4 text-sm font-semibold text-white"
+                  >
+                    <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                    <span className="truncate">Thiệp của tôi ({user.fullName || user.email})</span>
+                  </Link>
+                  {user.role === 'admin' && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 text-sm font-semibold text-amber-950"
+                    >
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      Trang Quản Trị Admin
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpen(false);
+                      handleLogout();
+                    }}
+                    className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#E5DDD4] px-4 text-sm font-medium text-[#57534E] hover:bg-[#F4EFE9]"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    Đăng xuất
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-2.5">
+                  <Link
+                    href="/login"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-[44px] items-center justify-center rounded-xl border border-[#D4C8BC] bg-white px-4 text-sm font-semibold text-[#141110]"
+                  >
+                    Đăng nhập
+                  </Link>
+                  <Link
+                    href="/login?mode=register"
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-[44px] items-center justify-center rounded-xl bg-[#8B1E24] px-4 text-sm font-semibold text-white"
+                  >
+                    Tạo miễn phí
+                  </Link>
+                </div>
+              )}
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
   );
 }

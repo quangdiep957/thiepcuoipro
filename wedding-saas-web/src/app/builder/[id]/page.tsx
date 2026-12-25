@@ -384,37 +384,40 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
     planType === 'pro' && weddingStatus === 'published' && !expiresAtInput;
 
   return (
-    <div className="flex min-h-dvh-safe flex-col bg-stone-100">
+    <div className="flex min-h-dvh-safe flex-col bg-[#FAF7F3] text-[#141110]">
       {/* Sticky Top Toolbar */}
-      <header className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-white px-4 py-3 shadow-xs">
+      <header className="atelier-glass sticky top-0 z-40 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DDD4] px-4 py-3">
         <div className="flex items-center gap-3">
           <Link
             href={isAdmin ? '/admin' : '/dashboard'}
             title={isAdmin ? 'Về trang Admin' : 'Về danh sách thiệp'}
-            className="rounded-xl border border-stone-200 p-2 text-stone-600 hover:bg-stone-100"
+            aria-label={isAdmin ? 'Quay lại trang Quản trị Admin' : 'Quay lại danh sách thiệp'}
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E5DDD4] bg-white text-[#44403C] transition-colors hover:bg-[#F4EFE9] hover:text-[#141110]"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           </Link>
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-sm font-bold text-stone-900">
-                Trình Thiết Kế Thiệp — {data.couple.groom.shortName} & {data.couple.bride.shortName}
+              <h1 className="truncate font-serif-luxury text-base font-bold text-[#141110]">
+                Trình Thiết Kế — {data.couple.groom.shortName} &amp; {data.couple.bride.shortName}
               </h1>
               {isAdmin && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
-                  <ShieldCheck className="h-3 w-3" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold text-amber-950">
+                  <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                   Chế độ Admin
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-stone-500">
-              Đường dẫn: <span className="font-mono">/{slug}</span> • Gói:{' '}
-              <strong className="uppercase">{planType}</strong>
+            <p className="text-[11px] text-[#57534E]">
+              Đường dẫn: <span className="font-mono font-medium text-[#141110]">/{slug}</span> • Gói:{' '}
+              <strong className="uppercase text-[#8B1E24]">{planType}</strong>
               {isAdmin && (
                 <>
                   {' '}
                   • Hạn:{' '}
-                  <strong>{expiresAtInput ? expiresAtInput : 'Vĩnh viễn'}</strong>
+                  <strong className="tabular-nums text-[#141110]">
+                    {expiresAtInput ? expiresAtInput : 'Vĩnh viễn'}
+                  </strong>
                 </>
               )}
             </p>
@@ -425,9 +428,10 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
           <Link
             href={`/${wedding.slug}`}
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 px-3.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#D4C8BC] bg-white px-3.5 py-2 text-xs font-semibold text-[#141110] transition-colors hover:bg-[#F4EFE9]"
           >
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             Xem bản thật
           </Link>
           {isAdmin ? (
@@ -435,22 +439,22 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
               <button
                 type="button"
                 onClick={() => setActiveTab('admin')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-900 transition-colors hover:bg-emerald-100"
               >
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Full Quyền (Không giới hạn)
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Full Quyền
               </button>
             ) : (
               <button
                 type="button"
                 onClick={handleAdminUnlockFull}
                 disabled={unlocking}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-bold text-stone-950 shadow-xs hover:bg-amber-400 disabled:opacity-60"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-[#1C1917] shadow-xs transition-colors hover:bg-amber-300 disabled:opacity-60"
               >
                 {unlocking ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Unlock className="h-3.5 w-3.5" />
+                  <Unlock className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
                 Bỏ giới hạn (Full Pro)
               </button>
@@ -459,9 +463,9 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
             wedding.planType === 'trial' && (
               <Link
                 href={`/checkout/${wedding.id}`}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-900 hover:bg-amber-200"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-100 px-3.5 py-2 text-xs font-bold text-amber-950 transition-colors hover:bg-amber-200"
               >
-                <Crown className="h-3.5 w-3.5" />
+                <Crown className="h-3.5 w-3.5" aria-hidden="true" />
                 Bỏ Watermark
               </Link>
             )
@@ -470,14 +474,14 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B1E24] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#70161b] disabled:opacity-60"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#8B1E24] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_18px_-8px_rgba(139,30,36,0.55)] transition-colors hover:bg-[#6E151B] disabled:opacity-60"
           >
             {saving ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             ) : savedToast ? (
-              <Check className="h-3.5 w-3.5" />
+              <Check className="h-3.5 w-3.5" aria-hidden="true" />
             ) : (
-              <Save className="h-3.5 w-3.5" />
+              <Save className="h-3.5 w-3.5" aria-hidden="true" />
             )}
             {saving ? 'Đang lưu...' : savedToast ? 'Đã lưu!' : 'Lưu thay đổi'}
           </button>
@@ -485,38 +489,58 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
       </header>
 
       {error && (
-        <div className="sticky top-[61px] z-30 bg-red-600 px-4 py-2.5 text-center text-xs font-semibold text-white shadow-sm">
+        <div
+          role="alert"
+          className="sticky top-[65px] z-30 bg-[#B91C1C] px-4 py-2.5 text-center text-xs font-semibold text-white shadow-sm"
+        >
           {error}
         </div>
       )}
 
       {savedToast && (
-        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-xl">
-          ✓ Đã lưu thay đổi thành công!
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 left-1/2 z-50 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[#047857] px-5 py-2.5 text-xs font-bold text-white shadow-xl"
+        >
+          <Check className="h-4 w-4" aria-hidden="true" />
+          Đã lưu thay đổi thành công!
         </div>
       )}
 
       {/* 2-Column Main Builder Workspace */}
-      <div className="mx-auto grid w-full max-w-[1500px] flex-1 gap-6 p-4 lg:grid-cols-12 lg:p-6">
+      <main
+        id="main-content"
+        className="mx-auto grid w-full max-w-[1520px] flex-1 gap-6 p-4 lg:grid-cols-12 lg:p-6"
+      >
         {/* LEFT COLUMN: Tabbed Editor */}
-        <div className="flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs lg:col-span-7">
+        <div className="atelier-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7">
           {/* Tabs Bar */}
-          <div className="flex gap-1 overflow-x-auto border-b border-stone-200 bg-stone-50/70 p-2">
-            {tabs.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setActiveTab(tab.key)}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                  activeTab === tab.key
-                    ? 'bg-[#8B1E24] text-white shadow-xs'
-                    : 'text-stone-600 hover:bg-stone-200/60'
-                }`}
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
-            ))}
+          <div
+            role="tablist"
+            aria-label="Các mục chỉnh sửa thiệp cưới"
+            className="no-scrollbar flex gap-1.5 overflow-x-auto border-b border-[#E5DDD4] bg-[#FAF7F3] p-2.5"
+          >
+            {tabs.map((tab) => {
+              const active = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors duration-200 ${
+                    active
+                      ? 'bg-[#8B1E24] text-white shadow-xs'
+                      : 'text-[#44403C] hover:bg-[#EFE8E0] hover:text-[#141110]'
+                  }`}
+                >
+                  {tab.icon}
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
 
           {/* Tab Panel Content */}
@@ -1974,24 +1998,25 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
         {/* RIGHT COLUMN: Live Mobile Phone Preview */}
         <div className="flex flex-col items-center lg:col-span-5">
           <div className="sticky top-20 flex w-full flex-col items-center">
-            <div className="mb-3 flex w-full max-w-[390px] items-center justify-between gap-2 rounded-2xl border border-stone-200 bg-white px-3.5 py-2 text-xs">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-stone-700">
-                <Smartphone className="h-4 w-4 text-[#8B1E24]" />
+            <div className="atelier-card mb-3 flex w-full max-w-[395px] items-center justify-between gap-2 rounded-2xl px-3.5 py-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#141110]">
+                <Smartphone className="h-4 w-4 text-[#8B1E24]" aria-hidden="true" />
                 Xem trước Live
               </span>
               <input
                 type="text"
+                aria-label="Tên khách mời xem thử"
                 value={previewGuest}
                 onChange={(e) => setPreviewGuest(e.target.value)}
                 placeholder="Tên khách thử..."
-                className="w-40 rounded-lg border border-stone-200 px-2 py-1 text-[11px] focus:outline-none"
+                className="w-44 rounded-lg border border-[#D4C8BC] bg-[#FAF7F3] px-2.5 py-1.5 text-xs text-[#141110] focus:border-[#8B1E24] focus:outline-none"
               />
             </div>
 
             {/* Phone Bezel (Real 375px Mobile Viewport Iframe so responsive CSS & fixed 3D layers render 100% accurately) */}
-            <div className="relative flex h-[740px] w-full max-w-[395px] flex-col overflow-hidden rounded-[2.75rem] border-[10px] border-stone-900 bg-stone-900 shadow-2xl">
-              <div className="flex h-6 shrink-0 items-center justify-center bg-stone-900">
-                <div className="h-3.5 w-24 rounded-full bg-stone-800" />
+            <div className="relative flex h-[740px] w-full max-w-[395px] flex-col overflow-hidden rounded-[2.75rem] border-[10px] border-[#1C1917] bg-[#1C1917] shadow-[0_30px_60px_-20px_rgba(28,25,23,0.45)]">
+              <div className="flex h-6 shrink-0 items-center justify-center bg-[#1C1917]" aria-hidden="true">
+                <div className="h-3.5 w-24 rounded-full bg-[#2E2926]" />
               </div>
               <div className="relative flex-1 overflow-hidden rounded-b-[2rem] bg-white">
                 <iframe
@@ -2005,7 +2030,7 @@ export default function BuilderPage({ params }: { params: Promise<{ id: string }
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

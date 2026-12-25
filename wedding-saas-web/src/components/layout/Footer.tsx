@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { MessageCircle, PhoneCall } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MessageCircle, PhoneCall, ShieldCheck } from 'lucide-react';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_DOMAIN, BRAND_NAME } from '@/lib/api';
 import { SiteAmbientControl } from '@/components/effects/AmbientEffectsOverlay';
@@ -10,113 +10,127 @@ const OWNER_PHONE_DISPLAY = '0911 067 145';
 
 export function Footer() {
   return (
-    <footer className="border-t border-stone-200 bg-stone-950 text-stone-200">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-4">
-          <div className="md:col-span-2">
+    <footer className="border-t border-[#2C2523] bg-[#161211] text-[#E7E2DC]">
+      {/* Subtle gold hairline accent */}
+      <div
+        className="h-px w-full bg-gradient-to-r from-transparent via-[#C89B3C]/50 to-transparent"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-6 sm:pb-14 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
             <BrandLogo variant="dark" size="md" />
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-stone-300">
-              Thương hiệu thiệp cưới online hàng đầu 2026 với 100 mẫu thiết kế độc bản, 8 hiệu ứng
-              Album 3D/Lật sách, cá nhân hóa tên khách mời Zalo, RSVP xuất Excel và hộp mừng cưới
-              VietQR tự động.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#C7BFB7]">
+              Nền tảng thiệp cưới online đẳng cấp tạp chí với 100 mẫu thiết kế độc bản, 8 hiệu ứng
+              Album 3D / Lật sách, cá nhân hóa tên khách mời Zalo, xác nhận RSVP xuất Excel và hộp
+              mừng cưới VietQR tự động 24/7.
             </p>
-            <p className="mt-3 text-xs text-stone-300">
-              Chủ sở hữu &amp; Chịu trách nhiệm nội dung:{' '}
-              <strong className="text-white">{OWNER_NAME}</strong>
-            </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs text-[#E7E2DC]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E8C56E]" aria-hidden="true" />
+              <span>
+                Chủ sở hữu &amp; Chịu trách nhiệm: <strong className="text-white">{OWNER_NAME}</strong>
+              </span>
+            </div>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">Khám phá</h2>
-            <ul className="mt-3 space-y-2 text-sm text-stone-300">
-              <li>
-                <Link href="/templates" className="hover:text-white transition">
-                  Kho 100 mẫu thiệp 2026
-                </Link>
-              </li>
-              <li>
-                <Link href="/#ve-chung-toi" className="hover:text-white transition">
-                  Về thương hiệu {BRAND_NAME}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#feedback" className="hover:text-white transition">
-                  Feedback cặp đôi &amp; Studio
-                </Link>
-              </li>
-              <li>
-                <Link href="/#bang-gia" className="hover:text-white transition">
-                  Bảng giá dịch vụ
-                </Link>
-              </li>
-              <li>
-                <Link href="/huong-dan" className="hover:text-white transition">
-                  Hướng dẫn tạo thiệp A–Z
-                </Link>
-              </li>
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#E8C56E]">
+              Khám phá
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-[#D4CCC4]">
+              {[
+                { href: '/templates', label: 'Kho 100 mẫu thiệp 2026' },
+                { href: '/#ve-chung-toi', label: `Về thương hiệu ${BRAND_NAME}` },
+                { href: '/#feedback', label: 'Đánh giá cặp đôi & Studio' },
+                { href: '/#bang-gia', label: 'Bảng giá dịch vụ' },
+                { href: '/huong-dan', label: 'Hướng dẫn tạo thiệp A–Z' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1 py-0.5 transition-colors duration-200 hover:text-white"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
-              Liên hệ &amp; Hỗ trợ
+          <div className="md:col-span-4">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#E8C56E]">
+              Liên hệ &amp; Tư vấn 1–1
             </h2>
-            <ul className="mt-3 space-y-2.5 text-sm text-stone-300">
-              <li>
-                Chủ sở hữu: <strong className="text-white">{OWNER_NAME}</strong>
+            <ul className="mt-4 space-y-3 text-sm text-[#D4CCC4]">
+              <li className="flex items-center gap-2.5">
+                <PhoneCall className="h-4 w-4 shrink-0 text-[#E8C56E]" aria-hidden="true" />
+                <span>
+                  Hotline / Zalo:{' '}
+                  <a
+                    href={`tel:${OWNER_PHONE_RAW}`}
+                    className="tabular-nums font-bold text-white transition-colors hover:text-[#E8C56E]"
+                  >
+                    {OWNER_PHONE_DISPLAY}
+                  </a>
+                </span>
               </li>
-              <li>
-                Hotline / Zalo:{' '}
-                <a
-                  href={`tel:${OWNER_PHONE_RAW}`}
-                  className="font-mono font-bold text-amber-300 hover:underline"
-                >
-                  {OWNER_PHONE_DISPLAY}
-                </a>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-[#E8C56E]" aria-hidden="true" />
+                <span>support@{BRAND_DOMAIN}</span>
               </li>
-              <li>
+              <li className="flex items-center gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-[#E8C56E]" aria-hidden="true" />
+                <span>08:00 – 23:00 mỗi ngày (Cả T7 &amp; CN)</span>
+              </li>
+              <li className="pt-1">
                 <a
                   href={`https://zalo.me/${OWNER_PHONE_RAW}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sky-300 hover:underline"
+                  className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:bg-white/20"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  Nhắn Zalo tư vấn ngay
+                  <MessageCircle className="h-4 w-4 text-sky-300" aria-hidden="true" />
+                  <span>Nhắn Zalo tư vấn ngay</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
                 </a>
               </li>
-              <li>Email: support@{BRAND_DOMAIN}</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-stone-800 pt-6 text-center text-xs text-stone-300">
-          © {new Date().getFullYear()} {BRAND_NAME} ({BRAND_DOMAIN}) — Chủ sở hữu: {OWNER_NAME} •
-          Hotline/Zalo: {OWNER_PHONE_DISPLAY}. Mọi quyền được bảo lưu.
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-[#A89F96] sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {BRAND_NAME} ({BRAND_DOMAIN}) — Chủ sở hữu: {OWNER_NAME}.
+          </p>
+          <p className="tabular-nums">Hotline / Zalo: {OWNER_PHONE_DISPLAY} • Mọi quyền được bảo lưu.</p>
         </div>
       </div>
 
-      {/* Floating Quick Zalo + Call Action Buttons (Bottom-Right) */}
-      <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+      {/* Compact, non-obstructive Quick Contact Dock (Bottom-Right) */}
+      <div
+        aria-label="Liên hệ nhanh"
+        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-[#E5DDD4]/80 bg-white/95 p-1.5 shadow-[0_12px_32px_-8px_rgba(20,17,16,0.25)] backdrop-blur-md"
+      >
         <a
           href={`https://zalo.me/${OWNER_PHONE_RAW}`}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Nhắn Zalo tư vấn ${OWNER_NAME} (${OWNER_PHONE_DISPLAY})`}
-          title={`Nhắn Zalo ${OWNER_NAME} (${OWNER_PHONE_DISPLAY})`}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#0057D9] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-blue-700/30 hover:scale-105 transition"
+          title={`Nhắn Zalo ${OWNER_NAME}`}
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0057D9] px-3.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#0046B3]"
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          <span className="hidden sm:inline">Zalo tư vấn</span>
+          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">Zalo</span>
         </a>
         <a
           href={`tel:${OWNER_PHONE_RAW}`}
           aria-label={`Gọi Hotline ${OWNER_PHONE_DISPLAY}`}
           title={`Gọi Hotline ${OWNER_PHONE_DISPLAY}`}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#8B1E24] px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#8B1E24]/30 hover:scale-105 transition"
+          className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#8B1E24] px-3.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#6E151B]"
         >
-          <PhoneCall className="h-4 w-4" aria-hidden="true" />
-          <span>{OWNER_PHONE_DISPLAY}</span>
+          <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span className="tabular-nums">{OWNER_PHONE_DISPLAY}</span>
         </a>
       </div>
 
